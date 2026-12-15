@@ -153,6 +153,37 @@ let active = true;
     } finally { setSaveBusy(false); }
   }, [history, left, saveBusy, session, v]);
 
+  const downloadCsv = () => {
+    const rows = [
+      ["Breathing Room — Monthly Budget"],
+      ["Exported", new Date().toLocaleString("en-US")],
+      [],
+      ["Category", "Monthly amount (USD)"],
+      ["Take-home income", nums.income.toFixed(2)],
+      ["Savings contribution", nums.savings.toFixed(2)],
+      ...fields.map(([label, key]) => [label, nums[key].toFixed(2)]),
+      [],
+      ["Total expenses", total.toFixed(2)],
+      ["Left after expenses and savings", left.toFixed(2)],
+      ["Essential expenses estimate", essentials.toFixed(2)],
+      ["Suggested 3-month cushion", (essentials * 3).toFixed(2)],
+    ];
+    const csv = rows.map(row => row.map(cell => {
+      const value = String(cell ?? "");
+      return `"${value.replace(/"/g, '""')}"`;
+    }).join(",")).join("\r\n");
+    const blob = new Blob(["\uFEFF", csv], { type: "text/csv;charset=utf-8;" });
+    const url = URL.createObjectURL(blob);
+    const link = document.createElement("a");
+    link.href = url;
+    link.download = `breathing-room-budget-${new Date().toISOString().slice(0, 10)}.csv`;
+    document.body.appendChild(link);
+    link.click();
+    link.remove();
+    URL.revokeObjectURL(url);
+    setToast("Your budget CSV has been downloaded.");
+  };
+
   const signIn = async (mode: "in" | "up") => {
     if (!supabase) {
       setToast("Account features aren't configured yet. You can use and save your budget on this device.");
@@ -252,8 +283,12 @@ let active = true;
               <label htmlFor={`expense-${key}`}>{label}</label><div className="money-input"><span>$</span><input id={`expense-${key}`} type="number" min="0" max="999999999" step="0.01" inputMode="decimal" value={v[key]} onChange={e => set(key, e.target.value)} onBlur={() => set(key, String(safeNumber(v[key])))} /></div>
             </div>)}</div>
             <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", gap: 10, marginTop: 20, flexWrap: "wrap" }}>
-              <button className="btn" disabled={saveBusy || cloudLoading} onClick={() => void save()}>{saveBusy ? "Saving…" : cloudLoading ? "Loading account…" : "Save my budget"}</button>
-              <span className="notice">Your budget stays in this browser unless you sign in and enable cloud sync.</span>
+              <div className="actionrow">
+                <button className="btn" disabled={saveBusy || cloudLoading} onClick={() => void save()}>{saveBusy ? "Saving…" : cloudLoading ? "Loading account…" : "Save my budget"}</button>
+                <button className="btn secondary" onClick={downloadCsv}>Download CSV</button>
+                <button className="btn ghost" onClick={() => window.print()}>Save as PDF</button>
+              </div>
+              <span className="notice">Save keeps a copy on this device. CSV downloads your figures; Save as PDF opens your browser’s print dialog, where you can choose “Save as PDF”.</span>
             </div><div className="toast" role="status" aria-live="polite">{toast}</div>
           </section>
 

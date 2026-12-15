@@ -62,3 +62,18 @@ Until both IDs are valid, the site shows a labelled placeholder and does not req
 - Domain, hosting, FBR/tax registration, AdSense approval, and legal review are separate owner tasks.
 
 This project is a deployable starting point, not a guarantee of production certification, AdSense approval, legal compliance, or uninterrupted availability.
+
+
+## Exporting a budget
+
+From the planner, users can:
+- Save their budget in browser storage (and to Supabase when signed in and configured).
+- Download a CSV containing their income, savings, expense categories, and summary figures.
+- Use **Save as PDF** to open the browser print dialog and choose **Save as PDF**.
+
+## Before public launch
+
+- Configure the Supabase environment variables and apply `supabase/schema.sql` if account sync is enabled.
+- Add a monitored contact email and review the Privacy Policy and Terms for the actual operating business and audience.
+- Complete the applicable Google AdSense approval and consent requirements before enabling ads.
+- Test sign-up, sign-in, sign-out, cloud sync, CSV download, PDF printing, and mobile layouts on the deployed domain.
