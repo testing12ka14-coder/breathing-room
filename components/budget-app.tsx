@@ -4,6 +4,10 @@ import { useCallback, useEffect, useMemo, useState } from "react";
 import { supabase } from "./supabase";
 import { useAuth } from "./auth-provider";
 import AdSlot from "./ad-slot";
+import FinancialToolkit from "./financial-toolkit";
+import DailyBoost from "./daily-boost";
+import MoneyFaq from "./money-faq";
+import { CURRENCIES, LOCALES, currencyForLocale, currencySymbol, formatCurrency, getCurrencyOptions, isSupportedCurrency } from "@/lib/currency";
 
 const fields = [
   ["Housing / rent", "housing"], ["Utilities", "utilities"],
@@ -35,9 +39,6 @@ function normalizeValues(input: unknown): Values {
   }
   return result;
 }
-const money = (n: number) => new Intl.NumberFormat("en-US", {
-  style: "currency", currency: "USD", maximumFractionDigits: 2,
-}).format(Number.isFinite(n) ? n : 0);
 const safeNumber = (value: string) => {
   const parsed = Number(value);
   return Number.isFinite(parsed) ? Math.max(0, parsed) : 0;
@@ -53,6 +54,9 @@ export default function BudgetApp() {
   const [authBusy, setAuthBusy] = useState(false);
   const [saveBusy, setSaveBusy] = useState(false);
   const [cloudLoading, setCloudLoading] = useState(false);
+  const [currency, setCurrency] = useState("USD");
+  const [locale, setLocale] = useState("en-US");
+  const [settingsReady, setSettingsReady] = useState(false);
   const { session, ready } = useAuth();
 
   useEffect(() => {
@@ -61,7 +65,22 @@ export default function BudgetApp() {
       if (raw) {
         const parsed: unknown = JSON.parse(raw);
         setV(normalizeValues(parsed));
+        if (parsed && typeof parsed === "object") {
+          const savedCurrency = (parsed as Record<string, unknown>).currency;
+          const savedLocale = (parsed as Record<string, unknown>).locale;
+          if (typeof savedCurrency === "string" && isSupportedCurrency(savedCurrency)) setCurrency(savedCurrency);
+          else setCurrency("USD");
+          if (typeof savedLocale === "string" && LOCALES.some(([code]) => code === savedLocale)) setLocale(savedLocale);
+        } else setCurrency("USD");
+      } else if (typeof navigator !== "undefined") {
+        const browserLocale = navigator.language || "en-US";
+        setCurrency(currencyForLocale(browserLocale));
+        if (LOCALES.some(([code]) => code === browserLocale)) setLocale(browserLocale);
       }
+      const savedCurrency = localStorage.getItem("br-currency");
+      const savedLocale = localStorage.getItem("br-locale");
+      if (savedCurrency && isSupportedCurrency(savedCurrency)) setCurrency(savedCurrency);
+      if (savedLocale && LOCALES.some(([code]) => code === savedLocale)) setLocale(savedLocale);
       const rawHistory = localStorage.getItem("br-history");
       if (rawHistory) {
         const parsed: unknown = JSON.parse(rawHistory);
@@ -73,8 +92,22 @@ export default function BudgetApp() {
       }
     } catch {
       setToast("We couldn't read saved browser data. You can still start a new budget.");
-    }
+    } finally { setSettingsReady(true); }
   }, []);
+
+  useEffect(() => {
+    if (!settingsReady) return;
+    try { localStorage.setItem("br-currency", currency); localStorage.setItem("br-locale", locale); }
+    catch { setToast("Your browser could not save display preferences. Your budget is still usable."); }
+  }, [currency, locale, settingsReady]);
+
+  const money = (n: number) => formatCurrency(n, currency, locale);
+  const symbol = currencySymbol(currency, locale);
+  const changeCurrency = (next: string) => {
+    if (next === currency) return;
+    const accepted = window.confirm("Changing currency changes the currency label and formatting only. It does NOT convert your existing budget, goals, bills, debts, spending or subscriptions. Convert or update your amounts yourself before relying on the new currency. Continue?");
+    if (accepted) { setCurrency(next); setToast(`Currency display changed to ${next}. Existing numbers were not converted.`); }
+  };
 
   const nums = useMemo(() => Object.fromEntries(
     Object.entries(v).map(([key, value]) => [key, safeNumber(value)])
@@ -114,7 +147,9 @@ let active = true;
       } else if (data?.data && typeof data.data === "object" && !Array.isArray(data.data)) {
         const restored = normalizeValues(data.data);
         setV(restored);
-        try { localStorage.setItem("br-budget", JSON.stringify(restored)); } catch { /* Browser storage may be unavailable. */ }
+        if (typeof data.data.currency === "string" && isSupportedCurrency(data.data.currency)) setCurrency(data.data.currency);
+        if (typeof data.data.locale === "string" && LOCALES.some(([code]) => code === data.data.locale)) setLocale(data.data.locale);
+        try { localStorage.setItem("br-budget", JSON.stringify({ ...restored, currency: data.data.currency ?? currency, locale: data.data.locale ?? locale })); } catch { /* Browser storage may be unavailable. */ }
         setToast("Your saved budget has been loaded.");
       }
       setCloudLoading(false);
@@ -128,13 +163,14 @@ let active = true;
     setSaveBusy(true);
     const nextItem: HistoryItem = {
       label: "Monthly budget saved",
-      date: new Date().toLocaleDateString("en-US"),
+      date: new Date().toLocaleDateString(locale),
       left,
     };
     const nextHistory = [nextItem, ...history].slice(0, 8);
     let localSaved = false;
     try {
-      localStorage.setItem("br-budget", JSON.stringify(v));
+      const budgetToSave = { ...v, currency, locale };
+      localStorage.setItem("br-budget", JSON.stringify(budgetToSave));
       localStorage.setItem("br-history", JSON.stringify(nextHistory));
       localSaved = true;
       setHistory(nextHistory);
@@ -147,7 +183,7 @@ let active = true;
         const { error } = await supabase.from("budgets").upsert({
           user_id: session.user.id,
           name: "My monthly budget",
-          data: v,
+          data: { ...v, currency, locale },
           updated_at: new Date().toISOString(),
         }, { onConflict: "user_id,name" });
         setToast(error
@@ -159,23 +195,71 @@ let active = true;
     } catch {
       setToast(localSaved ? "Saved on this device. Cloud sync is temporarily unavailable." : "Could not save. Please try again.");
     } finally { setSaveBusy(false); }
-  }, [history, left, saveBusy, session, v]);
+  }, [history, left, saveBusy, session, v, currency, locale]);
+
+  const downloadFullBackup = () => {
+    try {
+      const keys = ["br-toolkit-v1", "br-daily-boost-favorite-v1"];
+      const data: Record<string, string | null> = {
+        "br-budget": JSON.stringify({ ...v, currency, locale }),
+        "br-history": JSON.stringify(history),
+        "br-currency": currency,
+        "br-locale": locale,
+      };
+      for (const key of keys) data[key] = localStorage.getItem(key);
+      const blob = new Blob([JSON.stringify({ app: "Breathing Room", version: 1, exportedAt: new Date().toISOString(), data }, null, 2)], { type: "application/json" });
+      const url = URL.createObjectURL(blob);
+      const link = document.createElement("a");
+      link.href = url; link.download = `breathing-room-full-backup-${new Date().toISOString().slice(0, 10)}.json`;
+      document.body.appendChild(link); link.click(); link.remove(); URL.revokeObjectURL(url);
+      setToast("Your full browser-data backup has been downloaded. Keep it private.");
+    } catch { setToast("We couldn't create a full backup. Check browser storage permissions and try again."); }
+  };
+
+  const restoreFullBackup = async (file?: File) => {
+    if (!file) return;
+    try {
+      const parsed = JSON.parse(await file.text()) as { app?: unknown; version?: unknown; data?: unknown };
+      if (parsed.app !== "Breathing Room" || parsed.version !== 1 || !parsed.data || typeof parsed.data !== "object" || Array.isArray(parsed.data)) throw new Error("Invalid backup");
+      const data = parsed.data as Record<string, unknown>;
+      const allowed = ["br-budget", "br-history", "br-toolkit-v1", "br-daily-boost-favorite-v1", "br-currency", "br-locale"];
+      if (!window.confirm("Restore this backup? It will replace the current Breathing Room data saved in this browser. Download a backup of your current data first if you may need it.")) return;
+      const previous = Object.fromEntries(allowed.map(key => [key, localStorage.getItem(key)]));
+      try {
+        for (const key of allowed) {
+          const value = data[key];
+          if (typeof value === "string") localStorage.setItem(key, value);
+          else if (value === null) localStorage.removeItem(key);
+        }
+      } catch (storageError) {
+        for (const key of allowed) {
+          const value = previous[key];
+          try { if (typeof value === "string") localStorage.setItem(key, value); else localStorage.removeItem(key); } catch { /* Best-effort rollback if browser storage is unavailable. */ }
+        }
+        throw storageError;
+      }
+      setToast("Backup restored. Reloading your planner…");
+      window.location.reload();
+    } catch { setToast("We couldn't restore that backup. Your current data was kept where browser storage allowed it."); }
+  };
 
   const downloadCsv = () => {
+    const fractionDigits = new Intl.NumberFormat(locale, { style: "currency", currency }).resolvedOptions().maximumFractionDigits;
+    const csvNumber = (n: number) => n.toFixed(fractionDigits);
     const rows = [
       ["Breathing Room — Monthly Budget"],
-      ["Exported", new Date().toLocaleString("en-US")],
+      ["Exported", new Date().toLocaleString(locale)],
       [],
-      ["Category", "Monthly amount (USD)"],
-      ["Take-home income", nums.income.toFixed(2)],
-      ["Savings contribution", nums.savings.toFixed(2)],
-      ["Current emergency savings balance", nums.emergencyFund.toFixed(2)],
-      ...fields.map(([label, key]) => [label, nums[key].toFixed(2)]),
+      ["Category", `Monthly amount (${currency})`],
+      ["Take-home income", csvNumber(nums.income)],
+      ["Savings contribution", csvNumber(nums.savings)],
+      ["Current emergency savings balance", csvNumber(nums.emergencyFund)],
+      ...fields.map(([label, key]) => [label, csvNumber(nums[key])]),
       [],
-      ["Total expenses", total.toFixed(2)],
-      ["Left after expenses and savings", left.toFixed(2)],
-      ["Essential expenses estimate", essentials.toFixed(2)],
-      ["Suggested 3-month cushion", (essentials * 3).toFixed(2)],
+      ["Total expenses", csvNumber(total)],
+      ["Left after expenses and savings", csvNumber(left)],
+      ["Essential expenses estimate", csvNumber(essentials)],
+      ["Suggested 3-month cushion", csvNumber(essentials * 3)],
     ];
     const csv = rows.map(row => row.map(cell => {
       const value = String(cell ?? "");
@@ -239,7 +323,7 @@ let active = true;
     <header className="topbar"><div className="shell nav">
       <a className="brand" href="#top" aria-label="Breathing Room home"><span className="brandmark">↗</span> breathing room</a>
       <nav className="navlinks" aria-label="Main navigation">
-        <a href="#planner">Planner</a><a href="#how">How it works</a><a href="#help">Free help</a>
+        <a href="#planner">Planner</a><a href="#financial-toolkit">Tools</a><a href="#daily-boost">Daily boost</a><a href="#help">Free help</a>
         <div className="authrow">{!ready && supabase
           ? <span className="pill">Loading account…</span>
           : session
@@ -255,7 +339,7 @@ let active = true;
       <section className="hero"><div>
         <div className="eyebrow">A little more clarity. A little less stress.</div>
         <h1>Make your money feel more <span style={{ color: "var(--green)" }}>manageable.</span></h1>
-        <p>A simple, private monthly budget planner for real US life. See where your money goes, find breathing room, and build a cushion one month at a time.</p>
+        <p>A simple, private monthly budget planner for everyday life. See where your money goes, find breathing room, and build a cushion one month at a time.</p>
         <div className="tabs"><a className="btn" href="#planner" style={{ textDecoration: "none" }}>Build my budget ↓</a><span className="pill">Free to use</span></div>
       </div><div className="hero-card">
         <div className="eyebrow">Your money, in perspective</div>
@@ -281,24 +365,26 @@ let active = true;
       <div className="dashboard" id="planner">
         <div className="maincol">
           <section className="panel"><div style={{ display: "flex", justifyContent: "space-between", gap: 10, alignItems: "start", flexWrap: "wrap" }}>
-            <div><h2>Your monthly snapshot</h2><p className="sub">Start with take-home income, then add your monthly costs.</p></div><span className="pill">USD · United States</span>
-          </div><div className="formgrid">
-            <div className="field"><label htmlFor="income">Monthly take-home income</label><div className="money-input"><span>$</span><input id="income" type="number" min="0" max="999999999" step="0.01" inputMode="decimal" value={v.income} onChange={e => set("income", e.target.value)} onBlur={() => set("income", String(safeNumber(v.income)))} /></div></div>
-            <div className="field"><label htmlFor="savings">Monthly savings contribution</label><div className="money-input"><span>$</span><input id="savings" type="number" min="0" max="999999999" step="0.01" inputMode="decimal" value={v.savings} onChange={e => set("savings", e.target.value)} onBlur={() => set("savings", String(safeNumber(v.savings)))} /></div></div>
-            <div className="field"><label htmlFor="emergencyFund">Current emergency savings balance</label><div className="money-input"><span>$</span><input id="emergencyFund" type="number" min="0" max="999999999" step="0.01" inputMode="decimal" value={v.emergencyFund} onChange={e => set("emergencyFund", e.target.value)} onBlur={() => set("emergencyFund", String(safeNumber(v.emergencyFund)))} /></div><span className="notice">Money set aside for unexpected essentials.</span></div>
+            <div><h2>Your monthly snapshot</h2><p className="sub">Start with take-home income, then add your monthly costs.</p></div><div className="display-settings"><label>Currency<select aria-label="Display currency" value={currency} onChange={e => changeCurrency(e.target.value)}>{getCurrencyOptions(locale).map(([code, name]) => <option key={code} value={code}>{code} — {name}</option>)}</select></label><label>Number & date format<select aria-label="Number and date format" value={locale} onChange={e => setLocale(e.target.value)}>{LOCALES.map(([code, name]) => <option key={code} value={code}>{name}</option>)}</select></label></div>
+          </div><p className="notice currency-note">Currency changes update labels and formatting only — they do not exchange or convert existing amounts. Your entries remain the same numbers.</p><div className="formgrid">
+            <div className="field"><label htmlFor="income">Monthly take-home income</label><div className="money-input"><span>{symbol}</span><input id="income" type="number" min="0" max="999999999" step="0.001" inputMode="decimal" value={v.income} onChange={e => set("income", e.target.value)} onBlur={() => set("income", String(safeNumber(v.income)))} /></div></div>
+            <div className="field"><label htmlFor="savings">Monthly savings contribution</label><div className="money-input"><span>{symbol}</span><input id="savings" type="number" min="0" max="999999999" step="0.001" inputMode="decimal" value={v.savings} onChange={e => set("savings", e.target.value)} onBlur={() => set("savings", String(safeNumber(v.savings)))} /></div></div>
+            <div className="field"><label htmlFor="emergencyFund">Current emergency savings balance</label><div className="money-input"><span>{symbol}</span><input id="emergencyFund" type="number" min="0" max="999999999" step="0.001" inputMode="decimal" value={v.emergencyFund} onChange={e => set("emergencyFund", e.target.value)} onBlur={() => set("emergencyFund", String(safeNumber(v.emergencyFund)))} /></div><span className="notice">Money set aside for unexpected essentials.</span></div>
           </div></section>
 
           <section className="panel"><h2>Where your money goes</h2><p className="sub">Use monthly averages. Estimates are completely fine.</p>
             <div className="expense-list">{fields.map(([label, key]) => <div className="field" key={key}>
-              <label htmlFor={`expense-${key}`}>{label}</label><div className="money-input"><span>$</span><input id={`expense-${key}`} type="number" min="0" max="999999999" step="0.01" inputMode="decimal" value={v[key]} onChange={e => set(key, e.target.value)} onBlur={() => set(key, String(safeNumber(v[key])))} /></div>
+              <label htmlFor={`expense-${key}`}>{label}</label><div className="money-input"><span>{symbol}</span><input id={`expense-${key}`} type="number" min="0" max="999999999" step="0.001" inputMode="decimal" value={v[key]} onChange={e => set(key, e.target.value)} onBlur={() => set(key, String(safeNumber(v[key])))} /></div>
             </div>)}</div>
             <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", gap: 10, marginTop: 20, flexWrap: "wrap" }}>
               <div className="actionrow">
                 <button className="btn" disabled={saveBusy || cloudLoading} onClick={() => void save()}>{saveBusy ? "Saving…" : cloudLoading ? "Loading account…" : "Save my budget"}</button>
                 <button className="btn secondary" onClick={downloadCsv}>Download CSV</button>
                 <button className="btn ghost" onClick={() => window.print()}>Save as PDF</button>
+                <button className="btn secondary" onClick={downloadFullBackup}>Full data backup</button>
+                <label className="btn ghost file-label">Restore backup<input type="file" accept="application/json,.json" onChange={e => { void restoreFullBackup(e.target.files?.[0]); e.currentTarget.value = ""; }} /></label>
               </div>
-              <span className="notice">Save keeps a copy on this device. CSV downloads your figures; Save as PDF opens your browser’s print dialog, where you can choose “Save as PDF”.</span>
+              <span className="notice">Save keeps a copy on this device. CSV downloads your figures; Save as PDF opens your browser’s print dialog. Full backup includes your budget, history, toolkit, saved thought and display preferences.</span>
             </div><div className="toast" role="status" aria-live="polite">{toast}</div>
           </section>
 
@@ -334,6 +420,12 @@ let active = true;
           </section>
         </div>
 
+        <DailyBoost />
+
+        <FinancialToolkit currency={currency} locale={locale} />
+
+        <MoneyFaq />
+
         <aside className="sidecol">
           <section className="panel"><h2>Safety cushion</h2><p className="sub">A starter goal: three months of essential expenses.</p><div className="goal">
             <span className="eyebrow">Suggested target</span><br/><strong>{money(essentials * 3)}</strong>
@@ -345,8 +437,8 @@ let active = true;
           <section className="panel"><h2>Recent activity</h2><p className="sub">Your latest saved plans on this device.</p>
             {history.length ? history.map((item, index) => <div className="activity" key={`${item.date}-${index}`}><div>{item.label}<small>{item.date}</small></div><strong className={item.left >= 0 ? "positive" : "negative"}>{money(item.left)}</strong></div>) : <p className="notice">No saved activity yet. Save your budget to see it here.</p>}
           </section>
-          <section className="panel" id="help"><h2>Free help in the U.S.</h2><p className="sub">If money is tight, these organizations may help you find support.</p>
-            {[["211 — local assistance", "https://www.211.org/"], ["NFCC — nonprofit credit counseling", "https://www.nfcc.org/"], ["CFPB — consumer tools", "https://www.consumerfinance.gov/"], ["IRS Free File", "https://www.irs.gov/filing/irs-free-file-do-your-federal-taxes-for-free"]].map(([label, url]) => <div className="activity" key={url}><a href={url} target="_blank" rel="noopener noreferrer" style={{ color: "var(--green)", textDecoration: "none" }}>{label} ↗</a></div>)}
+          <section className="panel" id="help"><h2>Financial support resources</h2><p className="sub">Choose resources that match your country. Availability and eligibility vary; check each organization directly.</p>
+            {[["Pakistan — SECP", "https://www.secp.gov.pk/"], ["United States — 211 assistance", "https://www.211.org/"], ["United States — NFCC counseling", "https://www.nfcc.org/"], ["United States — CFPB", "https://www.consumerfinance.gov/"], ["United Kingdom — MoneyHelper", "https://www.moneyhelper.org.uk/"], ["Australia — Moneysmart", "https://moneysmart.gov.au/"], ["Canada — Financial Consumer Agency", "https://www.canada.ca/en/financial-consumer-agency.html"]].map(([label, url]) => <div className="activity" key={url}><a href={url} target="_blank" rel="noopener noreferrer" style={{ color: "var(--green)", textDecoration: "none" }}>{label} ↗</a></div>)}
           </section>
           <section className="panel"><span className="eyebrow">Breathing Room</span><h2 style={{ marginTop: 8 }}>Free tools. More breathing room.</h2><p className="sub">Use the planner at no cost. We may add optional upgrades in the future; no payment is collected today.</p></section>
         </aside>

@@ -1,7 +1,6 @@
 import type { MetadataRoute } from "next";
 export default function sitemap(): MetadataRoute.Sitemap {
-  const configured = process.env.NEXT_PUBLIC_SITE_URL;
-  if (!configured) return [];
+  const configured = process.env.NEXT_PUBLIC_SITE_URL || "https://breathing-room-roan.vercel.app";
   const base = configured.replace(/\/$/, "");
   return [
     { url: base, lastModified: new Date(), changeFrequency: "weekly", priority: 1 },

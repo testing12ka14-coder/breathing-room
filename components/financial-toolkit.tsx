@@ -1,0 +1,134 @@
+"use client";
+
+import { useEffect, useMemo, useState } from "react";
+import { formatCurrency } from "@/lib/currency";
+
+type Goal = { id: string; name: string; target: number; saved: number; monthly: number; deadline: string };
+type Bill = { id: string; name: string; amount: number; due: string; paid: boolean };
+type Debt = { id: string; name: string; balance: number; apr: number; payment: number };
+type Transaction = { id: string; name: string; category: string; amount: number; date: string };
+type Subscription = { id: string; name: string; amount: number; frequency: "monthly" | "yearly"; nextDate: string; active: boolean };
+type Store = { goals: Goal[]; bills: Bill[]; debts: Debt[]; transactions: Transaction[]; subscriptions: Subscription[] };
+const KEY = "br-toolkit-v1";
+const empty: Store = { goals: [], bills: [], debts: [], transactions: [], subscriptions: [] };
+const id = () => `${Date.now()}-${Math.random().toString(36).slice(2, 8)}`;
+const amount = (n: number, currency: string, locale: string) => formatCurrency(n, currency, locale);
+const num = (v: string) => Math.min(999999999, Math.max(0, Number.isFinite(Number(v)) ? Number(v) : 0));
+const today = () => { const d = new Date(); return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,"0")}-${String(d.getDate()).padStart(2,"0")}`; };
+const monthKey = (date: string) => date.slice(0, 7);
+const displayDate = (date: string, locale: string) => validDate(date) ? new Date(`${date}T12:00:00`).toLocaleDateString(locale) : date;
+const validDate = (value: unknown): value is string => typeof value === "string" && /^\d{4}-\d{2}-\d{2}$/.test(value) && !Number.isNaN(Date.parse(`${value}T00:00:00`));
+const validName = (value: unknown): value is string => typeof value === "string" && value.trim().length > 0 && value.length <= 120;
+const validAmount = (value: unknown): value is number => typeof value === "number" && Number.isFinite(value) && value >= 0 && value <= 999999999;
+function sanitizeStore(value: Partial<Store>): Store {
+  const list = (input: unknown): unknown[] => Array.isArray(input) ? input.slice(0, 1000) : [];
+  const goals = list(value.goals).filter((x): x is Goal => !!x && typeof x === "object" && typeof (x as Goal).id === "string" && validName((x as Goal).name) && validAmount((x as Goal).target) && (x as Goal).target > 0 && validAmount((x as Goal).saved) && validAmount((x as Goal).monthly) && (x as Goal).saved <= (x as Goal).target && (!((x as Goal).deadline) || validDate((x as Goal).deadline)));
+  const bills = list(value.bills).filter((x): x is Bill => !!x && typeof x === "object" && typeof (x as Bill).id === "string" && validName((x as Bill).name) && validAmount((x as Bill).amount) && (x as Bill).amount > 0 && validDate((x as Bill).due) && typeof (x as Bill).paid === "boolean");
+  const debts = list(value.debts).filter((x): x is Debt => !!x && typeof x === "object" && typeof (x as Debt).id === "string" && validName((x as Debt).name) && validAmount((x as Debt).balance) && (x as Debt).balance > 0 && typeof (x as Debt).apr === "number" && Number.isFinite((x as Debt).apr) && (x as Debt).apr >= 0 && (x as Debt).apr <= 100 && validAmount((x as Debt).payment) && (x as Debt).payment > 0);
+  const transactions = list(value.transactions).filter((x): x is Transaction => !!x && typeof x === "object" && typeof (x as Transaction).id === "string" && validName((x as Transaction).name) && validName((x as Transaction).category) && validAmount((x as Transaction).amount) && (x as Transaction).amount > 0 && validDate((x as Transaction).date));
+  const subscriptions = list(value.subscriptions).filter((x): x is Subscription => !!x && typeof x === "object" && typeof (x as Subscription).id === "string" && validName((x as Subscription).name) && validAmount((x as Subscription).amount) && (x as Subscription).amount > 0 && ((x as Subscription).frequency === "monthly" || (x as Subscription).frequency === "yearly") && validDate((x as Subscription).nextDate) && typeof (x as Subscription).active === "boolean");
+  return { goals, bills, debts, transactions, subscriptions };
+}
+function payoffMonths(balance: number, apr: number, payment: number): number | null {
+  if (balance <= 0) return 0;
+  if (payment <= 0 || apr < 0 || apr > 100) return null;
+  const monthlyRate = apr / 1200;
+  if (monthlyRate === 0) return Math.ceil(balance / payment);
+  const interest = balance * monthlyRate;
+  if (payment <= interest) return null;
+  const months = Math.ceil(-Math.log(1 - (monthlyRate * balance) / payment) / Math.log(1 + monthlyRate));
+  return Number.isFinite(months) && months > 0 && months <= 1200 ? months : null;
+}
+
+export default function FinancialToolkit({ currency, locale }: { currency: string; locale: string }) {
+  const [data, setData] = useState<Store>(empty);
+  const [tab, setTab] = useState("goals");
+  const [loaded, setLoaded] = useState(false);
+  const [notice, setNotice] = useState("");
+  const [goal, setGoal] = useState({ name: "", target: "", saved: "", monthly: "", deadline: "" });
+  const [bill, setBill] = useState({ name: "", amount: "", due: today() });
+  const [debt, setDebt] = useState({ name: "", balance: "", apr: "", payment: "" });
+  const [tx, setTx] = useState({ name: "", category: "Groceries", amount: "", date: today() });
+  const [sub, setSub] = useState({ name: "", amount: "", frequency: "monthly" as "monthly" | "yearly", nextDate: today() });
+
+  useEffect(() => {
+    try {
+      const raw = localStorage.getItem(KEY);
+      if (raw) {
+        const parsed = JSON.parse(raw) as Partial<Store>;
+        setData(sanitizeStore(parsed));
+      }
+    } catch { setNotice("We couldn't read saved toolkit data. You can still add new items or restore a backup."); }
+    setLoaded(true);
+  }, []);
+  useEffect(() => {
+    if (!loaded) return;
+    try { localStorage.setItem(KEY, JSON.stringify(data)); }
+    catch { setNotice("Browser storage is full or unavailable. Download a backup and check your browser storage."); }
+  }, [data, loaded]);
+
+  const currentMonth = monthKey(today());
+  const totals = useMemo(() => ({
+    bills: data.bills.filter(x => !x.paid).reduce((s, x) => s + (Number(x.amount) || 0), 0),
+    debt: data.debts.reduce((s, x) => s + (Number(x.balance) || 0), 0),
+    spending: data.transactions.filter(x => monthKey(x.date) === currentMonth).reduce((s, x) => s + (Number(x.amount) || 0), 0),
+    subscriptions: data.subscriptions.filter(x => x.active).reduce((s, x) => s + (Number(x.amount) || 0) / (x.frequency === "yearly" ? 12 : 1), 0),
+  }), [data, currentMonth]);
+
+  const addGoal = () => {
+    const target = num(goal.target); const saved = num(goal.saved);
+    if (!goal.name.trim() || target <= 0 || saved > target) { setNotice("Add a goal name and target. Your saved amount cannot be greater than the target."); return; }
+    setData(d => ({ ...d, goals: [{ id: id(), name: goal.name.trim(), target, saved, monthly: num(goal.monthly), deadline: goal.deadline }, ...d.goals] }));
+    setGoal({ name: "", target: "", saved: "", monthly: "", deadline: "" }); setNotice("Savings goal added.");
+  };
+  const addBill = () => {
+    if (!bill.name.trim() || num(bill.amount) <= 0 || !bill.due) { setNotice("Add a bill name, amount and due date."); return; }
+    setData(d => ({ ...d, bills: [...d.bills, { id: id(), name: bill.name.trim(), amount: num(bill.amount), due: bill.due, paid: false }].sort((a,b) => a.due.localeCompare(b.due)) }));
+    setBill({ name: "", amount: "", due: today() }); setNotice("Bill added.");
+  };
+  const addDebt = () => {
+    if (!debt.name.trim() || num(debt.balance) <= 0 || num(debt.payment) <= 0 || num(debt.apr) > 100) { setNotice("Enter a debt name, balance, monthly payment and APR between 0% and 100%."); return; }
+    setData(d => ({ ...d, debts: [...d.debts, { id: id(), name: debt.name.trim(), balance: num(debt.balance), apr: num(debt.apr), payment: num(debt.payment) }] }));
+    setDebt({ name: "", balance: "", apr: "", payment: "" }); setNotice("Debt added.");
+  };
+  const addTransaction = () => {
+    if (!tx.name.trim() || num(tx.amount) <= 0 || !tx.date) { setNotice("Add a description, amount and date."); return; }
+    setData(d => ({ ...d, transactions: [{ id: id(), name: tx.name.trim(), category: tx.category, amount: num(tx.amount), date: tx.date }, ...d.transactions].slice(0, 1000) }));
+    setTx({ name: "", category: "Groceries", amount: "", date: today() }); setNotice("Expense recorded.");
+  };
+  const addSubscription = () => {
+    if (!sub.name.trim() || num(sub.amount) <= 0 || !sub.nextDate) { setNotice("Add a subscription name, amount and next billing date."); return; }
+    setData(d => ({ ...d, subscriptions: [{ id: id(), name: sub.name.trim(), amount: num(sub.amount), frequency: sub.frequency, nextDate: sub.nextDate, active: true }, ...d.subscriptions] }));
+    setSub({ name: "", amount: "", frequency: "monthly", nextDate: today() }); setNotice("Subscription added.");
+  };
+  const backup = () => {
+    const blob = new Blob([JSON.stringify({ version: 3, exportedAt: new Date().toISOString(), currency, locale, ...data }, null, 2)], { type: "application/json" });
+    const url = URL.createObjectURL(blob); const a = document.createElement("a"); a.href = url; a.download = `breathing-room-backup-${today()}.json`; document.body.appendChild(a); a.click(); a.remove(); window.setTimeout(() => URL.revokeObjectURL(url), 1000); setNotice("Your toolkit backup has been downloaded.");
+  };
+  const restore = async (file?: File) => {
+    if (!file) return;
+    try {
+      const parsed = JSON.parse(await file.text()) as Partial<Store> & { version?: number; currency?: string; locale?: string };
+      if (!parsed || !Array.isArray(parsed.goals) || !Array.isArray(parsed.bills) || !Array.isArray(parsed.debts) || !Array.isArray(parsed.transactions)) throw new Error("Invalid backup");
+      if ([parsed.goals, parsed.bills, parsed.debts, parsed.transactions].some(list => list.length > 1000)) throw new Error("Backup too large");
+      setData(sanitizeStore(parsed));
+      setNotice(parsed.currency && parsed.currency !== currency ? `Backup amounts were restored. Note: this backup was labeled ${parsed.currency}; your current display is ${currency}. No currency conversion was performed.` : "Backup restored on this device. Review the restored information before relying on it.");
+    } catch { setNotice("That file isn't a valid Breathing Room toolkit backup. Your current data was not changed."); }
+  };
+  const remove = (kind: keyof Store, itemId: string) => setData(d => ({ ...d, [kind]: (d[kind] as {id:string}[]).filter(x => x.id !== itemId) }));
+  const tabs = [{ id: "goals", label: "Savings goals" }, { id: "bills", label: "Bill tracker" }, { id: "debts", label: "Debt planner" }, { id: "spending", label: "Spending log" }, { id: "subscriptions", label: "Subscriptions" }, { id: "backup", label: "Data backup" }];
+
+  return <section className="panel toolkit" id="financial-toolkit">
+    <div className="toolkit-head"><div><span className="eyebrow">Your next level</span><h2>Financial toolkit</h2><p className="sub">Plan ahead, track the details, and keep your financial picture organized. Your toolkit stays in this browser unless you export a backup.</p></div><span className="pill">Free tools</span></div>
+    <div className="toolkit-stats"><div><span>Unpaid bills</span><strong>{amount(totals.bills, currency, locale)}</strong></div><div><span>Debt tracked</span><strong>{amount(totals.debt, currency, locale)}</strong></div><div><span>Spending this month</span><strong>{amount(totals.spending, currency, locale)}</strong></div><div><span>Subscriptions / month</span><strong>{amount(totals.subscriptions, currency, locale)}</strong></div></div>
+    <div className="tool-tabs" role="tablist" aria-label="Financial tools">{tabs.map(t => <button key={t.id} type="button" role="tab" aria-selected={tab===t.id} className={tab===t.id ? "active" : ""} onClick={() => setTab(t.id)}>{t.label}</button>)}</div>
+    {tab === "goals" && <div className="tool-content"><h3>Turn a goal into a monthly plan</h3><p className="notice">Examples: emergency fund, a trip, education, a car repair fund, or a large purchase.</p><div className="tool-form"><label>Goal name<input value={goal.name} onChange={e=>setGoal({...goal,name:e.target.value})} placeholder="e.g. Emergency fund" /></label><label>Target amount ({currency})<input type="number" min="0.01" max="999999999" value={goal.target} onChange={e=>setGoal({...goal,target:e.target.value})} /></label><label>Already saved ({currency})<input type="number" min="0" value={goal.saved} onChange={e=>setGoal({...goal,saved:e.target.value})} /></label><label>Monthly contribution ({currency})<input type="number" min="0" value={goal.monthly} onChange={e=>setGoal({...goal,monthly:e.target.value})} /></label><label>Target date<input type="date" min={today()} value={goal.deadline} onChange={e=>setGoal({...goal,deadline:e.target.value})} /></label><button className="btn" type="button" onClick={addGoal}>Add savings goal</button></div>
+      {data.goals.length ? data.goals.map(g => { const pct = Math.min(100, g.target ? g.saved/g.target*100 : 0); const remaining = Math.max(0,g.target-g.saved); return <div className="tool-item" key={g.id}><div className="tool-item-top"><strong>{g.name}</strong><button className="text-button" type="button" onClick={()=>remove("goals",g.id)}>Remove</button></div><div className="tool-progress"><span style={{width:`${pct}%`}} /></div><p className="notice">{amount(g.saved, currency, locale)} saved of {amount(g.target, currency, locale)} · {pct.toFixed(0)}% complete · {amount(remaining, currency, locale)} to go</p><p className="notice">{remaining === 0 ? "Goal reached. Well done." : g.monthly > 0 ? `At ${amount(g.monthly, currency, locale)}/month: about ${Math.ceil(remaining/g.monthly)} months remaining.` : "Add a monthly contribution to estimate your timeline."} {g.deadline ? `Target date: ${displayDate(g.deadline, locale)}.` : ""}</p></div>; }) : <p className="empty-tool">No goals yet. Add one above to start tracking progress.</p>}</div>}
+    {tab === "bills" && <div className="tool-content"><h3>Keep upcoming bills visible</h3><div className="tool-form"><label>Bill name<input value={bill.name} onChange={e=>setBill({...bill,name:e.target.value})} placeholder="e.g. Electricity" /></label><label>Amount ({currency})<input type="number" min="0.01" value={bill.amount} onChange={e=>setBill({...bill,amount:e.target.value})} /></label><label>Due date<input type="date" value={bill.due} onChange={e=>setBill({...bill,due:e.target.value})} /></label><button className="btn" type="button" onClick={addBill}>Add bill</button></div>{data.bills.length ? data.bills.map(b=><div className="tool-item tool-row" key={b.id}><label className="bill-check"><input type="checkbox" checked={b.paid} onChange={e=>setData(d=>({...d,bills:d.bills.map(x=>x.id===b.id?{...x,paid:e.target.checked}:x)}))}/><span><strong className={b.paid?"is-paid":""}>{b.name}</strong><small>{b.paid ? "Paid" : b.due < today() ? `Overdue · Due ${displayDate(b.due, locale)}` : b.due === today() ? "Due today" : `Due ${displayDate(b.due, locale)}`}</small></span></label><strong>{amount(b.amount, currency, locale)}</strong><button className="text-button" type="button" onClick={()=>remove("bills",b.id)}>Remove</button></div>):<p className="empty-tool">No bills added yet.</p>}</div>}
+    {tab === "debts" && <div className="tool-content"><h3>See what it takes to pay down debt</h3><p className="notice">Estimates assume a fixed monthly payment and monthly interest. Actual lender calculations, fees and payment timing may differ.</p><div className="tool-form"><label>Debt name<input value={debt.name} onChange={e=>setDebt({...debt,name:e.target.value})} placeholder="e.g. Credit card" /></label><label>Current balance ({currency})<input type="number" min="0.01" value={debt.balance} onChange={e=>setDebt({...debt,balance:e.target.value})} /></label><label>APR (%)<input type="number" min="0" max="100" step="0.01" value={debt.apr} onChange={e=>setDebt({...debt,apr:e.target.value})} /></label><label>Monthly payment ({currency})<input type="number" min="0.01" value={debt.payment} onChange={e=>setDebt({...debt,payment:e.target.value})} /></label><button className="btn" type="button" onClick={addDebt}>Add debt</button></div>{data.debts.length ? data.debts.map(d=>{const months=payoffMonths(d.balance,d.apr,d.payment);return <div className="tool-item" key={d.id}><div className="tool-item-top"><strong>{d.name}</strong><button className="text-button" type="button" onClick={()=>remove("debts",d.id)}>Remove</button></div><p className="notice">Balance: {amount(d.balance, currency, locale)} · APR: {d.apr}% · Payment: {amount(d.payment, currency, locale)}/month</p><p className="notice">{months===null?"This payment may not cover monthly interest, or the payoff period is unusually long. Review the payment or ask your lender for an exact payoff figure.":months===0?"No balance remaining.":`Estimated payoff: ${months} months (${(months/12).toFixed(1)} years), excluding fees and rate changes.`}</p></div>}) : <p className="empty-tool">No debts tracked yet.</p>}</div>}
+    {tab === "spending" && <div className="tool-content"><h3>Record day-to-day spending</h3><div className="tool-form"><label>Description<input value={tx.name} onChange={e=>setTx({...tx,name:e.target.value})} placeholder="e.g. Weekly groceries" /></label><label>Category<select value={tx.category} onChange={e=>setTx({...tx,category:e.target.value})}>{["Housing","Utilities","Groceries","Transport","Health","Debt","Shopping","Dining","Entertainment","Other"].map(c=><option key={c}>{c}</option>)}</select></label><label>Amount ({currency})<input type="number" min="0.01" value={tx.amount} onChange={e=>setTx({...tx,amount:e.target.value})}/></label><label>Date<input type="date" value={tx.date} onChange={e=>setTx({...tx,date:e.target.value})}/></label><button className="btn" type="button" onClick={addTransaction}>Record expense</button></div>{data.transactions.length ? <><div className="category-totals">{Array.from(data.transactions.filter(x=>monthKey(x.date)===currentMonth).reduce((m,x)=>m.set(x.category,(m.get(x.category)||0)+x.amount),new Map<string,number>())).sort((a,b)=>b[1]-a[1]).map(([c,n])=><div key={c}><span>{c}</span><strong>{amount(n, currency, locale)}</strong></div>)}</div>{data.transactions.slice(0,30).map(x=><div className="tool-item tool-row" key={x.id}><span><strong>{x.name}</strong><small>{x.category} · {displayDate(x.date, locale)}</small></span><strong>{amount(x.amount, currency, locale)}</strong><button className="text-button" type="button" onClick={()=>remove("transactions",x.id)}>Remove</button></div>)}<p className="notice">Category totals show this month. Latest 30 entries are displayed; up to 1,000 are kept on this device.</p></>:<p className="empty-tool">No spending entries yet. Record purchases to see category totals.</p>}</div>}
+    {tab === "subscriptions" && <div className="tool-content"><h3>Know what renews automatically</h3><p className="notice">Track streaming, software, memberships and other recurring charges. This is a reminder list; it does not cancel subscriptions.</p><div className="tool-form"><label>Service<input value={sub.name} onChange={e=>setSub({...sub,name:e.target.value})} placeholder="e.g. Music subscription" /></label><label>Charge ({currency})<input type="number" min="0.01" value={sub.amount} onChange={e=>setSub({...sub,amount:e.target.value})}/></label><label>Frequency<select value={sub.frequency} onChange={e=>setSub({...sub,frequency:e.target.value as "monthly"|"yearly"})}><option value="monthly">Monthly</option><option value="yearly">Yearly</option></select></label><label>Next billing date<input type="date" value={sub.nextDate} onChange={e=>setSub({...sub,nextDate:e.target.value})}/></label><button className="btn" type="button" onClick={addSubscription}>Add subscription</button></div>{data.subscriptions.length ? data.subscriptions.map(x=><div className="tool-item tool-row" key={x.id}><span><strong>{x.name}</strong><small>{amount(x.amount, currency, locale)} / {x.frequency === "yearly" ? "year" : "month"} · Next charge {displayDate(x.nextDate, locale)} · {x.active ? "Active" : "Paused"}</small></span><button className="text-button" type="button" onClick={()=>setData(d=>({...d,subscriptions:d.subscriptions.map(s=>s.id===x.id?{...s,active:!s.active}:s)}))}>{x.active ? "Pause" : "Resume"}</button><button className="text-button" type="button" onClick={()=>remove("subscriptions",x.id)}>Remove</button></div>):<p className="empty-tool">No subscriptions tracked yet.</p>}</div>}
+    {tab === "backup" && <div className="tool-content"><h3>Your data belongs to you</h3><p className="notice">Download a portable JSON backup of goals, bills, debts, spending and subscriptions. Restoring replaces current toolkit data on this device. Your main monthly budget is exported separately using its CSV/PDF controls.</p><div className="actionrow"><button className="btn" type="button" onClick={backup}>Download backup</button><label className="btn secondary file-label">Restore backup<input type="file" accept="application/json,.json" onChange={e=>{void restore(e.target.files?.[0]);e.currentTarget.value="";}}/></label></div><p className="notice">Never share a backup publicly; it may contain personal financial details. Toolkit records are stored in this browser and do not sync to your account or another device.</p></div>}
+    <p className="toast" role="status" aria-live="polite">{notice}</p>
+  </section>;
+}
