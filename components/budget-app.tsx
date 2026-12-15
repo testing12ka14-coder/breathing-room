@@ -1,0 +1,306 @@
+"use client";
+
+import { useCallback, useEffect, useMemo, useState } from "react";
+import { supabase } from "./supabase";
+import { useAuth } from "./auth-provider";
+import AdSlot from "./ad-slot";
+
+const fields = [
+  ["Housing / rent", "housing"], ["Utilities", "utilities"],
+  ["Groceries", "groceries"], ["Car, gas & transit", "transport"],
+  ["Health insurance & medical", "health"], ["Debt minimums", "debt"],
+  ["Phone & internet", "phone"], ["Childcare & family", "family"],
+  ["Subscriptions & fun", "fun"], ["Other expenses", "other"],
+] as const;
+
+type BudgetKey = "income" | "savings" | (typeof fields)[number][1];
+type Values = Record<BudgetKey, string>;
+type HistoryItem = { label: string; date: string; left: number };
+
+const initial: Values = {
+  income: "", savings: "", housing: "", utilities: "", groceries: "",
+  transport: "", health: "", debt: "", phone: "", family: "", fun: "", other: "",
+};
+const budgetKeys: BudgetKey[] = ["income", "savings", ...fields.map(([, key]) => key)];
+function normalizeValues(input: unknown): Values {
+  const source = input && typeof input === "object" && !Array.isArray(input)
+    ? input as Record<string, unknown> : {};
+  const result = { ...initial };
+  for (const key of budgetKeys) {
+    const value = source[key];
+    if ((typeof value === "string" || typeof value === "number") && String(value).trim() !== "") {
+      const parsed = Number(value);
+      if (Number.isFinite(parsed)) result[key] = String(Math.min(999999999, Math.max(0, parsed)));
+    }
+  }
+  return result;
+}
+const money = (n: number) => new Intl.NumberFormat("en-US", {
+  style: "currency", currency: "USD", maximumFractionDigits: 2,
+}).format(Number.isFinite(n) ? n : 0);
+const safeNumber = (value: string) => {
+  const parsed = Number(value);
+  return Number.isFinite(parsed) ? Math.max(0, parsed) : 0;
+};
+
+export default function BudgetApp() {
+  const [v, setV] = useState<Values>(initial);
+  const [history, setHistory] = useState<HistoryItem[]>([]);
+  const [toast, setToast] = useState("");
+  const [authOpen, setAuthOpen] = useState(false);
+  const [email, setEmail] = useState("");
+  const [password, setPassword] = useState("");
+  const [authBusy, setAuthBusy] = useState(false);
+  const [saveBusy, setSaveBusy] = useState(false);
+  const [cloudLoading, setCloudLoading] = useState(false);
+  const { session, ready } = useAuth();
+
+  useEffect(() => {
+    try {
+      const raw = localStorage.getItem("br-budget");
+      if (raw) {
+        const parsed: unknown = JSON.parse(raw);
+        setV(normalizeValues(parsed));
+      }
+      const rawHistory = localStorage.getItem("br-history");
+      if (rawHistory) {
+        const parsed: unknown = JSON.parse(rawHistory);
+        if (Array.isArray(parsed)) {
+          setHistory(parsed.filter((item): item is HistoryItem =>
+            !!item && typeof item.label === "string" && typeof item.date === "string" && Number.isFinite(item.left)
+          ).slice(0, 8));
+        }
+      }
+    } catch {
+      setToast("We couldn't read saved browser data. You can still start a new budget.");
+    }
+  }, []);
+
+  const nums = useMemo(() => Object.fromEntries(
+    Object.entries(v).map(([key, value]) => [key, safeNumber(value)])
+  ) as Record<BudgetKey, number>, [v]);
+  const total = fields.reduce((sum, [, key]) => sum + nums[key], 0);
+  const left = nums.income - total - nums.savings;
+  const essentials = nums.housing + nums.utilities + nums.groceries + nums.transport + nums.health;
+  const expenseWidth = nums.income > 0 ? Math.min(100, total / nums.income * 100) : 0;
+  const savingsWidth = nums.income > 0 ? Math.min(100 - expenseWidth, nums.savings / nums.income * 100) : 0;
+  const remainingWidth = Math.max(0, 100 - expenseWidth - savingsWidth);
+
+  const set = (key: BudgetKey, value: string) => setV(old => ({ ...old, [key]: value }));
+
+  useEffect(() => {
+    if (!ready || !session || !supabase) return;
+const client = supabase;
+const userId = session.user.id;
+let active = true;
+    const loadCloudBudget = async () => {
+      setCloudLoading(true);
+      const { data, error } = await client
+        .from("budgets").select("data")
+        .eq("user_id", userId)
+        .eq("name", "My monthly budget")
+        .maybeSingle();
+      if (!active) return;
+      if (error) {
+        setToast("You're signed in, but cloud sync isn't ready. Your device copy is still available.");
+      } else if (data?.data && typeof data.data === "object" && !Array.isArray(data.data)) {
+        const restored = normalizeValues(data.data);
+        setV(restored);
+        try { localStorage.setItem("br-budget", JSON.stringify(restored)); } catch { /* Browser storage may be unavailable. */ }
+        setToast("Your saved budget has been loaded.");
+      }
+      setCloudLoading(false);
+    };
+    void loadCloudBudget();
+    return () => { active = false; };
+  }, [ready, session]);
+
+  const save = useCallback(async () => {
+    if (saveBusy) return;
+    setSaveBusy(true);
+    const nextItem: HistoryItem = {
+      label: "Monthly budget saved",
+      date: new Date().toLocaleDateString("en-US"),
+      left,
+    };
+    const nextHistory = [nextItem, ...history].slice(0, 8);
+    let localSaved = false;
+    try {
+      localStorage.setItem("br-budget", JSON.stringify(v));
+      localStorage.setItem("br-history", JSON.stringify(nextHistory));
+      localSaved = true;
+      setHistory(nextHistory);
+    } catch {
+      setToast("Browser storage is unavailable. Check your browser privacy settings and try again.");
+    }
+
+    try {
+      if (session && supabase) {
+        const { error } = await supabase.from("budgets").upsert({
+          user_id: session.user.id,
+          name: "My monthly budget",
+          data: v,
+          updated_at: new Date().toISOString(),
+        }, { onConflict: "user_id,name" });
+        setToast(error
+          ? (localSaved ? "Saved on this device. Cloud sync failed; check your account database setup." : "Could not save. Please try again.")
+          : "Your budget is saved to your account.");
+      } else if (localSaved) {
+        setToast("Budget saved on this device. Sign in to sync it across devices.");
+      }
+    } catch {
+      setToast(localSaved ? "Saved on this device. Cloud sync is temporarily unavailable." : "Could not save. Please try again.");
+    } finally { setSaveBusy(false); }
+  }, [history, left, saveBusy, session, v]);
+
+  const signIn = async (mode: "in" | "up") => {
+    if (!supabase) {
+      setToast("Account features aren't configured yet. You can use and save your budget on this device.");
+      return;
+    }
+    if (!email.trim() || !/^\S+@\S+\.\S+$/.test(email)) {
+      setToast("Enter a valid email address."); return;
+    }
+    if (password.length < 8) {
+      setToast("Use a password with at least 8 characters."); return;
+    }
+    setAuthBusy(true);
+    try {
+      const result = mode === "in"
+        ? await supabase.auth.signInWithPassword({ email: email.trim(), password })
+        : await supabase.auth.signUp({ email: email.trim(), password, options: { emailRedirectTo: window.location.origin } });
+      setToast(result.error?.message ?? (mode === "up"
+        ? "Account created. Check your email if confirmation is enabled."
+        : "Signed in successfully."));
+    } catch {
+      setToast("We couldn't complete sign-in. Check your connection and try again.");
+    } finally { setAuthBusy(false); }
+  };
+
+  const signInWithGoogle = async () => {
+    if (!supabase) { setToast("Google sign-in isn't configured yet. You can still use the planner without an account."); return; }
+    setAuthBusy(true);
+    try {
+      const { error } = await supabase.auth.signInWithOAuth({
+        provider: "google", options: { redirectTo: window.location.origin },
+      });
+      if (error) setToast(error.message);
+    } catch { setToast("Google sign-in couldn't start. Please try again."); }
+    finally { setAuthBusy(false); }
+  };
+
+  const signOut = async () => {
+    if (!supabase) return;
+    const { error } = await supabase.auth.signOut();
+    setToast(error ? "Couldn't sign out. Please try again." : "You are signed out.");
+  };
+
+  return <>
+    <header className="topbar"><div className="shell nav">
+      <a className="brand" href="#top" aria-label="Breathing Room home"><span className="brandmark">↗</span> breathing room</a>
+      <nav className="navlinks" aria-label="Main navigation">
+        <a href="#planner">Planner</a><a href="#how">How it works</a><a href="#help">Free help</a>
+        <div className="authrow">{!ready && supabase
+          ? <span className="pill">Loading account…</span>
+          : session
+            ? <><span className="pill">Account</span><button className="btn ghost" onClick={signOut}>Sign out</button></>
+            : supabase
+              ? <button className="btn secondary" onClick={() => setAuthOpen(open => !open)}>Sign in</button>
+              : <span className="pill">Private · On this device</span>}
+        </div>
+      </nav>
+    </div></header>
+
+    <main className="shell" id="top">
+      <section className="hero"><div>
+        <div className="eyebrow">A little more clarity. A little less stress.</div>
+        <h1>Make your money feel more <span style={{ color: "var(--green)" }}>manageable.</span></h1>
+        <p>A simple, private monthly budget planner for real US life. See where your money goes, find breathing room, and build a cushion one month at a time.</p>
+        <div className="tabs"><a className="btn" href="#planner" style={{ textDecoration: "none" }}>Build my budget ↓</a><span className="pill">Free to use</span></div>
+      </div><div className="hero-card">
+        <div className="eyebrow">Your money, in perspective</div>
+        <div><small>Every month is a fresh start.</small><br/><strong>Small steps<br/>add up.</strong></div>
+        <div className="statline">✳ A calmer plan starts here</div>
+      </div></section>
+      <AdSlot />
+
+      {authOpen && <section className="panel" style={{ maxWidth: 520, margin: "0 auto 20px" }}>
+        <h2>Your account</h2><p className="sub">Sign in to keep your budget synced to your account. An account is optional.</p>
+        <div className="formgrid">
+          <div className="field"><label htmlFor="account-email">Email</label><input id="account-email" type="email" autoComplete="email" value={email} onChange={e => setEmail(e.target.value)} placeholder="you@example.com" /></div>
+          <div className="field"><label htmlFor="account-password">Password</label><input id="account-password" type="password" autoComplete="current-password" value={password} onChange={e => setPassword(e.target.value)} placeholder="At least 8 characters" /></div>
+        </div>
+        <div style={{ display: "flex", gap: 9, marginTop: 15, flexWrap: "wrap" }}>
+          <button className="btn" disabled={authBusy} onClick={() => void signIn("in")}>{authBusy ? "Please wait…" : "Sign in"}</button>
+          <button className="btn secondary" disabled={authBusy} onClick={() => void signIn("up")}>Create account</button>
+          <button className="btn ghost" disabled={authBusy} onClick={() => void signInWithGoogle()}>Continue with Google</button>
+        </div>
+        <p className="notice">By continuing, you agree to our <a href="/terms">Terms</a> and <a href="/privacy">Privacy Policy</a>. Never enter bank passwords or full card numbers here.</p>
+      </section>}
+
+      <div className="dashboard" id="planner">
+        <div className="maincol">
+          <section className="panel"><div style={{ display: "flex", justifyContent: "space-between", gap: 10, alignItems: "start", flexWrap: "wrap" }}>
+            <div><h2>Your monthly snapshot</h2><p className="sub">Start with take-home income, then add your monthly costs.</p></div><span className="pill">USD · United States</span>
+          </div><div className="formgrid">
+            <div className="field"><label htmlFor="income">Monthly take-home income</label><div className="money-input"><span>$</span><input id="income" type="number" min="0" max="999999999" step="0.01" inputMode="decimal" value={v.income} onChange={e => set("income", e.target.value)} onBlur={() => set("income", String(safeNumber(v.income)))} /></div></div>
+            <div className="field"><label htmlFor="savings">Monthly savings contribution</label><div className="money-input"><span>$</span><input id="savings" type="number" min="0" max="999999999" step="0.01" inputMode="decimal" value={v.savings} onChange={e => set("savings", e.target.value)} onBlur={() => set("savings", String(safeNumber(v.savings)))} /></div></div>
+          </div></section>
+
+          <section className="panel"><h2>Where your money goes</h2><p className="sub">Use monthly averages. Estimates are completely fine.</p>
+            <div className="expense-list">{fields.map(([label, key]) => <div className="field" key={key}>
+              <label htmlFor={`expense-${key}`}>{label}</label><div className="money-input"><span>$</span><input id={`expense-${key}`} type="number" min="0" max="999999999" step="0.01" inputMode="decimal" value={v[key]} onChange={e => set(key, e.target.value)} onBlur={() => set(key, String(safeNumber(v[key])))} /></div>
+            </div>)}</div>
+            <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", gap: 10, marginTop: 20, flexWrap: "wrap" }}>
+              <button className="btn" disabled={saveBusy || cloudLoading} onClick={() => void save()}>{saveBusy ? "Saving…" : cloudLoading ? "Loading account…" : "Save my budget"}</button>
+              <span className="notice">Your budget stays in this browser unless you sign in and enable cloud sync.</span>
+            </div><div className="toast" role="status" aria-live="polite">{toast}</div>
+          </section>
+
+          <section className="panel"><h2>Where you stand</h2><p className="sub">A quick view of your monthly cash flow.</p>
+            <div className="summary">
+              <div className="metric"><span>Income</span><strong>{money(nums.income)}</strong></div>
+              <div className="metric"><span>Expenses</span><strong>{money(total)}</strong></div>
+              <div className="metric"><span>Left after savings</span><strong className={left >= 0 ? "positive" : "negative"}>{money(left)}</strong></div>
+            </div>
+            <div className="bar" role="img" aria-label={`Expenses use ${expenseWidth.toFixed(0)} percent of income, savings use ${savingsWidth.toFixed(0)} percent, and ${remainingWidth.toFixed(0)} percent remains.`}>
+              <span style={{ width: `${expenseWidth}%`, background: "#6d9b7d" }} />
+              <span style={{ width: `${savingsWidth}%`, background: "#f0c36d" }} />
+              <span style={{ width: `${remainingWidth}%`, background: "#edf1ee" }} />
+            </div>
+            <div className="legend"><span><i className="dot" style={{ background: "#6d9b7d" }} /> Expenses</span><span><i className="dot" style={{ background: "#f0c36d" }} /> Savings</span><span><i className="dot" style={{ background: "#edf1ee" }} /> Remaining</span></div>
+            <p className="notice" style={{ marginTop: 17 }}>{left >= 0
+              ? `You have ${money(left)} left after planned expenses and savings. Give that money a job, or keep it as flexibility.`
+              : `Your plan is ${money(Math.abs(left))} over income. Review flexible costs first, and avoid cutting essentials like food, housing, or needed care.`}</p>
+          </section>
+
+          <section className="panel" id="how"><h2>Your next small steps</h2><p className="sub">A practical starting point based on the numbers you entered.</p>
+            <ol style={{ paddingLeft: 19, lineHeight: 2.1, fontSize: 13, color: "#53645b" }}>
+              <li>Review subscriptions and flexible spending for one realistic change.</li><li>Set a small automatic transfer on payday if your budget allows it.</li><li>Check upcoming bills before their due dates to avoid late fees.</li>
+            </ol><p className="notice">This tool is for education and planning, not individualized financial, tax, legal, or investment advice.</p>
+          </section>
+        </div>
+
+        <aside className="sidecol">
+          <section className="panel"><h2>Safety cushion</h2><p className="sub">A starter goal: three months of essential expenses.</p><div className="goal">
+            <span className="eyebrow">Suggested target</span><br/><strong>{money(essentials * 3)}</strong>
+            <p className="notice">Based on your current essential-cost estimates. This is a planning target, not a requirement.</p>
+            <p className="notice">Track your savings balance separately and compare it with this target.</p>
+          </div></section>
+          <section className="panel"><h2>Recent activity</h2><p className="sub">Your latest saved plans on this device.</p>
+            {history.length ? history.map((item, index) => <div className="activity" key={`${item.date}-${index}`}><div>{item.label}<small>{item.date}</small></div><strong className={item.left >= 0 ? "positive" : "negative"}>{money(item.left)}</strong></div>) : <p className="notice">No saved activity yet. Save your budget to see it here.</p>}
+          </section>
+          <section className="panel" id="help"><h2>Free help in the U.S.</h2><p className="sub">If money is tight, these organizations may help you find support.</p>
+            {[["211 — local assistance", "https://www.211.org/"], ["NFCC — nonprofit credit counseling", "https://www.nfcc.org/"], ["CFPB — consumer tools", "https://www.consumerfinance.gov/"], ["IRS Free File", "https://www.irs.gov/filing/irs-free-file-do-your-federal-taxes-for-free"]].map(([label, url]) => <div className="activity" key={url}><a href={url} target="_blank" rel="noopener noreferrer" style={{ color: "var(--green)", textDecoration: "none" }}>{label} ↗</a></div>)}
+          </section>
+          <section className="panel"><span className="eyebrow">Breathing Room</span><h2 style={{ marginTop: 8 }}>Free tools. More breathing room.</h2><p className="sub">Use the planner at no cost. We may add optional upgrades in the future; no payment is collected today.</p></section>
+        </aside>
+      </div>
+    </main>
+
+    <footer className="footer"><div className="shell footerrow">
+      <div><div className="brand" style={{ fontSize: 16 }}><span className="brandmark">↗</span> breathing room</div><p>Less money stress starts with a clearer picture.</p></div>
+      <div><a href="/privacy" style={{ color: "inherit" }}>Privacy</a> · <a href="/terms" style={{ color: "inherit" }}>Terms</a> · {process.env.NEXT_PUBLIC_CONTACT_EMAIL ? <a href={`mailto:${process.env.NEXT_PUBLIC_CONTACT_EMAIL}`} style={{ color: "inherit" }}>Contact</a> : <span>Contact details coming before launch</span>}<p>© {new Date().getFullYear()} Breathing Room. All rights reserved.</p></div>
+    </div></footer>
+  </>;
+}
