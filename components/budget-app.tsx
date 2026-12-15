@@ -13,15 +13,15 @@ const fields = [
   ["Subscriptions & fun", "fun"], ["Other expenses", "other"],
 ] as const;
 
-type BudgetKey = "income" | "savings" | (typeof fields)[number][1];
+type BudgetKey = "income" | "savings" | "emergencyFund" | (typeof fields)[number][1];
 type Values = Record<BudgetKey, string>;
 type HistoryItem = { label: string; date: string; left: number };
 
 const initial: Values = {
-  income: "", savings: "", housing: "", utilities: "", groceries: "",
+  income: "", savings: "", emergencyFund: "", housing: "", utilities: "", groceries: "",
   transport: "", health: "", debt: "", phone: "", family: "", fun: "", other: "",
 };
-const budgetKeys: BudgetKey[] = ["income", "savings", ...fields.map(([, key]) => key)];
+const budgetKeys: BudgetKey[] = ["income", "savings", "emergencyFund", ...fields.map(([, key]) => key)];
 function normalizeValues(input: unknown): Values {
   const source = input && typeof input === "object" && !Array.isArray(input)
     ? input as Record<string, unknown> : {};
@@ -85,6 +85,14 @@ export default function BudgetApp() {
   const expenseWidth = nums.income > 0 ? Math.min(100, total / nums.income * 100) : 0;
   const savingsWidth = nums.income > 0 ? Math.min(100 - expenseWidth, nums.savings / nums.income * 100) : 0;
   const remainingWidth = Math.max(0, 100 - expenseWidth - savingsWidth);
+  const savingsRate = nums.income > 0 ? nums.savings / nums.income : 0;
+  const monthlyCushion = essentials > 0 ? nums.emergencyFund / essentials : 0;
+  const cashFlowPoints = nums.income > 0 ? Math.max(0, Math.min(40, (left / nums.income) * 100)) : 0;
+  const savingsPoints = Math.max(0, Math.min(30, (savingsRate / 0.2) * 30));
+  const cushionPoints = Math.max(0, Math.min(30, (monthlyCushion / 3) * 30));
+  const scoreReady = nums.income > 0 && essentials > 0;
+  const breathingScore = Math.round(cashFlowPoints + savingsPoints + cushionPoints);
+  const scoreLabel = breathingScore >= 80 ? "Strong foundation" : breathingScore >= 60 ? "Building stability" : breathingScore >= 40 ? "Room to improve" : "Start with the basics";
 
   const set = (key: BudgetKey, value: string) => setV(old => ({ ...old, [key]: value }));
 
@@ -161,6 +169,7 @@ let active = true;
       ["Category", "Monthly amount (USD)"],
       ["Take-home income", nums.income.toFixed(2)],
       ["Savings contribution", nums.savings.toFixed(2)],
+      ["Current emergency savings balance", nums.emergencyFund.toFixed(2)],
       ...fields.map(([label, key]) => [label, nums[key].toFixed(2)]),
       [],
       ["Total expenses", total.toFixed(2)],
@@ -276,6 +285,7 @@ let active = true;
           </div><div className="formgrid">
             <div className="field"><label htmlFor="income">Monthly take-home income</label><div className="money-input"><span>$</span><input id="income" type="number" min="0" max="999999999" step="0.01" inputMode="decimal" value={v.income} onChange={e => set("income", e.target.value)} onBlur={() => set("income", String(safeNumber(v.income)))} /></div></div>
             <div className="field"><label htmlFor="savings">Monthly savings contribution</label><div className="money-input"><span>$</span><input id="savings" type="number" min="0" max="999999999" step="0.01" inputMode="decimal" value={v.savings} onChange={e => set("savings", e.target.value)} onBlur={() => set("savings", String(safeNumber(v.savings)))} /></div></div>
+            <div className="field"><label htmlFor="emergencyFund">Current emergency savings balance</label><div className="money-input"><span>$</span><input id="emergencyFund" type="number" min="0" max="999999999" step="0.01" inputMode="decimal" value={v.emergencyFund} onChange={e => set("emergencyFund", e.target.value)} onBlur={() => set("emergencyFund", String(safeNumber(v.emergencyFund)))} /></div><span className="notice">Money set aside for unexpected essentials.</span></div>
           </div></section>
 
           <section className="panel"><h2>Where your money goes</h2><p className="sub">Use monthly averages. Estimates are completely fine.</p>
@@ -309,6 +319,14 @@ let active = true;
               : `Your plan is ${money(Math.abs(left))} over income. Review flexible costs first, and avoid cutting essentials like food, housing, or needed care.`}</p>
           </section>
 
+          <section className="panel score-panel"><div className="score-heading"><div><h2>Your Breathing Room Score</h2><p className="sub">A simple snapshot of monthly flexibility, saving habits, and your emergency cushion.</p></div><span className="pill">Out of 100</span></div>
+            {scoreReady ? <><div className="score-main"><div className="score-number"><strong>{breathingScore}</strong><span>/ 100</span></div><div><strong className="score-label">{scoreLabel}</strong><p className="notice">This is a planning guide, not a credit score or a measure of your worth. It improves as your financial buffer and monthly flexibility improve.</p></div></div>
+              <div className="score-track" role="img" aria-label={`Breathing Room Score ${breathingScore} out of 100`}><span style={{ width: `${breathingScore}%` }} /></div>
+              <div className="score-breakdown"><div><span>Monthly flexibility</span><strong>{Math.round(cashFlowPoints)} / 40</strong><small>{money(left)} left after planned costs and savings</small></div><div><span>Savings habit</span><strong>{Math.round(savingsPoints)} / 30</strong><small>{(savingsRate * 100).toFixed(1)}% of income saved monthly</small></div><div><span>Emergency cushion</span><strong>{Math.round(cushionPoints)} / 30</strong><small>{monthlyCushion.toFixed(1)} months of essentials covered</small></div></div>
+              <p className="notice score-note">Score method: 40 points for monthly cash left after planned expenses and savings, 30 for a savings rate up to 20%, and 30 for up to three months of essential expenses held in emergency savings. A missing balance counts as zero until entered.</p>
+            </> : <div className="score-empty"><strong>Let’s build your picture.</strong><p className="notice">Enter monthly income and at least one essential expense to calculate your score. Add your current emergency savings balance for a more complete result.</p></div>}
+          </section>
+
           <section className="panel" id="how"><h2>Your next small steps</h2><p className="sub">A practical starting point based on the numbers you entered.</p>
             <ol style={{ paddingLeft: 19, lineHeight: 2.1, fontSize: 13, color: "#53645b" }}>
               <li>Review subscriptions and flexible spending for one realistic change.</li><li>Set a small automatic transfer on payday if your budget allows it.</li><li>Check upcoming bills before their due dates to avoid late fees.</li>
@@ -319,8 +337,10 @@ let active = true;
         <aside className="sidecol">
           <section className="panel"><h2>Safety cushion</h2><p className="sub">A starter goal: three months of essential expenses.</p><div className="goal">
             <span className="eyebrow">Suggested target</span><br/><strong>{money(essentials * 3)}</strong>
+            <div className="goalbar"><span style={{ width: `${Math.min(100, monthlyCushion / 3 * 100)}%` }} /></div>
+            <p className="notice">Current balance: {money(nums.emergencyFund)} · {monthlyCushion.toFixed(1)} months covered</p>
             <p className="notice">Based on your current essential-cost estimates. This is a planning target, not a requirement.</p>
-            <p className="notice">Track your savings balance separately and compare it with this target.</p>
+            <p className="notice">Your emergency savings are compared with this target automatically.</p>
           </div></section>
           <section className="panel"><h2>Recent activity</h2><p className="sub">Your latest saved plans on this device.</p>
             {history.length ? history.map((item, index) => <div className="activity" key={`${item.date}-${index}`}><div>{item.label}<small>{item.date}</small></div><strong className={item.left >= 0 ? "positive" : "negative"}>{money(item.left)}</strong></div>) : <p className="notice">No saved activity yet. Save your budget to see it here.</p>}
