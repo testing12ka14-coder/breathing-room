@@ -4,7 +4,6 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { supabase } from "./supabase";
 import { useAuth } from "./auth-provider";
-import AdSlot from "./ad-slot";
 import FinancialToolkit from "./financial-toolkit";
 import DailyBoost from "./daily-boost";
 import MoneyFaq from "./money-faq";
@@ -334,16 +333,16 @@ export default function BudgetApp() {
 
   const scoreReady = nums.income > 0 && essentials > 0;
 
-  const breathingScore = Math.round(
+  const moneyFlowScore = Math.round(
     cashFlowPoints + savingsPoints + cushionPoints
   );
 
   const scoreLabel =
-    breathingScore >= 80
+    moneyFlowScore >= 80
       ? "Strong foundation"
-      : breathingScore >= 60
+      : moneyFlowScore >= 60
         ? "Building stability"
-        : breathingScore >= 40
+        : moneyFlowScore >= 40
           ? "Room to improve"
           : "Start with the basics";
 
@@ -517,7 +516,7 @@ export default function BudgetApp() {
         [
           JSON.stringify(
             {
-              app: "Breathing Room",
+              app: "MY MONEY FLOW",
               version: 1,
               exportedAt: new Date().toISOString(),
               data,
@@ -533,7 +532,7 @@ export default function BudgetApp() {
       const link = document.createElement("a");
 
       link.href = url;
-      link.download = `breathing-room-full-backup-${new Date()
+      link.download = `my-money-flow-full-backup-${new Date()
         .toISOString()
         .slice(0, 10)}.json`;
 
@@ -563,7 +562,8 @@ export default function BudgetApp() {
       };
 
       if (
-        parsed.app !== "Breathing Room" ||
+        (parsed.app !== "MY MONEY FLOW" &&
+          parsed.app !== "Breathing Room") ||
         parsed.version !== 1 ||
         !parsed.data ||
         typeof parsed.data !== "object" ||
@@ -585,7 +585,7 @@ export default function BudgetApp() {
 
       if (
         !window.confirm(
-          "Restore this backup? It will replace the current Breathing Room data saved in this browser. Download a backup of your current data first if you may need it."
+          "Restore this backup? It will replace the current MY MONEY FLOW data saved in this browser. Download a backup of your current data first if you may need it."
         )
       ) {
         return;
@@ -645,7 +645,7 @@ export default function BudgetApp() {
       n.toFixed(fractionDigits);
 
     const rows = [
-      ["Breathing Room — Monthly Budget"],
+      ["MY MONEY FLOW — Monthly Budget"],
       ["Exported", new Date().toLocaleString(locale)],
       [],
       ["Category", `Monthly amount (${currency})`],
@@ -685,7 +685,7 @@ export default function BudgetApp() {
     const link = document.createElement("a");
 
     link.href = url;
-    link.download = `breathing-room-budget-${new Date()
+    link.download = `my-money-flow-budget-${new Date()
       .toISOString()
       .slice(0, 10)}.csv`;
 
@@ -800,9 +800,9 @@ export default function BudgetApp() {
           <a
             className="brand"
             href="#top"
-            aria-label="Breathing Room home"
+            aria-label="MY MONEY FLOW home"
           >
-            <span className="brandmark">↗</span> breathing room
+            <span className="brandmark">↗</span> MY MONEY FLOW
           </a>
 
           <nav
@@ -852,17 +852,16 @@ export default function BudgetApp() {
             </div>
 
             <h1>
-              Make your money feel more{" "}
+              Take control of your{" "}
               <span style={{ color: "var(--green)" }}>
-                manageable.
+                money flow.
               </span>
             </h1>
 
             <p>
-              A simple, private monthly budget planner for
-              everyday life. See where your money goes, find
-              breathing room, and build a cushion one month at a
-              time.
+              Plan your monthly budget, track expenses, manage
+              bills, build savings and organize your debt — all
+              in one simple money management workspace.
             </p>
 
             <div className="tabs">
@@ -932,8 +931,6 @@ export default function BudgetApp() {
           </div>
         </section>
 
-        <AdSlot />
-
         {authOpen && (
           <section
             ref={accountSectionRef}
@@ -943,19 +940,19 @@ export default function BudgetApp() {
             <div className="account-layout">
               <div>
                 <div className="eyebrow">
-                  BREATHING ROOM · SECURE ACCESS
+                  MY MONEY FLOW · SECURE ACCESS
                 </div>
 
                 <h2 style={{ fontSize: 25, marginTop: 12 }}>
                   {session
                     ? "Your account is connected."
-                    : "Enter your financial command centre."}
+                    : "Your personal money workspace."}
                 </h2>
 
                 <p className="sub" style={{ marginTop: 10 }}>
                   {session
                     ? "Your account is active. Your saved budget can sync with your account."
-                    : "Your money journey, protected in your personal digital space. Sign in to access your saved budget across devices."}
+                    : "Sign in to access your saved budget across devices and keep your money planning organized."}
                 </p>
 
                 {session ? (
@@ -1448,7 +1445,7 @@ export default function BudgetApp() {
             <section className="panel score-panel">
               <div className="score-heading">
                 <div>
-                  <h2>Your Breathing Room Score</h2>
+                  <h2>Your Money Flow Score</h2>
                   <p className="sub">
                     A simple snapshot of monthly flexibility,
                     saving habits, and your emergency cushion.
@@ -1461,7 +1458,7 @@ export default function BudgetApp() {
                 <>
                   <div className="score-main">
                     <div className="score-number">
-                      <strong>{breathingScore}</strong>
+                      <strong>{moneyFlowScore}</strong>
                       <span>/ 100</span>
                     </div>
                     <div>
@@ -1480,11 +1477,11 @@ export default function BudgetApp() {
                   <div
                     className="score-track"
                     role="img"
-                    aria-label={`Breathing Room Score ${breathingScore} out of 100`}
+                    aria-label={`Money Flow Score ${moneyFlowScore} out of 100`}
                   >
                     <span
                       style={{
-                        width: `${breathingScore}%`,
+                        width: `${moneyFlowScore}%`,
                       }}
                     />
                   </div>
@@ -1726,15 +1723,15 @@ export default function BudgetApp() {
 
             <section className="panel">
               <span className="eyebrow">
-                Breathing Room
+                MY MONEY FLOW
               </span>
               <h2 style={{ marginTop: 8 }}>
-                Free tools. More breathing room.
+                Plan better. Save smarter.
               </h2>
               <p className="sub">
-                Use the planner at no cost. We may add optional
-                upgrades in the future; no payment is collected
-                today.
+                Your money management workspace. Use the free
+                planner and tools to organize your budget, savings,
+                bills and expenses.
               </p>
             </section>
           </aside>
@@ -1748,10 +1745,10 @@ export default function BudgetApp() {
               className="brand"
               style={{ fontSize: 16 }}
             >
-              <span className="brandmark">↗</span> breathing room
+              <span className="brandmark">↗</span> MY MONEY FLOW
             </div>
             <p>
-              Less money stress starts with a clearer picture.
+              Plan better. Save smarter. Take control of your money.
             </p>
           </div>
 
@@ -1778,7 +1775,7 @@ export default function BudgetApp() {
             )}
 
             <p>
-              © {new Date().getFullYear()} Breathing Room. All
+              © {new Date().getFullYear()} MY MONEY FLOW. All
               rights reserved.
             </p>
           </div>
