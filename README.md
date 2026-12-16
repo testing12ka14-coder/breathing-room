@@ -1,5 +1,4 @@
-# Breathing Room — monthly budget planner
-
+# # MY MONEY FLOW — Personal Money Management
 A responsive Next.js 15 website for a US-focused monthly budgeting tool. The planner is free to use and works locally without third-party accounts. Optional Supabase authentication and private cloud saving can be enabled. AdSense placements remain placeholders until Google approves the site and you configure a real publisher ID and ad-unit ID.
 
 ## Requirements

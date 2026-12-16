@@ -1,8 +1,10 @@
+
 "use client";
 
 import { useEffect, useMemo, useState } from "react";
 
 type Quote = { text: string; theme: string };
+
 const quotes: Quote[] = [
   { text: "You do not have to solve your whole life today. Just take the next kind, useful step.", theme: "One step at a time" },
   { text: "A difficult season is not the whole story of your life.", theme: "For hard days" },
@@ -35,54 +37,109 @@ const quotes: Quote[] = [
   { text: "You do not have to compare your chapter one with someone else's chapter twenty.", theme: "Your own journey" },
   { text: "There is room to begin again, and room for things to get better.", theme: "Keep a little hope" },
 ];
+
 const FAVORITE_KEY = "br-daily-boost-favorite-v1";
 
 export default function DailyBoost() {
   const [favorite, setFavorite] = useState(false);
   const [copied, setCopied] = useState(false);
+
   const quote = useMemo(() => {
     const now = new Date();
     const start = new Date(now.getFullYear(), 0, 0);
-    const day = Math.floor((now.getTime() - start.getTime()) / 86400000);
+    const day = Math.floor(
+      (now.getTime() - start.getTime()) / 86400000
+    );
+
     return quotes[((now.getFullYear() * 367) + day) % quotes.length];
   }, []);
 
   useEffect(() => {
-    try { setFavorite(localStorage.getItem(FAVORITE_KEY) === quote.text); } catch { /* Storage is optional. */ }
+    try {
+      setFavorite(localStorage.getItem(FAVORITE_KEY) === quote.text);
+    } catch {
+      /* Storage is optional. */
+    }
   }, [quote.text]);
 
   const toggleFavorite = () => {
     const next = !favorite;
     setFavorite(next);
+
     try {
-      if (next) localStorage.setItem(FAVORITE_KEY, quote.text);
-      else localStorage.removeItem(FAVORITE_KEY);
-    } catch { /* The quote remains available even when storage is disabled. */ }
+      if (next) {
+        localStorage.setItem(FAVORITE_KEY, quote.text);
+      } else {
+        localStorage.removeItem(FAVORITE_KEY);
+      }
+    } catch {
+      /* The quote remains available even when storage is disabled. */
+    }
   };
 
   const shareQuote = async () => {
-    const text = `“${quote.text}” — Daily encouragement from Breathing Room`;
+    const text = `“${quote.text}” — Daily encouragement from MY MONEY FLOW`;
+
     try {
-      if (typeof navigator !== "undefined" && navigator.share) await navigator.share({ text });
-      else if (typeof navigator !== "undefined" && navigator.clipboard?.writeText) {
+      if (typeof navigator !== "undefined" && navigator.share) {
+        await navigator.share({ text });
+      } else if (
+        typeof navigator !== "undefined" &&
+        navigator.clipboard?.writeText
+      ) {
         await navigator.clipboard.writeText(text);
         setCopied(true);
         window.setTimeout(() => setCopied(false), 2200);
       }
-    } catch { /* Sharing may be cancelled by the visitor. */ }
+    } catch {
+      /* Sharing may be cancelled by the visitor. */
+    }
   };
 
   return (
-    <section className="panel daily-boost" id="daily-boost" aria-labelledby="daily-boost-title">
-      <div className="daily-boost-top"><span className="eyebrow">A moment for you</span><span className="daily-tag">Daily encouragement</span></div>
-      <h2 id="daily-boost-title">A little breathing room for your mind.</h2>
-      <blockquote>“{quote.text}”</blockquote>
-      <p className="daily-theme">{quote.theme} · A fresh thought each day</p>
-      <div className="daily-actions">
-        <button className="text-button" type="button" onClick={toggleFavorite} aria-pressed={favorite}>{favorite ? "♥ Saved for today" : "♡ Save today's thought"}</button>
-        <button className="text-button" type="button" onClick={shareQuote}>{copied ? "Copied" : "Share thought ↗"}</button>
+    <section
+      className="panel daily-boost"
+      id="daily-boost"
+      aria-labelledby="daily-boost-title"
+    >
+      <div className="daily-boost-top">
+        <span className="eyebrow">A moment for you</span>
+        <span className="daily-tag">Daily encouragement</span>
       </div>
-      <p className="notice">If today feels heavy, take what helps and leave the rest. You deserve support beyond a quote, too.</p>
+
+      <h2 id="daily-boost-title">
+        A little breathing room for your mind.
+      </h2>
+
+      <blockquote>“{quote.text}”</blockquote>
+
+      <p className="daily-theme">
+        {quote.theme} · A fresh thought each day
+      </p>
+
+      <div className="daily-actions">
+        <button
+          className="text-button"
+          type="button"
+          onClick={toggleFavorite}
+          aria-pressed={favorite}
+        >
+          {favorite ? "♥ Saved for today" : "♡ Save today's thought"}
+        </button>
+
+        <button
+          className="text-button"
+          type="button"
+          onClick={shareQuote}
+        >
+          {copied ? "Copied" : "Share thought ↗"}
+        </button>
+      </div>
+
+      <p className="notice">
+        If today feels heavy, take what helps and leave the rest.
+        You deserve support beyond a quote, too.
+      </p>
     </section>
   );
 }

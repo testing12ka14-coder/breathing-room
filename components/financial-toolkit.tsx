@@ -296,7 +296,6 @@ export default function FinancialToolkit({ currency, locale }: { currency: strin
   useEffect(() => {
     if (!loaded || !userId || !supabase) return;
 
-    // Keep a non-null reference for the asynchronous save operation.
     const client = supabase;
 
     setSyncStatus("Saving to cloud...");
@@ -421,7 +420,7 @@ export default function FinancialToolkit({ currency, locale }: { currency: strin
     const url = URL.createObjectURL(blob);
     const a = document.createElement("a");
     a.href = url;
-    a.download = `breathing-room-backup-${today()}.json`;
+    a.download = `my-money-flow-backup-${today()}.json`;
     document.body.appendChild(a);
     a.click();
     a.remove();
@@ -460,7 +459,7 @@ export default function FinancialToolkit({ currency, locale }: { currency: strin
           : "Backup restored. Your restored data will be saved to your account when cloud sync completes."
       );
     } catch {
-      setNotice("That file isn't a valid Breathing Room toolkit backup. Your current data was not changed.");
+      setNotice("That file isn't a valid MY MONEY FLOW toolkit backup. Your current data was not changed.");
     }
   };
 

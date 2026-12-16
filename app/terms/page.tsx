@@ -11,19 +11,19 @@ export default function Terms() {
         lineHeight: 1.8,
       }}
     >
-      <a href="/">← Back to Breathing Room</a>
+      <a href="/">← Back to MY MONEY FLOW</a>
 
       <h1>Terms of Use</h1>
 
       <p>
-        Welcome to Breathing Room. By accessing or using this
+        Welcome to MY MONEY FLOW. By accessing or using this
         website, you agree to these Terms of Use. If you do
         not agree, please do not use the service.
       </p>
 
       <h2>1. Purpose of the service</h2>
       <p>
-        Breathing Room provides budgeting calculators,
+        MY MONEY FLOW provides budgeting calculators,
         financial organization tools and general educational
         information for personal use. You may use the website
         for lawful purposes.
@@ -75,15 +75,16 @@ export default function Terms() {
       <p>
         Never enter bank passwords, full payment-card
         numbers or other highly sensitive credentials
-        into Breathing Room.
+        into MY MONEY FLOW.
       </p>
 
       <h2>6. Advertising and payments</h2>
       <p>
-        Advertising may be introduced after the website
-        is approved and properly configured with an
-        advertising provider. Advertisements may be subject
-        to separate provider terms and privacy choices.
+        MY MONEY FLOW does not currently display advertising.
+        If advertising or paid features are introduced in
+        the future, applicable terms, pricing, billing and
+        privacy information will be disclosed before those
+        features are enabled or offered for purchase.
       </p>
       <p>
         Paid subscriptions and payment processing are not
@@ -110,7 +111,7 @@ export default function Terms() {
       <h2>9. Limitation of responsibility</h2>
       <p>
         To the extent permitted by applicable law,
-        Breathing Room is provided on an as-is and
+        MY MONEY FLOW is provided on an as-is and
         as-available basis. We do not guarantee that
         calculations will be error-free or that the
         service will always be available.
@@ -125,7 +126,7 @@ export default function Terms() {
         {contact ? (
           <a href={`mailto:${contact}`}>{contact}</a>
         ) : (
-          "A monitored support contact email will be added before advertising is enabled."
+          "A support contact email will be added when available."
         )}
       </p>
 

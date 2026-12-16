@@ -11,12 +11,12 @@ export default function Privacy() {
         lineHeight: 1.8,
       }}
     >
-      <a href="/">← Back to Breathing Room</a>
+      <a href="/">← Back to MY MONEY FLOW</a>
 
       <h1>Privacy Policy</h1>
 
       <p>
-        Breathing Room is a personal budgeting and financial
+        MY MONEY FLOW is a personal budgeting and financial
         organization tool. This policy explains how information
         is stored and handled when you use the website.
       </p>
@@ -38,13 +38,13 @@ export default function Privacy() {
 
       <h2>2. Backups and exports</h2>
       <p>
-        Breathing Room may allow you to export records and create
+        MY MONEY FLOW may allow you to export records and create
         a JSON backup of your planner data. Backup files can
         contain personal financial information. Keep them secure
         and do not share them with anyone you do not trust.
       </p>
       <p>
-        Restoring a backup may replace existing Breathing Room
+        Restoring a backup may replace existing MY MONEY FLOW
         records in your browser.
       </p>
 
@@ -67,16 +67,11 @@ export default function Privacy() {
 
       <h2>5. Advertising and cookies</h2>
       <p>
-        Google AdSense advertising is not active unless and until
-        the website is approved and properly configured.
-        If advertising is enabled, Google and its partners may
-        use cookies or similar technologies to deliver and
-        measure advertisements, subject to applicable laws and
-        your consent choices.
-      </p>
-      <p>
-        Required privacy disclosures and consent controls must
-        be configured before advertising is enabled.
+        MY MONEY FLOW does not currently display advertising.
+        If advertising or third-party services are introduced
+        in the future, this policy will be updated to explain
+        any relevant cookies, data use and consent choices
+        before those features are enabled.
       </p>
 
       <h2>6. Payments</h2>
@@ -96,7 +91,7 @@ export default function Privacy() {
 
       <h2>8. Financial disclaimer</h2>
       <p>
-        Breathing Room is an organizational and budgeting tool.
+        MY MONEY FLOW is an organizational and budgeting tool.
         It does not provide professional financial, tax, legal,
         or investment advice.
       </p>
@@ -106,7 +101,7 @@ export default function Privacy() {
         {contact ? (
           <a href={`mailto:${contact}`}>{contact}</a>
         ) : (
-          "A monitored privacy contact email will be added before advertising is enabled."
+          "A privacy contact email will be added when available."
         )}
       </p>
 
