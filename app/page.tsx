@@ -45,7 +45,9 @@ export default function Home() {
     <>
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }}
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify(faqSchema).replace(/</g, "\\u003c"),
+        }}
       />
 
       <BudgetApp />
@@ -59,6 +61,17 @@ export default function Home() {
         </p>
         <a className="btn" href="/expense-tracker">
           Open Free Expense Tracker
+        </a>
+      </section>
+
+      <section className="shell panel">
+        <h2>Plan and Track Your Savings Goals</h2>
+        <p className="sub">
+          Set savings targets, track how much you have saved, and organize
+          your financial goals with our free savings goal calculator.
+        </p>
+        <a className="btn" href="/savings-goal-calculator">
+          Open Free Savings Goal Calculator
         </a>
       </section>
     </>
