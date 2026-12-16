@@ -1,3 +1,4 @@
+
 export const CURRENCIES = [
   ["USD", "US Dollar"], ["PKR", "Pakistani Rupee"], ["INR", "Indian Rupee"], ["GBP", "British Pound"], ["EUR", "Euro"],
   ["AED", "UAE Dirham"], ["SAR", "Saudi Riyal"], ["QAR", "Qatari Riyal"], ["KWD", "Kuwaiti Dinar"], ["BHD", "Bahraini Dinar"], ["OMR", "Omani Rial"],
@@ -24,17 +25,11 @@ const REGION_CURRENCY: Record<string, string> = {
 };
 
 export function isSupportedCurrency(code: string): boolean {
-  if (typeof code !== "string" || !/^[A-Z]{3}$/.test(code)) return false;
-  try { new Intl.NumberFormat("en", { style: "currency", currency: code }); return true; }
-  catch { return false; }
+  return CURRENCIES.some(([supportedCode]) => supportedCode === code);
 }
 
-export function getCurrencyOptions(locale: string): ReadonlyArray<readonly [string, string]> {
-  try {
-    const codes = typeof Intl.supportedValuesOf === "function" ? Intl.supportedValuesOf("currency") : CURRENCIES.map(([code]) => code);
-    const names = new Intl.DisplayNames([locale], { type: "currency" });
-    return codes.map(code => [code, names.of(code) ?? code] as const).sort((a, b) => a[0].localeCompare(b[0]));
-  } catch { return CURRENCIES; }
+export function getCurrencyOptions(_locale: string): ReadonlyArray<readonly [string, string]> {
+  return CURRENCIES;
 }
 
 export function currencyForLocale(locale: string): string {
@@ -44,14 +39,27 @@ export function currencyForLocale(locale: string): string {
 
 export function formatCurrency(value: number, currency: string, locale: string): string {
   try {
-    return new Intl.NumberFormat(locale, { style: "currency", currency }).format(Number.isFinite(value) ? value : 0);
+    return new Intl.NumberFormat(locale, {
+      style: "currency",
+      currency,
+    }).format(Number.isFinite(value) ? value : 0);
   } catch {
-    return new Intl.NumberFormat("en-US", { style: "currency", currency: "USD", maximumFractionDigits: 2 }).format(Number.isFinite(value) ? value : 0);
+    return new Intl.NumberFormat("en-US", {
+      style: "currency",
+      currency: "USD",
+      maximumFractionDigits: 2,
+    }).format(Number.isFinite(value) ? value : 0);
   }
 }
 
 export function currencySymbol(currency: string, locale: string): string {
   try {
-    return new Intl.NumberFormat(locale, { style: "currency", currency, maximumFractionDigits: 0 }).formatToParts(0).find(part => part.type === "currency")?.value ?? currency;
-  } catch { return currency; }
+    return new Intl.NumberFormat(locale, {
+      style: "currency",
+      currency,
+      maximumFractionDigits: 0,
+    }).formatToParts(0).find(part => part.type === "currency")?.value ?? currency;
+  } catch {
+    return currency;
+  }
 }
