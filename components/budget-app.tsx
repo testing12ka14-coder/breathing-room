@@ -852,16 +852,18 @@ export default function BudgetApp() {
             </div>
 
             <h1>
-              Take control of your{" "}
+              Free Budget Planner to Take Control of Your{" "}
               <span style={{ color: "var(--green)" }}>
-                money flow.
+                Money Flow.
               </span>
             </h1>
 
             <p>
-              Plan your monthly budget, track expenses, manage
-              bills, build savings and organize your debt — all
-              in one simple money management workspace.
+              Take control of your finances with a free monthly
+              budget planner. Track income and expenses, organize
+              bills, plan savings goals, manage debt and understand
+              where your money goes — all in one easy-to-use
+              personal money management workspace.
             </p>
 
             <div className="tabs">
@@ -929,6 +931,72 @@ export default function BudgetApp() {
               </div>
             </div>
           </div>
+        </section>
+
+        {/* SEO CONTENT SECTION */}
+        <section
+          className="panel"
+          aria-labelledby="budget-planner-guide"
+        >
+          <div className="eyebrow">
+            SMARTER MONEY MANAGEMENT
+          </div>
+
+          <h2 id="budget-planner-guide">
+            A Simple Monthly Budget Planner for Everyday Life
+          </h2>
+
+          <p className="sub">
+            A good budget helps you understand your income,
+            manage regular expenses and make informed decisions
+            about your money. MY MONEY FLOW brings your monthly
+            financial picture together in one simple workspace.
+          </p>
+
+          <h3>Plan Your Monthly Income and Expenses</h3>
+          <p>
+            Start by entering your monthly take-home income.
+            Add housing, utilities, groceries, transportation,
+            healthcare, debt payments and other regular costs.
+            Your budget updates automatically to show how much
+            money remains after planned expenses and savings.
+          </p>
+
+          <h3>Build Savings and an Emergency Fund</h3>
+          <p>
+            Set a monthly savings contribution and track your
+            current emergency savings balance. The planner
+            estimates a starter emergency fund target based on
+            your essential monthly expenses, helping you monitor
+            your progress over time.
+          </p>
+
+          <h3>Understand Your Spending and Cash Flow</h3>
+          <p>
+            Review your income, expenses and remaining balance
+            in one place. Use the Money Flow Score as a simple
+            planning guide to understand monthly flexibility,
+            savings habits and your emergency financial cushion.
+          </p>
+
+          <h3>Free Personal Finance Tools in One Place</h3>
+          <p>
+            Explore budgeting, savings, debt and bill management
+            resources with MY MONEY FLOW. Save your budget,
+            download your figures as a CSV file and keep a backup
+            of your planning data. Your entries are manually
+            provided; the planner does not connect to bank
+            accounts or initiate payments.
+          </p>
+
+          <p>
+            Ready to get started?{" "}
+            <a href="#planner">
+              Create your monthly budget
+            </a>{" "}
+            and take your first step toward better money
+            management.
+          </p>
         </section>
 
         {authOpen && (
