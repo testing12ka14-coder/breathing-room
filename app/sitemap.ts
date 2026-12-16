@@ -1,10 +1,34 @@
+
 import type { MetadataRoute } from "next";
+
 export default function sitemap(): MetadataRoute.Sitemap {
-  const configured = process.env.NEXT_PUBLIC_SITE_URL || "https://breathing-room-roan.vercel.app";
+  const configured =
+    process.env.NEXT_PUBLIC_SITE_URL || "https://m-money-flow.vercel.app";
+
   const base = configured.replace(/\/$/, "");
+
   return [
-    { url: base, lastModified: new Date(), changeFrequency: "weekly", priority: 1 },
-    { url: `${base}/privacy`, changeFrequency: "yearly", priority: 0.3 },
-    { url: `${base}/terms`, changeFrequency: "yearly", priority: 0.3 },
+    {
+      url: base,
+      lastModified: new Date(),
+      changeFrequency: "weekly",
+      priority: 1,
+    },
+    {
+      url: `${base}/expense-tracker`,
+      lastModified: new Date(),
+      changeFrequency: "weekly",
+      priority: 0.9,
+    },
+    {
+      url: `${base}/privacy`,
+      changeFrequency: "yearly",
+      priority: 0.3,
+    },
+    {
+      url: `${base}/terms`,
+      changeFrequency: "yearly",
+      priority: 0.3,
+    },
   ];
 }

@@ -13,6 +13,8 @@ type Transaction = { id: string; name: string; category: string; amount: number;
 type Subscription = { id: string; name: string; amount: number; frequency: "monthly" | "yearly"; nextDate: string; active: boolean };
 type Store = { goals: Goal[]; bills: Bill[]; debts: Debt[]; transactions: Transaction[]; subscriptions: Subscription[] };
 
+type ToolkitTab = "goals" | "bills" | "debts" | "spending" | "subscriptions" | "backup";
+
 const KEY = "br-toolkit-v1";
 const empty: Store = { goals: [], bills: [], debts: [], transactions: [], subscriptions: [] };
 const id = () => `${Date.now()}-${Math.random().toString(36).slice(2, 8)}`;
@@ -118,13 +120,21 @@ function payoffMonths(balance: number, apr: number, payment: number): number | n
   return Number.isFinite(months) && months > 0 && months <= 1200 ? months : null;
 }
 
-export default function FinancialToolkit({ currency, locale }: { currency: string; locale: string }) {
+export default function FinancialToolkit({
+  currency,
+  locale,
+  initialTab = "goals"
+}: {
+  currency: string;
+  locale: string;
+  initialTab?: ToolkitTab;
+}) {
   const { session, ready: authReady } = useAuth();
   const userId = session?.user?.id ?? null;
   const storageScope = userId || "guest";
 
   const [data, setData] = useState<Store>(empty);
-  const [tab, setTab] = useState("goals");
+  const [tab, setTab] = useState<ToolkitTab>(initialTab);
   const [loadedScope, setLoadedScope] = useState("");
   const [notice, setNotice] = useState("");
   const [syncStatus, setSyncStatus] = useState("Connecting...");
@@ -466,7 +476,7 @@ export default function FinancialToolkit({ currency, locale }: { currency: strin
   const remove = (kind: keyof Store, itemId: string) =>
     setData(d => ({ ...d, [kind]: (d[kind] as { id: string }[]).filter(x => x.id !== itemId) }));
 
-  const tabs = [
+  const tabs: { id: ToolkitTab; label: string }[] = [
     { id: "goals", label: "Savings goals" },
     { id: "bills", label: "Bill tracker" },
     { id: "debts", label: "Debt planner" },

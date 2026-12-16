@@ -1,3 +1,4 @@
+
 import BudgetApp from "@/components/budget-app";
 
 const faqSchema = {
@@ -6,26 +7,26 @@ const faqSchema = {
   mainEntity: [
     {
       "@type": "Question",
-      name: "How do I make a monthly budget?",
+      name: "How do I create a monthly budget?",
       acceptedAnswer: {
         "@type": "Answer",
-        text: "Start with take-home income, list essential bills and everyday costs, add realistic savings, and adjust flexible spending until the plan is workable.",
+        text: "Add your monthly income, enter your expenses and spending categories, and compare your planned budget with your available money.",
       },
     },
     {
       "@type": "Question",
-      name: "How much should I keep in an emergency fund?",
+      name: "How much should I save for an emergency fund?",
       acceptedAnswer: {
         "@type": "Answer",
-        text: "There is no single right number. Build toward several months of essential expenses at a pace that fits your household and circumstances.",
+        text: "A common goal is to build an emergency fund covering three to six months of essential expenses. Start with an amount that fits your situation.",
       },
     },
     {
       "@type": "Question",
-      name: "Can I use a budget when my income changes every month?",
+      name: "Can I create a budget with variable income?",
       acceptedAnswer: {
         "@type": "Answer",
-        text: "Yes. Plan around a conservative estimate of reliable income, prioritize essentials and minimum payments, and assign extra income when it arrives.",
+        text: "Yes. Estimate your income conservatively, prioritize essential expenses, and adjust your budget when your actual income changes.",
       },
     },
     {
@@ -33,22 +34,33 @@ const faqSchema = {
       name: "Does MY MONEY FLOW connect to my bank?",
       acceptedAnswer: {
         "@type": "Answer",
-        text: "No. The planner uses figures you enter manually and does not access bank accounts or initiate payments.",
+        text: "No. MY MONEY FLOW uses information you enter manually and does not automatically connect to bank accounts or import transactions.",
       },
     },
   ],
 };
 
-export default function Page() {
+export default function Home() {
   return (
     <>
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{
-          __html: JSON.stringify(faqSchema).replace(/</g, "\\u003c"),
-        }}
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }}
       />
+
       <BudgetApp />
+
+      <section className="shell panel">
+        <h2>Track Your Expenses with MY MONEY FLOW</h2>
+        <p className="sub">
+          Want to understand where your money goes? Use our free expense
+          tracker to record daily purchases, organize spending by category,
+          and review your monthly totals.
+        </p>
+        <a className="btn" href="/expense-tracker">
+          Open Free Expense Tracker
+        </a>
+      </section>
     </>
   );
 }
