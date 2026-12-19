@@ -2075,6 +2075,6 @@ export default function BudgetApp() {
         </div>
       </footer>
       </div>
-    </>
+    </div>
   );
 }
