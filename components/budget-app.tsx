@@ -2114,14 +2114,15 @@ export default function BudgetApp() {
           </aside>
         </div>
 
-          <AllToolsPanel currency={currency} locale={locale} />
+          <div className="all-tools-suite">
+            <AllToolsPanel currency={currency} locale={locale} />
+            <FinancialToolkit
+              currency={currency}
+              locale={locale}
+            />
+          </div>
 
           <DailyBoost />
-
-          <FinancialToolkit
-            currency={currency}
-            locale={locale}
-          />
 
           <MoneyFaq />
 
