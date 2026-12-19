@@ -149,87 +149,53 @@ export default function BudgetApp() {
   }, [authOpen, session?.user.id]);
 
   useEffect(() => {
-    try {
-      const raw = localStorage.getItem("br-budget");
+    if (!ready) return;
 
+    const userId = session?.user.id ?? null;
+    const budgetKey = userId ? `br-budget:${userId}` : "br-budget";
+    const historyKey = userId ? `br-history:${userId}` : "br-history";
+
+    setV(initial);
+    setHistory([]);
+
+    try {
+      const raw = localStorage.getItem(budgetKey);
       if (raw) {
         const parsed: unknown = JSON.parse(raw);
         setV(normalizeValues(parsed));
-
         if (parsed && typeof parsed === "object") {
-          const savedCurrency = (parsed as Record<string, unknown>)
-            .currency;
-          const savedLocale = (parsed as Record<string, unknown>)
-            .locale;
-
-          if (
-            typeof savedCurrency === "string" &&
-            isSupportedCurrency(savedCurrency)
-          ) {
-            setCurrency(savedCurrency);
-          } else {
-            setCurrency("USD");
-          }
-
-          if (
-            typeof savedLocale === "string" &&
-            LOCALES.some(([code]) => code === savedLocale)
-          ) {
-            setLocale(savedLocale);
-          }
-        } else {
-          setCurrency("USD");
+          const saved = parsed as Record<string, unknown>;
+          if (typeof saved.currency === "string" && isSupportedCurrency(saved.currency)) setCurrency(saved.currency);
+          else setCurrency("USD");
+          if (typeof saved.locale === "string" && LOCALES.some(([code]) => code === saved.locale)) setLocale(saved.locale);
         }
-      } else if (typeof navigator !== "undefined") {
+      } else if (!userId && typeof navigator !== "undefined") {
         const browserLocale = navigator.language || "en-US";
         setCurrency(currencyForLocale(browserLocale));
-
-        if (LOCALES.some(([code]) => code === browserLocale)) {
-          setLocale(browserLocale);
-        }
+        if (LOCALES.some(([code]) => code === browserLocale)) setLocale(browserLocale);
       }
 
       const savedCurrency = localStorage.getItem("br-currency");
       const savedLocale = localStorage.getItem("br-locale");
+      if (savedCurrency && isSupportedCurrency(savedCurrency)) setCurrency(savedCurrency);
+      if (savedLocale && LOCALES.some(([code]) => code === savedLocale)) setLocale(savedLocale);
 
-      if (savedCurrency && isSupportedCurrency(savedCurrency)) {
-        setCurrency(savedCurrency);
-      }
-
-      if (
-        savedLocale &&
-        LOCALES.some(([code]) => code === savedLocale)
-      ) {
-        setLocale(savedLocale);
-      }
-
-      const rawHistory = localStorage.getItem("br-history");
-
+      const rawHistory = localStorage.getItem(historyKey);
       if (rawHistory) {
         const parsed: unknown = JSON.parse(rawHistory);
-
         if (Array.isArray(parsed)) {
-          setHistory(
-            parsed
-              .filter(
-                (item): item is HistoryItem =>
-                  !!item &&
-                  typeof item.label === "string" &&
-                  typeof item.date === "string" &&
-                  Number.isFinite(item.left)
-              )
-              .slice(0, 8)
-          );
+          setHistory(parsed.filter((item): item is HistoryItem =>
+            !!item && typeof item.label === "string" &&
+            typeof item.date === "string" && Number.isFinite(item.left)
+          ).slice(0, 8));
         }
       }
     } catch {
-      setToast(
-        "We couldn't read saved browser data. You can still start a new budget."
-      );
+      setToast("We couldn't read saved browser data. You can still start a new budget.");
     } finally {
       setSettingsReady(true);
     }
-  }, []);
+  }, [ready, session?.user.id]);
 
   useEffect(() => {
     if (!settingsReady) return;
@@ -398,7 +364,7 @@ export default function BudgetApp() {
 
         try {
           localStorage.setItem(
-            "br-budget",
+            `br-budget:${userId}`,
             JSON.stringify({
               ...restored,
               currency: cloudData.currency ?? currency,
@@ -440,12 +406,12 @@ export default function BudgetApp() {
       const budgetToSave = { ...v, currency, locale };
 
       localStorage.setItem(
-        "br-budget",
+        session?.user.id ? `br-budget:${session.user.id}` : "br-budget",
         JSON.stringify(budgetToSave)
       );
 
       localStorage.setItem(
-        "br-history",
+        session?.user.id ? `br-history:${session.user.id}` : "br-history",
         JSON.stringify(nextHistory)
       );
 
