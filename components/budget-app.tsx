@@ -957,11 +957,11 @@ export default function BudgetApp() {
         <nav className="sidebar-nav" aria-label="Workspace">
           <a className="sidebar-link active" href="#top"><span aria-hidden="true">⌂</span> Overview</a>
           <a className="sidebar-link" href="#money-flow"><span aria-hidden="true">↗</span> Money flow</a>
-          <a className="sidebar-link" href="#financial-toolkit"><span aria-hidden="true">◫</span> Daily expenses</a>
+          <a className="sidebar-link" href="#financial-toolkit-spending"><span aria-hidden="true">◫</span> Daily expenses</a>
           <a className="sidebar-link" href="#planner"><span aria-hidden="true">▤</span> Budget planner</a>
-          <a className="sidebar-link" href="#financial-toolkit"><span aria-hidden="true">◎</span> Goals</a>
-          <a className="sidebar-link" href="#financial-toolkit"><span aria-hidden="true">▣</span> Bills</a>
-          <a className="sidebar-link" href="#financial-toolkit"><span aria-hidden="true">▥</span> Reports</a>
+          <a className="sidebar-link" href="#financial-toolkit-goals"><span aria-hidden="true">◎</span> Goals</a>
+          <a className="sidebar-link" href="#financial-toolkit-bills"><span aria-hidden="true">▣</span> Bills</a>
+          <a className="sidebar-link" href="#financial-toolkit-reports"><span aria-hidden="true">▥</span> Reports</a>
           <a className="sidebar-link" href="#daily-boost"><span aria-hidden="true">✦</span> Daily boost</a>
           <a className="sidebar-link" href="#help"><span aria-hidden="true">♡</span> Free help</a>
         </nav>
