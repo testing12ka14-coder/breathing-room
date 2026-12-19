@@ -3584,3 +3584,217 @@ input, select, textarea {
   .hero-preview { padding: 21px; border-radius: 17px; }
   .hero-preview-metrics { align-items: flex-start; }
 }
+
+
+/* =====================================================
+   DASHBOARD REVISION — 3D cash-flow visuals + account modal
+===================================================== */
+.auth-modal-backdrop {
+  position: fixed;
+  z-index: 10000;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  padding: 22px;
+  overflow-y: auto;
+  background: rgba(3, 10, 18, .78);
+  -webkit-backdrop-filter: blur(16px);
+  backdrop-filter: blur(16px);
+  animation: authBackdropIn .2s ease both;
+}
+.auth-modal {
+  position: relative;
+  width: min(900px, 100%);
+  max-width: 900px !important;
+  max-height: min(90vh, 820px);
+  overflow-y: auto;
+  margin: auto !important;
+  padding: clamp(24px, 4vw, 42px) !important;
+  border: 1px solid rgba(121, 221, 194, .28) !important;
+  border-radius: 26px !important;
+  background:
+    radial-gradient(circle at 88% 8%, rgba(72, 184, 160, .19), transparent 34%),
+    linear-gradient(145deg, #1b303c, #0b1722 78%) !important;
+  box-shadow: 0 35px 100px rgba(0,0,0,.62), 0 0 0 1px rgba(255,255,255,.035) inset;
+  animation: authModalIn .28s cubic-bezier(.2,.8,.2,1) both;
+}
+.auth-modal-close {
+  position: absolute;
+  z-index: 2;
+  top: 15px;
+  right: 16px;
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border: 1px solid rgba(180,210,215,.2);
+  border-radius: 50%;
+  color: #e8f4f2;
+  background: rgba(5,15,24,.65);
+  font-size: 25px;
+  cursor: pointer;
+  transition: transform .2s ease, background .2s ease;
+}
+.auth-modal-close:hover { transform: rotate(90deg); background: rgba(93,184,158,.2); }
+@keyframes authBackdropIn { from { opacity: 0; } to { opacity: 1; } }
+@keyframes authModalIn { from { opacity: 0; transform: translateY(18px) scale(.975); } to { opacity: 1; transform: translateY(0) scale(1); } }
+body:has(.auth-modal-backdrop) { overflow: hidden; }
+
+/* The snapshot and expense-entry workspace now follow the overview directly. */
+#planner { margin-top: 4px; }
+#planner > .maincol > .panel { transform-style: preserve-3d; }
+#planner > .maincol > .panel:hover { transform: translateY(-3px); }
+
+/* Lift the live overview into a tactile, data-rich fintech dashboard. */
+.overview-section {
+  position: relative;
+  overflow: hidden;
+  border-color: rgba(105, 202, 185, .24);
+  background:
+    radial-gradient(ellipse at 8% 0%, rgba(74, 164, 220, .16), transparent 34%),
+    radial-gradient(ellipse at 96% 100%, rgba(83, 215, 174, .13), transparent 38%),
+    linear-gradient(145deg, #142b39 0%, #0a1824 72%);
+  box-shadow: 0 28px 70px rgba(0,0,0,.32), inset 0 1px 0 rgba(255,255,255,.07);
+  transform-style: preserve-3d;
+}
+.overview-card {
+  position: relative;
+  overflow: hidden;
+  border-color: rgba(157,204,209,.19);
+  background: linear-gradient(145deg, rgba(37,61,74,.96), rgba(13,29,41,.98));
+  box-shadow: 0 13px 26px rgba(0,0,0,.23), inset 0 1px 0 rgba(255,255,255,.065);
+  transform: perspective(900px) translateZ(0);
+  transition: transform .24s ease, box-shadow .24s ease, border-color .24s ease;
+}
+.overview-card::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(125deg, rgba(255,255,255,.075), transparent 38%);
+  opacity: .7;
+}
+.overview-card:hover {
+  transform: perspective(900px) translateY(-7px) rotateX(2deg);
+  border-color: rgba(119,224,194,.42);
+  box-shadow: 0 24px 38px rgba(0,0,0,.32), 0 0 24px rgba(86,193,166,.09);
+}
+.overview-insight-panel {
+  position: relative;
+  overflow: hidden;
+  border-color: rgba(142,190,201,.2);
+  background: linear-gradient(145deg, rgba(30,52,66,.98), rgba(10,24,36,.98));
+  box-shadow: 0 18px 34px rgba(0,0,0,.22), inset 0 1px 0 rgba(255,255,255,.05);
+}
+.cashflow-3d-stage {
+  position: relative;
+  display: grid;
+  place-items: center;
+  min-height: 290px;
+  margin: 8px 0 2px;
+  perspective: 1000px;
+  isolation: isolate;
+}
+.cashflow-3d-stage::before {
+  content: "";
+  position: absolute;
+  width: min(76%, 340px);
+  height: 42px;
+  bottom: 31px;
+  border-radius: 50%;
+  background: rgba(0,0,0,.42);
+  filter: blur(22px);
+  transform: rotateX(68deg);
+  z-index: -1;
+}
+.cashflow-3d-donut {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 220px;
+  height: 220px;
+  border-radius: 50%;
+  transform: rotateX(57deg) rotateZ(-16deg);
+  box-shadow: 0 23px 0 rgba(4,13,22,.72), 0 33px 42px rgba(0,0,0,.42), inset 0 3px 7px rgba(255,255,255,.34);
+  transition: transform .45s cubic-bezier(.2,.8,.2,1), filter .3s ease;
+}
+.cashflow-3d-donut::before {
+  content: "";
+  position: absolute;
+  inset: 19%;
+  border-radius: 50%;
+  background: linear-gradient(145deg, #203947, #0c1b27);
+  box-shadow: inset 0 8px 17px rgba(0,0,0,.55), 0 2px 0 rgba(255,255,255,.12);
+}
+.cashflow-3d-donut:hover { transform: rotateX(48deg) rotateZ(-7deg) translateY(-8px) scale(1.035); filter: saturate(1.15); }
+.cashflow-3d-hole {
+  position: absolute;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 5px;
+  transform: rotateZ(16deg) rotateX(-57deg);
+  text-align: center;
+}
+.cashflow-3d-hole span { color: #8fb4bb; font-size: 8px; font-weight: 900; letter-spacing: 1.4px; }
+.cashflow-3d-hole strong { color: #f0f8f7; font: 800 clamp(18px,2vw,24px) Manrope,sans-serif; letter-spacing: -.8px; }
+.cashflow-3d-hole small { color: #92aaaF; font-size: 9px; }
+.cashflow-float-card {
+  position: absolute;
+  z-index: 3;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 126px;
+  padding: 12px 14px;
+  border: 1px solid rgba(178,214,216,.2);
+  border-radius: 13px;
+  background: linear-gradient(145deg, rgba(44,69,82,.96), rgba(14,29,41,.98));
+  box-shadow: 0 15px 28px rgba(0,0,0,.35), inset 0 1px 0 rgba(255,255,255,.09);
+  transform: translateZ(55px);
+  transition: transform .25s ease;
+}
+.cashflow-float-card:hover { transform: translateY(-7px) translateZ(75px); }
+.cashflow-float-card span { color: #a9c0c4; font-size: 10px; font-weight: 700; }
+.cashflow-float-card strong { color: #eff8f6; font-size: 14px; font-weight: 800; }
+.cashflow-float-card small { color: #8fd9bf; font-size: 10px; }
+.cashflow-float-expense { top: 16px; left: 2%; }
+.cashflow-float-savings { right: 2%; bottom: 19px; }
+.breakdown-panel .category-breakdown-row {
+  padding: 10px 11px;
+  margin: 8px 0;
+  border: 1px solid rgba(157,204,209,.11);
+  border-radius: 11px;
+  background: linear-gradient(110deg, rgba(255,255,255,.045), rgba(255,255,255,.012));
+  box-shadow: 0 7px 16px rgba(0,0,0,.13);
+  transition: transform .2s ease, border-color .2s ease;
+}
+.breakdown-panel .category-breakdown-row:hover { transform: translateX(4px); border-color: rgba(119,224,194,.28); }
+.breakdown-panel .category-breakdown-track {
+  height: 8px;
+  overflow: hidden;
+  border-radius: 20px;
+  background: rgba(3,12,20,.68);
+  box-shadow: inset 0 2px 4px rgba(0,0,0,.38);
+}
+.breakdown-panel .category-breakdown-track span {
+  border-radius: inherit;
+  background: linear-gradient(90deg, #4b9ecb, #67d9b1);
+  box-shadow: 0 0 12px rgba(93,209,177,.34);
+}
+@media (max-width: 620px) {
+  .auth-modal-backdrop { padding: 10px; align-items: center; }
+  .auth-modal { max-height: 94vh; padding: 23px 17px !important; border-radius: 19px !important; }
+  .auth-modal .account-layout { grid-template-columns: 1fr; }
+  .auth-modal .account-visual { display: none; }
+  .cashflow-3d-stage { min-height: 265px; }
+  .cashflow-3d-donut { width: 178px; height: 178px; }
+  .cashflow-float-card { min-width: 105px; padding: 9px 10px; }
+  .cashflow-float-expense { left: 0; top: 8px; }
+  .cashflow-float-savings { right: 0; bottom: 8px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .auth-modal-backdrop, .auth-modal { animation: none; }
+  .overview-card, .cashflow-3d-donut, .cashflow-float-card { transition: none; }
+}
