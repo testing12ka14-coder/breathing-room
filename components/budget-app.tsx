@@ -738,19 +738,33 @@ export default function BudgetApp() {
       setToast("Backup restored to this device and your account. Reloading…");
       window.location.reload();
     } catch {
-      if (cloudBudgetWritten && session?.user.id && supabase && previousCloudBudget) {
+      if (cloudBudgetWritten && session?.user.id && supabase) {
         try {
-          await supabase
+          // If no budget row existed before restore, put the account back
+          // into a valid empty state. The client intentionally has no DELETE
+          // permission, so rollback does not remove the newly created row.
+          const rollbackData = previousCloudBudget ?? {
+            ...initial,
+            currency,
+            locale,
+          };
+
+          const { error: rollbackError } = await supabase
             .from("budgets")
             .upsert(
               {
                 user_id: session.user.id,
                 name: "My monthly budget",
-                data: previousCloudBudget,
+                data: rollbackData,
                 updated_at: new Date().toISOString(),
               },
               { onConflict: "user_id,name" }
             );
+
+          if (rollbackError) {
+            // Best-effort rollback; the error notice below asks the user
+            // to verify cloud data before retrying.
+          }
         } catch {
           // Best-effort cloud rollback.
         }
