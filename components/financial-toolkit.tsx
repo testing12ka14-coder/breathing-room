@@ -138,6 +138,7 @@ export default function FinancialToolkit({
   const [loadedScope, setLoadedScope] = useState("");
   const [notice, setNotice] = useState("");
   const [syncStatus, setSyncStatus] = useState("Connecting...");
+  const [cloudSyncReady, setCloudSyncReady] = useState(false);
 
   const loaded = loadedScope === storageScope;
 
@@ -158,6 +159,7 @@ export default function FinancialToolkit({
 
     let active = true;
     setLoadedScope("");
+    setCloudSyncReady(false);
     setData(empty);
 
     const loadData = async () => {
@@ -189,6 +191,7 @@ export default function FinancialToolkit({
             }
 
             setSyncStatus("Cloud sync connected");
+            setCloudSyncReady(true);
             setLoadedScope(storageScope);
             return;
           }
@@ -226,9 +229,11 @@ export default function FinancialToolkit({
           }
 
           if (saveError) {
+            setCloudSyncReady(false);
             setSyncStatus("Cloud sync needs attention");
             setNotice("Your data loaded on this device, but the first cloud save did not complete. Please check your connection.");
           } else {
+            setCloudSyncReady(true);
             setSyncStatus("Cloud sync connected");
           }
 
@@ -247,6 +252,7 @@ export default function FinancialToolkit({
           }
 
           setData(localData);
+          setCloudSyncReady(false);
           setSyncStatus("Cloud unavailable — using this device");
           setNotice("Cloud data could not be loaded right now. Your local copy is available; please check your connection before making important changes.");
           setLoadedScope(storageScope);
@@ -288,11 +294,11 @@ export default function FinancialToolkit({
     } catch {
       setNotice("Browser storage is full or unavailable. Download a backup and check your browser storage.");
     }
-  }, [data, loaded, userId]);
+  }, [data, loaded, userId, cloudSyncReady]);
 
   // Save signed-in users' toolkit data to Supabase.
   useEffect(() => {
-    if (!loaded || !userId || !supabase) return;
+    if (!loaded || !userId || !supabase || !cloudSyncReady) return;
 
     const client = supabase;
 
