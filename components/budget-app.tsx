@@ -1120,6 +1120,48 @@ export default function BudgetApp() {
           </div>
         </section>
 
+        <section className="marketing-features" id="features" aria-labelledby="features-title">
+          <div className="marketing-section-head">
+            <span className="eyebrow">One workspace. More financial clarity.</span>
+            <h2 id="features-title">Everything you need to manage your money</h2>
+            <p>Bring your monthly plan, everyday spending, savings goals and financial progress together in one organized place.</p>
+          </div>
+          <div className="marketing-feature-grid">
+            <article className="marketing-feature-card"><span className="marketing-feature-icon" aria-hidden="true">↗</span><h3>Plan your monthly budget</h3><p>Map income, essential costs and flexible spending, then see what remains available.</p></article>
+            <article className="marketing-feature-card"><span className="marketing-feature-icon" aria-hidden="true">▤</span><h3>Track everyday spending</h3><p>Record expenses, organize categories and understand where your money goes.</p></article>
+            <article className="marketing-feature-card"><span className="marketing-feature-icon" aria-hidden="true">◎</span><h3>Build savings goals</h3><p>Set targets, follow your progress and plan a realistic contribution.</p></article>
+            <article className="marketing-feature-card"><span className="marketing-feature-icon" aria-hidden="true">▣</span><h3>Stay ahead of bills</h3><p>Keep bill dates and recurring subscriptions visible so fewer details get missed.</p></article>
+            <article className="marketing-feature-card"><span className="marketing-feature-icon" aria-hidden="true">⌁</span><h3>Understand your debt</h3><p>Organize balances and payments, and explore a clearer payoff plan.</p></article>
+            <article className="marketing-feature-card"><span className="marketing-feature-icon" aria-hidden="true">▥</span><h3>Review your progress</h3><p>Use your financial overview and reports to make more informed money decisions.</p></article>
+          </div>
+        </section>
+
+        <section className="marketing-features" aria-labelledby="how-it-works-title">
+          <div className="marketing-section-head">
+            <span className="eyebrow">A simple place to start</span>
+            <h2 id="how-it-works-title">Make your money plan in three steps</h2>
+            <p>No complicated setup. Start with the information you know and improve your plan over time.</p>
+          </div>
+          <div className="marketing-steps">
+            <article className="marketing-step"><strong>1</strong><h3>Add your income</h3><p>Enter your take-home income and choose the currency you want to display.</p></article>
+            <article className="marketing-step"><strong>2</strong><h3>Organize your money</h3><p>Add monthly costs, savings and the other financial details you want to track.</p></article>
+            <article className="marketing-step"><strong>3</strong><h3>Review and adjust</h3><p>See your available balance, check your plan and make changes as life changes.</p></article>
+          </div>
+        </section>
+
+        <section className="marketing-features" aria-labelledby="privacy-title">
+          <div className="marketing-section-head">
+            <span className="eyebrow">Your information matters</span>
+            <h2 id="privacy-title">A clearer view, with control over your data</h2>
+            <p>Start without connecting a bank. Enter your figures yourself, keep a local copy in your browser, and use the account features available when you choose to sign in. Review the privacy page to understand current data handling.</p>
+          </div>
+          <a className="btn secondary" href="/privacy">Read our privacy approach</a>
+        </section>
+
+        <div className="ad-slot" aria-label="Reserved advertising placement" data-ad-ready="false">
+          Advertisement placement reserved for a future approved ad setup.
+        </div>
+
         <section className="overview-section" id="money-flow" aria-label="Live financial overview">
           <div className="overview-heading">
             <div>
