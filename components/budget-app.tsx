@@ -1669,6 +1669,14 @@ export default function BudgetApp() {
           </aside>
         </div>
 
+          <div className="all-tools-suite">
+            <AllToolsPanel currency={currency} locale={locale} />
+            <FinancialToolkit
+              currency={currency}
+              locale={locale}
+            />
+          </div>
+
         <section className="overview-section" id="money-flow" aria-label="Live financial overview">
           <div className="overview-heading">
             <div>
@@ -2036,14 +2044,6 @@ export default function BudgetApp() {
             management.
           </p>
         </section>
-
-          <div className="all-tools-suite">
-            <AllToolsPanel currency={currency} locale={locale} />
-            <FinancialToolkit
-              currency={currency}
-              locale={locale}
-            />
-          </div>
 
                   <section className="marketing-features" id="features" aria-labelledby="features-title">
                     <div className="marketing-section-head">
