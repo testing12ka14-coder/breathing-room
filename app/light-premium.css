@@ -464,3 +464,23 @@ a { color: #086b47; }
   .app-sidebar { background: #fdfefd !important; }
   .footer { padding-bottom: 36px !important; }
 }
+
+
+/* Keep the entire app canvas, including the footer, beside the fixed sidebar. */
+.app-main {
+  width: calc(100% - var(--sidebar-width)) !important;
+  min-width: 0 !important;
+  margin-left: var(--sidebar-width) !important;
+  box-sizing: border-box !important;
+}
+.app-main > .footer {
+  width: 100% !important;
+  max-width: 100% !important;
+  overflow: visible !important;
+}
+@media (max-width: 820px) {
+  .app-main {
+    width: 100% !important;
+    margin-left: 0 !important;
+  }
+}
