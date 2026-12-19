@@ -54,3 +54,10 @@
  .all-tools-categories{flex-wrap:nowrap;overflow-x:auto;padding-bottom:4px}
  .all-tools-categories button{flex:none}
 }
+
+/* Keep opened tool workspaces clear of the sticky navigation after auto-scroll. */
+#tool-workbench,
+#planner,
+#financial-toolkit {
+  scroll-margin-top: 108px;
+}
