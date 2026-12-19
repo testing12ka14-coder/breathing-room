@@ -971,11 +971,13 @@ export default function BudgetApp() {
         <div className="sidebar-bottom">
           <div className="sidebar-section-label">YOUR ACCOUNT</div>
           {session ? (
-            <div className="sidebar-account-state">
-              <span className="sidebar-online-dot" />
-              <span>Account connected</span>
-            </div>
-            <button className="sidebar-signin" onClick={signOut}>Sign out</button>
+            <>
+              <div className="sidebar-account-state">
+                <span className="sidebar-online-dot" />
+                <span>Account connected</span>
+              </div>
+              <button className="sidebar-signin" onClick={signOut}>Sign out</button>
+            </>
           ) : (
             <button className="sidebar-signin" onClick={() => setAuthOpen(true)}>
               Sign in / Create account <span aria-hidden="true">↗</span>
