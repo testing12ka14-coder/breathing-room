@@ -116,39 +116,6 @@ export default function BudgetApp() {
 
   const { session, ready } = useAuth();
 
-  const accountSectionRef = useRef<HTMLElement | null>(null);
-  const previousUserIdRef = useRef<string | null | undefined>(
-    undefined
-  );
-
-  useEffect(() => {
-    if (!ready) return;
-
-    const currentUserId = session?.user.id ?? null;
-
-    if (
-      previousUserIdRef.current !== undefined &&
-      previousUserIdRef.current !== currentUserId
-    ) {
-      setAuthOpen(true);
-    }
-
-    previousUserIdRef.current = currentUserId;
-  }, [ready, session?.user.id]);
-
-  useEffect(() => {
-    if (!authOpen) return;
-
-    const frame = window.requestAnimationFrame(() => {
-      accountSectionRef.current?.scrollIntoView({
-        behavior: "smooth",
-        block: "start",
-      });
-    });
-
-    return () => window.cancelAnimationFrame(frame);
-  }, [authOpen, session?.user.id]);
-
   useEffect(() => {
     if (!ready) return;
 
@@ -894,7 +861,8 @@ export default function BudgetApp() {
             : "Signed in successfully."
         );
 
-        setAuthOpen(true);
+        setAuthOpen(false);
+        setPassword("");
       }
     } catch {
       setToast(
@@ -1140,10 +1108,16 @@ export default function BudgetApp() {
                 </div>
                 <strong>{money(nums.income)}</strong>
               </div>
-              <div className="allocation-track" role="img" aria-label={`Expenses ${expenseWidth.toFixed(1)} percent, savings ${(savingsWidth).toFixed(1)} percent, remaining ${remainingWidth.toFixed(1)} percent`}>
-                <span className="allocation-expenses" style={{ width: `${expenseWidth}%` }} />
-                <span className="allocation-savings" style={{ width: `${savingsWidth}%` }} />
-                <span className="allocation-remaining" style={{ width: `${remainingWidth}%` }} />
+              <div className="cashflow-3d-stage" role="img" aria-label={`Monthly cash flow: expenses ${expenseWidth.toFixed(1)} percent, savings ${savingsWidth.toFixed(1)} percent, available ${remainingWidth.toFixed(1)} percent`}>
+                <div className="cashflow-3d-donut" style={{ background: `conic-gradient(from -90deg, #65a9d6 0% ${expenseWidth}%, #55d6ad ${expenseWidth}% ${expenseWidth + savingsWidth}%, #e7bd78 ${expenseWidth + savingsWidth}% 100%)` }}>
+                  <div className="cashflow-3d-hole">
+                    <span>MONTHLY INCOME</span>
+                    <strong>{money(nums.income)}</strong>
+                    <small>100% allocated view</small>
+                  </div>
+                </div>
+                <div className="cashflow-float-card cashflow-float-expense"><span>Expenses</span><strong>{money(total)}</strong><small>{expenseWidth.toFixed(1)}%</small></div>
+                <div className="cashflow-float-card cashflow-float-savings"><span>Savings</span><strong>{money(nums.savings)}</strong><small>{(savingsRate * 100).toFixed(1)}%</small></div>
               </div>
               <div className="allocation-legend">
                 <span><i className="legend-expenses" /> Expenses <b>{money(total)}</b></span>
@@ -1176,86 +1150,30 @@ export default function BudgetApp() {
           </div>
         </section>
 
-        {/* SEO CONTENT SECTION */}
-        <section
-          className="panel"
-          aria-labelledby="budget-planner-guide"
-        >
-          <div className="eyebrow">
-            SMARTER MONEY MANAGEMENT
-          </div>
-
-          <h2 id="budget-planner-guide">
-            A Simple Monthly Budget Planner for Everyday Life
-          </h2>
-
-          <p className="sub">
-            A good budget helps you understand your income,
-            manage regular expenses and make informed decisions
-            about your money. MY MONEY FLOW brings your monthly
-            financial picture together in one simple workspace.
-          </p>
-
-          <h3>Plan Your Monthly Income and Expenses</h3>
-          <p>
-            Start by entering your monthly take-home income.
-            Add housing, utilities, groceries, transportation,
-            healthcare, debt payments and other regular costs.
-            Your budget updates automatically to show how much
-            money remains after planned expenses and savings.
-          </p>
-
-          <h3>Build Savings and an Emergency Fund</h3>
-          <p>
-            Set a monthly savings contribution and track your
-            current emergency savings balance. The planner
-            estimates a starter emergency fund target based on
-            your essential monthly expenses, helping you monitor
-            your progress over time.
-          </p>
-
-          <h3>Understand Your Spending and Cash Flow</h3>
-          <p>
-            Review your income, expenses and remaining balance
-            in one place. Use the Money Flow Score as a simple
-            planning guide to understand monthly flexibility,
-            savings habits and your emergency financial cushion.
-          </p>
-
-          <h3>Free Personal Finance Tools in One Place</h3>
-          <p>
-            Explore budgeting, savings, debt and bill management
-            resources with MY MONEY FLOW. Save your budget,
-            download your figures as a CSV file and keep a backup
-            of your planning data. Your entries are manually
-            provided; the planner does not connect to bank
-            accounts or initiate payments.
-          </p>
-
-          <p>
-            Ready to get started?{" "}
-            <a href="#planner">
-              Create your monthly budget
-            </a>{" "}
-            and take your first step toward better money
-            management.
-          </p>
-        </section>
-
         {authOpen && (
-          <section
-            ref={accountSectionRef}
-            id="account"
-            className="panel account-panel"
-            aria-label="Account access"
+          <div
+            className="auth-modal-backdrop"
+            role="presentation"
+            onMouseDown={(event) => {
+              if (event.target === event.currentTarget) setAuthOpen(false);
+            }}
           >
+            <section
+              id="account"
+              className="panel account-panel auth-modal"
+              role="dialog"
+              aria-modal="true"
+              aria-labelledby="account-modal-title"
+              aria-label="Account access"
+            >
+              <button type="button" className="auth-modal-close" onClick={() => setAuthOpen(false)} aria-label="Close account window">×</button>
             <div className="account-layout">
               <div>
                 <div className="eyebrow">
                   MY MONEY FLOW · SECURE ACCESS
                 </div>
 
-                <h2 style={{ fontSize: 25, marginTop: 12 }}>
+                <h2 id="account-modal-title" style={{ fontSize: 25, marginTop: 12 }}>
                   {session
                     ? "Your account is connected."
                     : "Your personal money workspace."}
@@ -1401,7 +1319,8 @@ export default function BudgetApp() {
                 <div className="account-orb">↗</div>
               </div>
             </div>
-          </section>
+            </section>
+          </div>
         )}
 
         <div className="dashboard" id="planner">
@@ -2039,6 +1958,72 @@ export default function BudgetApp() {
             </section>
           </aside>
         </div>
+
+        {/* SEO CONTENT SECTION */}
+        <section
+          className="panel"
+          aria-labelledby="budget-planner-guide"
+        >
+          <div className="eyebrow">
+            SMARTER MONEY MANAGEMENT
+          </div>
+
+          <h2 id="budget-planner-guide">
+            A Simple Monthly Budget Planner for Everyday Life
+          </h2>
+
+          <p className="sub">
+            A good budget helps you understand your income,
+            manage regular expenses and make informed decisions
+            about your money. MY MONEY FLOW brings your monthly
+            financial picture together in one simple workspace.
+          </p>
+
+          <h3>Plan Your Monthly Income and Expenses</h3>
+          <p>
+            Start by entering your monthly take-home income.
+            Add housing, utilities, groceries, transportation,
+            healthcare, debt payments and other regular costs.
+            Your budget updates automatically to show how much
+            money remains after planned expenses and savings.
+          </p>
+
+          <h3>Build Savings and an Emergency Fund</h3>
+          <p>
+            Set a monthly savings contribution and track your
+            current emergency savings balance. The planner
+            estimates a starter emergency fund target based on
+            your essential monthly expenses, helping you monitor
+            your progress over time.
+          </p>
+
+          <h3>Understand Your Spending and Cash Flow</h3>
+          <p>
+            Review your income, expenses and remaining balance
+            in one place. Use the Money Flow Score as a simple
+            planning guide to understand monthly flexibility,
+            savings habits and your emergency financial cushion.
+          </p>
+
+          <h3>Free Personal Finance Tools in One Place</h3>
+          <p>
+            Explore budgeting, savings, debt and bill management
+            resources with MY MONEY FLOW. Save your budget,
+            download your figures as a CSV file and keep a backup
+            of your planning data. Your entries are manually
+            provided; the planner does not connect to bank
+            accounts or initiate payments.
+          </p>
+
+          <p>
+            Ready to get started?{" "}
+            <a href="#planner">
+              Create your monthly budget
+            </a>{" "}
+            and take your first step toward better money
+            management.
+          </p>
+        </section>
 
           <div className="all-tools-suite">
             <AllToolsPanel currency={currency} locale={locale} />
