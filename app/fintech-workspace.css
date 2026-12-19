@@ -1897,3 +1897,325 @@ input:focus, select:focus, textarea:focus {
   .money-growth-halo,.money-growth-coin,.money-growth-coin-small,
   .money-growth-path-dash,.money-growth-star { animation: none !important; }
 }
+
+/* =========================================================
+   MONEY UNIVERSE — PREMIUM WELCOME / LIVE FINANCIAL SNAPSHOT
+========================================================= */
+.money-universe {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  min-width: 0;
+  padding: clamp(22px,2.2vw,32px);
+  border: 1px solid rgba(125,218,194,.3);
+  border-radius: 30px;
+  color: #f4fff9;
+  background:
+    radial-gradient(ellipse at 72% 28%,rgba(36,196,151,.16),transparent 39%),
+    radial-gradient(ellipse at 12% 92%,rgba(71,141,187,.12),transparent 34%),
+    linear-gradient(142deg,#0a1d2c 0%,#102f3b 48%,#10483f 100%);
+  box-shadow: 0 26px 60px rgba(9,37,49,.24),inset 0 1px 0 rgba(255,255,255,.1);
+}
+.money-universe::before {
+  content:"";
+  position:absolute;
+  z-index:-1;
+  inset:0;
+  opacity:.22;
+  pointer-events:none;
+  background-image:radial-gradient(rgba(188,255,225,.8) .7px,transparent .7px);
+  background-size:25px 25px;
+  mask-image:linear-gradient(120deg,transparent 8%,#000 65%,transparent);
+}
+.money-universe-head {
+  position:relative;
+  z-index:2;
+  display:flex;
+  align-items:flex-start;
+  justify-content:space-between;
+  gap:16px;
+}
+.money-universe-kicker {
+  display:block;
+  margin-bottom:12px;
+  color:#8ee8c6;
+  font-size:9px;
+  font-weight:900;
+  letter-spacing:1.65px;
+}
+.money-universe-head h2 {
+  margin:0;
+  color:#f6fff9 !important;
+  font-size:clamp(27px,3vw,39px);
+  line-height:1.04;
+  letter-spacing:-1.4px;
+  background:none !important;
+  -webkit-text-fill-color:#f6fff9 !important;
+}
+.money-universe-head h2 em {
+  color:#c9f36a;
+  font-style:normal;
+  background:linear-gradient(100deg,#c9f36a,#64e4b4,#8bd9ee);
+  background-clip:text;
+  -webkit-background-clip:text;
+  -webkit-text-fill-color:transparent;
+}
+.money-universe-head p {
+  max-width:390px;
+  margin:10px 0 0;
+  color:#b4cbd0;
+  font-size:12px;
+  line-height:1.6;
+}
+.money-universe-status {
+  display:inline-flex;
+  flex:none;
+  align-items:center;
+  gap:7px;
+  padding:8px 11px;
+  border:1px solid rgba(124,235,188,.23);
+  border-radius:99px;
+  color:#c9f6df;
+  background:rgba(27,174,124,.12);
+  font-size:8px;
+  font-weight:900;
+  letter-spacing:1px;
+  white-space:nowrap;
+}
+.money-universe-status i {
+  width:6px;height:6px;border-radius:50%;
+  background:#6df0b5;box-shadow:0 0 12px #6df0b5;
+}
+.money-universe-stage {
+  position:relative;
+  height:clamp(215px,23vw,290px);
+  min-height:215px;
+  margin:3px -8px 0;
+  overflow:hidden;
+  isolation:isolate;
+}
+.universe-nebula {
+  position:absolute;
+  left:50%;top:48%;
+  width:270px;height:190px;
+  border-radius:50%;
+  filter:blur(26px);
+  transform:translate(-50%,-50%);
+  background:rgba(38,210,154,.13);
+  animation:universeNebula 7s ease-in-out infinite;
+}
+.nebula-b {
+  width:360px;height:110px;
+  background:rgba(64,148,202,.11);
+  animation-delay:-3.5s;
+}
+.universe-grid {
+  position:absolute;
+  left:50%;bottom:-100px;
+  width:115%;height:190px;
+  transform:translateX(-50%) perspective(180px) rotateX(56deg);
+  transform-origin:top;
+  opacity:.22;
+  background-image:linear-gradient(rgba(122,234,196,.24) 1px,transparent 1px),linear-gradient(90deg,rgba(122,234,196,.24) 1px,transparent 1px);
+  background-size:34px 26px;
+  mask-image:linear-gradient(to bottom,#000,transparent 82%);
+}
+.universe-orbit {
+  position:absolute;
+  left:50%;top:48%;
+  width:235px;height:126px;
+  border:1px solid rgba(140,241,204,.27);
+  border-radius:50%;
+  transform:translate(-50%,-50%) rotate(-24deg);
+}
+.orbit-b {
+  width:290px;height:155px;
+  border-color:rgba(116,190,225,.2);
+  transform:translate(-50%,-50%) rotate(35deg);
+}
+.orbit-c {
+  width:340px;height:190px;
+  border-color:rgba(188,240,196,.12);
+  transform:translate(-50%,-50%) rotate(76deg);
+}
+.universe-planet {
+  position:absolute;
+  z-index:2;
+  left:50%;top:48%;
+  display:grid;
+  place-items:center;
+  width:132px;height:132px;
+  border:1px solid rgba(220,255,196,.8);
+  border-radius:50%;
+  background:
+    radial-gradient(circle at 28% 22%,rgba(255,255,255,.45),transparent 19%),
+    radial-gradient(circle at 68% 78%,rgba(5,70,61,.7),transparent 42%),
+    linear-gradient(145deg,#c9f36a 0%,#43d6a0 38%,#087c72 78%,#123b4a 100%);
+  box-shadow:0 0 0 8px rgba(108,234,177,.045),0 0 42px rgba(65,229,169,.24),inset -12px -14px 24px rgba(3,46,50,.35),inset 4px 5px 14px rgba(255,255,255,.28);
+  transform:translate(-50%,-50%);
+  animation:universePlanetFloat 6s ease-in-out infinite;
+}
+.universe-planet::after {
+  content:"";
+  position:absolute;
+  inset:11px;
+  border:1px solid rgba(233,255,214,.3);
+  border-radius:50%;
+}
+.universe-planet-shine {
+  position:absolute;
+  top:13px;left:25px;
+  width:34px;height:13px;
+  border-radius:50%;
+  background:rgba(255,255,255,.45);
+  filter:blur(7px);
+  transform:rotate(-32deg);
+}
+.universe-planet-ring {
+  position:absolute;
+  width:190px;height:54px;
+  border:5px solid rgba(203,243,106,.72);
+  border-left-color:rgba(109,229,183,.18);
+  border-right-color:rgba(109,229,183,.22);
+  border-radius:50%;
+  box-shadow:0 0 12px rgba(130,239,179,.22);
+  transform:rotate(-19deg);
+}
+.universe-planet-mark {
+  position:relative;z-index:2;
+  display:grid;place-items:center;
+  gap:1px;
+}
+.universe-planet-symbol {
+  color:#f4ffd0;
+  font-family:Georgia,serif;
+  font-size:59px;
+  line-height:.9;
+  text-shadow:0 3px 12px rgba(0,42,40,.36);
+}
+.universe-planet-word {
+  color:#e1ffcf;
+  font-size:6px;
+  font-weight:950;
+  letter-spacing:1.25px;
+}
+.universe-token {
+  position:absolute;z-index:3;
+  display:grid;place-items:center;
+  width:39px;height:39px;
+  border:1px solid rgba(255,239,169,.9);
+  border-radius:50%;
+  color:#614b19;
+  background:linear-gradient(145deg,#fff5ba,#e3b74f 72%,#a87828);
+  box-shadow:0 8px 18px rgba(0,0,0,.24),inset 0 2px 3px rgba(255,255,255,.85);
+  font-size:21px;font-weight:950;
+}
+.universe-token span { line-height:1; }
+.token-a { left:calc(50% - 150px);top:27%;animation:universeTokenA 6s ease-in-out infinite; }
+.token-b { right:calc(50% - 165px);top:24%;width:34px;height:34px;color:#e4ffe1;background:linear-gradient(145deg,#42d7a0,#08765f);border-color:#a2f3ce;font-size:18px;animation:universeTokenB 5.3s ease-in-out infinite; }
+.token-c { left:calc(50% - 132px);bottom:15%;width:27px;height:27px;font-size:15px;animation:universeTokenA 5s ease-in-out infinite -2s; }
+.token-d { right:calc(50% - 140px);bottom:18%;width:25px;height:25px;color:#c8f36a;background:linear-gradient(145deg,#1a5c58,#102c3a);border-color:#74dcb4;font-size:16px;animation:universeTokenB 6s ease-in-out infinite -1.5s; }
+.universe-star {
+  position:absolute;color:#d6ff9a;
+  text-shadow:0 0 13px rgba(187,255,157,.85);
+  animation:universeTwinkle 3.2s ease-in-out infinite;
+}
+.universe-star-a {top:12%;left:24%;font-size:15px;}
+.universe-star-b {top:17%;right:22%;font-size:22px;animation-delay:-1s;}
+.universe-star-c {bottom:15%;left:28%;font-size:12px;animation-delay:-2s;}
+.universe-star-d {bottom:22%;right:25%;font-size:16px;animation-delay:-.5s;}
+.universe-stage-caption {
+  position:absolute;left:50%;bottom:4px;
+  display:flex;align-items:center;gap:9px;
+  color:#91b7b7;font-size:7px;font-weight:900;letter-spacing:1.2px;
+  white-space:nowrap;transform:translateX(-50%);
+}
+.universe-stage-caption span {color:#c9f36a;}
+.universe-stage-caption i {width:4px;height:4px;border-radius:50%;background:#50d7a4;}
+.money-universe-metrics {
+  position:relative;z-index:4;
+  display:grid;grid-template-columns:repeat(3,minmax(0,1fr));
+  gap:10px;
+  margin-top:3px;
+}
+.universe-metric {
+  min-width:0;
+  padding:16px 15px 14px;
+  border:1px solid rgba(174,224,213,.2);
+  border-radius:17px;
+  background:linear-gradient(145deg,rgba(255,255,255,.105),rgba(255,255,255,.045));
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.08),0 8px 20px rgba(0,0,0,.09);
+  backdrop-filter:blur(12px);
+}
+.universe-metric-label {
+  display:flex;align-items:center;gap:7px;
+  color:#a9c8c8;font-size:9px;font-weight:900;letter-spacing:.8px;
+  white-space:nowrap;
+}
+.universe-metric-label i {width:7px;height:7px;flex:none;border-radius:50%;background:#67c9e6;box-shadow:0 0 9px currentColor;}
+.universe-metric-savings .universe-metric-label i {background:#c9f36a;}
+.universe-metric-balance .universe-metric-label i {background:#5be0aa;}
+.universe-metric strong {
+  display:block;
+  overflow:visible;
+  margin-top:10px;
+  color:#f4fff9 !important;
+  background:none !important;
+  -webkit-text-fill-color:#f4fff9 !important;
+  font-size:clamp(21px,2.05vw,30px) !important;
+  font-weight:900 !important;
+  line-height:1.12;
+  letter-spacing:-.8px;
+  font-variant-numeric:tabular-nums;
+  white-space:nowrap;
+}
+.universe-metric-income strong {color:#b8eafa !important;-webkit-text-fill-color:#b8eafa !important;}
+.universe-metric-savings strong {color:#d7f58a !important;-webkit-text-fill-color:#d7f58a !important;}
+.universe-metric-balance strong {color:#83f0c0 !important;-webkit-text-fill-color:#83f0c0 !important;}
+.universe-metric small {
+  display:block;margin-top:6px;
+  color:#9ab9bc;font-size:9px;line-height:1.3;
+}
+.money-universe-mantra {
+  margin-top:15px;
+  color:#b9d0cf;
+  text-align:center;
+  font-size:11px;
+  letter-spacing:.1px;
+}
+.money-universe-mantra span {margin-right:7px;color:#c9f36a;}
+.money-universe-mantra b {
+  color:#d8ff9b !important;
+  background:none !important;
+  -webkit-text-fill-color:#d8ff9b !important;
+}
+@keyframes universePlanetFloat {0%,100%{translate:0 0;}50%{translate:0 -8px;}}
+@keyframes universeTokenA {0%,100%{translate:0 0;}50%{translate:5px -9px;}}
+@keyframes universeTokenB {0%,100%{translate:0 0;}50%{translate:-5px 8px;}}
+@keyframes universeNebula {0%,100%{opacity:.65;scale:.92;}50%{opacity:1;scale:1.08;}}
+@keyframes universeTwinkle {0%,100%{opacity:.45;scale:.8;}50%{opacity:1;scale:1.2;}}
+@media(max-width:1050px) {
+  .money-universe {padding:23px;}
+  .universe-metric {padding:14px 11px;}
+  .universe-metric strong {font-size:clamp(19px,2.6vw,27px) !important;}
+}
+@media(max-width:640px) {
+  .money-universe {padding:20px 15px;border-radius:23px;}
+  .money-universe-head {display:block;}
+  .money-universe-status {margin-top:12px;}
+  .money-universe-stage {height:215px;margin-top:2px;}
+  .universe-planet {width:112px;height:112px;}
+  .universe-planet-symbol {font-size:51px;}
+  .universe-planet-ring {width:164px;height:47px;}
+  .universe-token {width:32px;height:32px;font-size:18px;}
+  .token-a {left:calc(50% - 126px);}
+  .token-b {right:calc(50% - 137px);}
+  .money-universe-metrics {grid-template-columns:1fr;gap:8px;}
+  .universe-metric {padding:13px 14px;}
+  .universe-metric strong {margin-top:5px;font-size:25px !important;}
+  .universe-metric small {display:none;}
+  .money-universe-mantra {font-size:10px;line-height:1.5;}
+}
+@media(prefers-reduced-motion:reduce) {
+  .universe-nebula,.universe-planet,.universe-token,.universe-star {animation:none !important;}
+}
