@@ -597,3 +597,17 @@ body { background: var(--mff-canvas) !important; color: var(--mff-ink) !importan
 .overview-insight-panel { border-radius: 19px; }
 @media (max-width: 680px) { .hero-preview-scene { width: 125px; height: 120px; opacity: .52; } }
 @media (prefers-reduced-motion: reduce) { .overview-card { transition: none; } }
+
+/* =========================================================
+   LAYOUT ORDER FIX — keep the live dashboard directly below
+   the monthly planner. These final rules override older
+   redesign ordering declarations above.
+========================================================= */
+.app-main .dashboard { order: 1 !important; }
+.app-main .overview-section { order: 2 !important; }
+.app-main .marketing-features { order: 3 !important; }
+.app-main > main.shell > .panel[aria-labelledby="budget-planner-guide"] { order: 4 !important; }
+.app-main .all-tools-suite { order: 5 !important; }
+.app-main #daily-boost { order: 6 !important; }
+.app-main #money-faq { order: 7 !important; }
+.app-main .ad-slot { order: 8 !important; }
