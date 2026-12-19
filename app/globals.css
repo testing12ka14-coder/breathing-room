@@ -2867,3 +2867,128 @@ body {
   #planner .bar span,
   #planner .score-number { transition: none; animation: none; }
 }
+
+
+/* =====================================================
+   MILESTONE 2 — FINANCIAL TOOLKIT EXPERIENCE
+===================================================== */
+#financial-toolkit {
+  grid-column: 1 / -1;
+  padding: clamp(19px,2.4vw,29px);
+  border-color: rgba(92,203,190,.2);
+  background:
+    radial-gradient(ellipse at 100% 0%,rgba(42,145,255,.09),transparent 38%),
+    linear-gradient(145deg,rgba(13,32,43,.98),rgba(6,18,29,.98));
+}
+#financial-toolkit .toolkit-head {
+  align-items: center;
+  padding-bottom: 18px;
+  border-bottom: 1px solid rgba(123,180,178,.12);
+}
+#financial-toolkit .toolkit-head h2 {
+  margin: 7px 0 6px;
+  font-size: clamp(21px,2.2vw,27px);
+}
+#financial-toolkit .toolkit-head .sub {
+  margin-bottom: 0;
+}
+#financial-toolkit .toolkit-stats {
+  grid-template-columns: repeat(4,minmax(0,1fr));
+  gap: 11px;
+  margin: 17px 0 22px;
+}
+#financial-toolkit .toolkit-stats > div {
+  min-width: 0;
+  padding: 15px;
+  border-color: rgba(107,196,185,.16);
+  background: linear-gradient(145deg,rgba(20,48,55,.82),rgba(8,25,35,.9));
+}
+#financial-toolkit .toolkit-stats span {
+  min-height: 27px;
+  color: #8eb9af;
+  font-size: 9px;
+  font-weight: 800;
+  letter-spacing: .65px;
+  text-transform: uppercase;
+}
+#financial-toolkit .toolkit-stats strong {
+  overflow-wrap: anywhere;
+  margin-top: 7px;
+  color: #e8fff6;
+  font-size: clamp(15px,1.7vw,20px);
+  font-variant-numeric: tabular-nums;
+}
+#financial-toolkit .tool-tabs {
+  gap: 8px;
+  padding: 0 0 15px;
+  border-bottom-color: rgba(119,184,179,.15);
+}
+#financial-toolkit .tool-tabs button {
+  min-height: 39px;
+  padding: 9px 14px;
+  border-radius: 10px;
+  background: rgba(14,36,46,.82);
+  font-size: 11px;
+}
+#financial-toolkit .tool-tabs button.active {
+  border-color: rgba(91,255,203,.65);
+  background: linear-gradient(135deg,#56edbd,#22b98e);
+  color: #06251c;
+  box-shadow: 0 5px 18px rgba(36,210,157,.18);
+}
+#financial-toolkit .tool-content {
+  padding-top: 22px;
+}
+#financial-toolkit .tool-content h3 {
+  font-size: 17px;
+  letter-spacing: -.35px;
+}
+#financial-toolkit .tool-form {
+  gap: 12px;
+  margin: 18px 0;
+}
+#financial-toolkit .tool-form label {
+  color: #a9cec2;
+  font-size: 10px;
+}
+#financial-toolkit .tool-form input,
+#financial-toolkit .tool-form select {
+  min-height: 43px;
+  border: 1px solid rgba(116,194,187,.2);
+  background: rgba(3,14,23,.78);
+  color: #edfff7;
+}
+#financial-toolkit .tool-item {
+  padding: 16px;
+  border-color: rgba(108,188,180,.16);
+  border-radius: 14px;
+  background: linear-gradient(145deg,rgba(15,39,48,.85),rgba(7,22,31,.92));
+}
+#financial-toolkit .tool-item-top strong {
+  color: #eafff6;
+  font: 800 13px Manrope,sans-serif;
+}
+#financial-toolkit .tool-progress {
+  height: 9px;
+  background: rgba(130,181,174,.13);
+}
+#financial-toolkit .empty-tool {
+  padding: 20px;
+  border: 1px dashed rgba(112,189,179,.2);
+  border-radius: 12px;
+  color: #8fb5aa;
+  text-align: center;
+}
+@media (max-width: 900px) {
+  #financial-toolkit .toolkit-stats { grid-template-columns: repeat(2,minmax(0,1fr)); }
+}
+@media (max-width: 560px) {
+  #financial-toolkit { padding: 17px; }
+  #financial-toolkit .toolkit-head { align-items: flex-start; flex-direction: column; }
+  #financial-toolkit .toolkit-stats { gap: 8px; }
+  #financial-toolkit .toolkit-stats > div { padding: 11px; }
+  #financial-toolkit .toolkit-stats span { min-height: 0; font-size: 8px; }
+  #financial-toolkit .tool-tabs { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); }
+  #financial-toolkit .tool-tabs button { width: 100%; padding: 9px 7px; }
+  #financial-toolkit .tool-form { grid-template-columns: 1fr; }
+}
