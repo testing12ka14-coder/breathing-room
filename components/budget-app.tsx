@@ -947,6 +947,37 @@ export default function BudgetApp() {
 
   return (
     <>
+      <aside className="app-sidebar" aria-label="Workspace navigation">
+        <a className="sidebar-brand" href="#top" aria-label="MY MONEY FLOW dashboard home">
+          <span className="brandmark">↗</span>
+          <span>MY MONEY FLOW</span>
+        </a>
+
+        <div className="sidebar-section-label">WORKSPACE</div>
+        <nav className="sidebar-nav" aria-label="Workspace">
+          <a className="sidebar-link active" href="#top"><span aria-hidden="true">⌂</span> Overview</a>
+          <a className="sidebar-link" href="#planner"><span aria-hidden="true">▤</span> Monthly planner</a>
+          <a className="sidebar-link" href="#financial-toolkit"><span aria-hidden="true">◫</span> Financial tools</a>
+          <a className="sidebar-link" href="#daily-boost"><span aria-hidden="true">✦</span> Daily boost</a>
+          <a className="sidebar-link" href="#help"><span aria-hidden="true">♡</span> Free help</a>
+        </nav>
+
+        <div className="sidebar-bottom">
+          <div className="sidebar-section-label">YOUR ACCOUNT</div>
+          {session ? (
+            <div className="sidebar-account-state">
+              <span className="sidebar-online-dot" />
+              <span>Account connected</span>
+            </div>
+          ) : (
+            <button className="sidebar-signin" onClick={() => setAuthOpen(true)}>
+              Sign in / Create account <span aria-hidden="true">↗</span>
+            </button>
+          )}
+          <p className="sidebar-private-note">Your money data stays private to your device and account.</p>
+        </div>
+      </aside>
+      <div className="app-main">
       <header className="topbar">
         <div className="shell nav">
           <a
@@ -1154,6 +1185,7 @@ export default function BudgetApp() {
         {authOpen && (
           <section
             ref={accountSectionRef}
+            id="account"
             className="panel account-panel"
             aria-label="Account access"
           >
@@ -2001,6 +2033,7 @@ export default function BudgetApp() {
           </div>
         </div>
       </footer>
+      </div>
     </>
   );
 }
