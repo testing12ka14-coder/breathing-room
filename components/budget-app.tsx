@@ -1009,88 +1009,56 @@ export default function BudgetApp() {
       </header>
 
       <main className="shell" id="top">
-        <section className="hero">
-          <div>
-            <div className="eyebrow">
-              A little more clarity. A little less stress.
-            </div>
-
+        <section className="hero hero-editorial">
+          <div className="hero-copy">
+            <div className="eyebrow">MY MONEY FLOW · YOUR FINANCIAL WORKSPACE</div>
             <h1>
-              One clear view of your money.{" "}
-              <span style={{ color: "var(--green)" }}>
-                More confident next moves.
-              </span>
+              Make your money
+              <span> work with a clearer plan.</span>
             </h1>
-
             <p>
-              Plan your budget, track everyday spending, build savings,
-              manage bills and understand your financial progress — all
-              in one connected money workspace.
+              One organized place to plan your monthly budget, understand
+              everyday spending, build savings and stay ahead of bills.
+              Start with the numbers you know and shape your next move.
             </p>
-
-            <div className="tabs">
-              <a
-                className="btn"
-                href="#money-flow"
-                style={{ textDecoration: "none" }}
-              >
-                Explore the workspace ↓
+            <div className="hero-actions">
+              <a className="btn" href="#planner" style={{ textDecoration: "none" }}>
+                Build my monthly plan <span aria-hidden="true">→</span>
               </a>
-              <span className="pill">Free to use</span>
+              <a className="hero-text-link" href="#all-tools">Explore all tools <span aria-hidden="true">↗</span></a>
+            </div>
+            <div className="hero-trust-line">
+              <span>● Free to use</span>
+              <span>● No bank connection required</span>
+              <span>● Your numbers, your control</span>
             </div>
           </div>
 
-          <div className="hero-holo">
-            <div className="holo-top">
-              <span className="eyebrow">
-                LIVE FINANCIAL OVERVIEW
-              </span>
-              <span className="holo-status">
-                <i /> SYSTEM ACTIVE
-              </span>
-            </div>
-
-            <div className="holo-stage">
-              <div
-                className="holo-ring"
-                style={{
-                  background: `conic-gradient(#42ffd0 0% ${expenseWidth}%, #8291ff ${expenseWidth}% ${expenseWidth + savingsWidth}%, rgba(111,160,153,.13) ${expenseWidth + savingsWidth}% 100%)`,
-                }}
-              >
-                <div className="holo-ring-inner">
-                  <span>MONTHLY INCOME</span>
-                  <strong>{money(nums.income)}</strong>
-                  <small>YOUR FINANCIAL UNIVERSE</small>
-                </div>
-              </div>
-
-              <div className="holo-float holo-float-one">
-                <span>EXPENSES</span>
-                <strong>{money(total)}</strong>
-              </div>
-
-              <div className="holo-float holo-float-two">
-                <span>MONTHLY SAVINGS</span>
-                <strong>{money(nums.savings)}</strong>
-              </div>
-
-              <div className="holo-core">✳</div>
-            </div>
-
-            <div className="holo-bottom">
+          <div className="hero-preview" aria-label="Live preview of your financial overview">
+            <div className="hero-preview-head">
               <div>
-                <span>AVAILABLE BALANCE</span>
-                <strong
-                  className={
-                    left >= 0 ? "positive" : "negative"
-                  }
-                >
-                  {money(left)}
-                </strong>
+                <span className="hero-preview-kicker">YOUR MONEY, IN FOCUS</span>
+                <h2>Monthly overview</h2>
               </div>
-              <div className="holo-live-label">
-                ✦ LIVE DATA
-              </div>
+              <span className="hero-preview-live"><i /> LIVE</span>
+            </div>
+            <div className="hero-preview-total">
+              <span>Take-home income</span>
+              <strong>{money(nums.income)}</strong>
+              <small>Updates as you edit your monthly plan</small>
+            </div>
+            <div className="hero-preview-metrics">
+              <div><span>Planned expenses</span><strong>{money(total)}</strong></div>
+              <div><span>Monthly savings</span><strong>{money(nums.savings)}</strong></div>
+            </div>
+            <div className="hero-preview-balance">
+              <span>Available after plan</span>
+              <strong className={left >= 0 ? "positive" : "negative"}>{money(left)}</strong>
+            </div>
+            <div className="hero-preview-foot">
+              <span><i className="preview-dot preview-dot-expense" /> Expenses</span>
+              <span><i className="preview-dot preview-dot-savings" /> Savings</span>
+              <span><i className="preview-dot preview-dot-available" /> Available</span>
             </div>
           </div>
         </section>
