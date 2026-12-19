@@ -1200,6 +1200,34 @@ export default function BudgetApp() {
               <div className="overview-track"><span style={{ width: `${remainingWidth}%` }} /></div>
               <small>{left >= 0 ? "Remaining after expenses & savings" : "Your plan is above income"}</small>
             </article>
+
+            <article className="overview-card overview-savings">
+              <div className="overview-card-top"><span className="overview-icon">%</span><span>SAVINGS RATE</span></div>
+              <strong>{(savingsRate * 100).toFixed(1)}%</strong>
+              <div className="overview-track"><span style={{ width: `${Math.min(100, savingsRate * 100 / 20)}%` }} /></div>
+              <small>Compared with a 20% planning benchmark</small>
+            </article>
+
+            <article className="overview-card">
+              <div className="overview-card-top"><span className="overview-icon">◉</span><span>EMERGENCY FUND</span></div>
+              <strong>{monthlyCushion.toFixed(1)} mo</strong>
+              <div className="overview-track"><span style={{ width: `${Math.min(100, monthlyCushion / 3 * 100)}%` }} /></div>
+              <small>Of essential costs covered · 3-month starter target</small>
+            </article>
+
+            <article className="overview-card">
+              <div className="overview-card-top"><span className="overview-icon">✦</span><span>MONEY FLOW SCORE</span></div>
+              <strong>{scoreReady ? `${moneyFlowScore}/100` : "—"}</strong>
+              <div className="overview-track"><span style={{ width: `${scoreReady ? moneyFlowScore : 0}%` }} /></div>
+              <small>{scoreReady ? scoreLabel : "Add income and essentials to calculate"}</small>
+            </article>
+
+            <article className="overview-card">
+              <div className="overview-card-top"><span className="overview-icon">▦</span><span>BUDGET UTILIZATION</span></div>
+              <strong>{expenseWidth.toFixed(1)}%</strong>
+              <div className="overview-track"><span style={{ width: `${expenseWidth}%` }} /></div>
+              <small>Income allocated to planned expenses</small>
+            </article>
           </div>
         </section>
 
