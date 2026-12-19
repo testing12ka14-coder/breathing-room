@@ -1530,3 +1530,75 @@ input:focus, select:focus, textarea:focus {
     background: linear-gradient(100deg,#102638,#123b3a) !important;
   }
 }
+
+
+/* =========================================================
+   LIVING MONEY TYPE + DISTINCTIVE MY MONEY FLOW IDENTITY
+========================================================= */
+@keyframes mffSpectrumFlow {
+  0% { background-position: 0% 50%; }
+  100% { background-position: 250% 50%; }
+}
+:where(strong,b,h1,h2,h3,h4) {
+  color: #087f65;
+  background-image: linear-gradient(105deg,
+    #075f59 0%, #0a9674 19%, #55c9aa 38%,
+    #147f9a 57%, #0b755d 76%, #075f59 100%);
+  background-size: 250% 100%;
+  background-position: 0% 50%;
+  background-clip: text;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  animation: mffSpectrumFlow 9s linear infinite;
+}
+.hero-preview :where(strong,b,h2,h3),
+.sidebar-brand,
+.footer .brand {
+  background-image: linear-gradient(105deg,#d9ff8b 0%,#50e0b1 28%,#7bd9ed 55%,#c9f36a 78%,#d9ff8b 100%);
+  background-size: 250% 100%;
+  background-clip: text;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  animation: mffSpectrumFlow 8s linear infinite;
+}
+.sidebar-brand {
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 12px !important;
+  font-weight: 900 !important;
+  letter-spacing: .9px !important;
+  text-decoration: none !important;
+}
+.sidebar-brand > span:last-child,
+.footer .brand {
+  font-weight: 900 !important;
+  letter-spacing: .8px !important;
+}
+.sidebar-brand .brandmark,
+.footer .brand .brandmark {
+  display: grid !important;
+  place-items: center !important;
+  flex: 0 0 43px !important;
+  width: 43px !important;
+  height: 43px !important;
+  padding: 3px !important;
+  border: 1px solid rgba(174,255,218,.42) !important;
+  border-radius: 14px !important;
+  background: linear-gradient(145deg,rgba(71,226,173,.22),rgba(201,243,106,.12)) !important;
+  box-shadow: 0 7px 22px rgba(16,185,130,.18),inset 0 1px rgba(255,255,255,.18) !important;
+  color: transparent !important;
+}
+.sidebar-brand .brandmark svg,
+.footer .brand .brandmark svg {
+  display: block !important;
+  width: 100% !important;
+  height: 100% !important;
+}
+.footer .brand { display: inline-flex !important; align-items: center !important; gap: 10px !important; }
+.footer .brand .brandmark { flex-basis: 36px !important; width: 36px !important; height: 36px !important; border-radius: 11px !important; }
+@media (prefers-reduced-motion: reduce) {
+  :where(strong,b,h1,h2,h3,h4),.sidebar-brand,.footer .brand {
+    animation: none !important;
+    background-position: 50% 50% !important;
+  }
+}
