@@ -946,7 +946,7 @@ export default function BudgetApp() {
   };
 
   return (
-    <>
+    <div className="workspace-layout">
       <aside className="app-sidebar" aria-label="Workspace navigation">
         <a className="sidebar-brand" href="#top" aria-label="MY MONEY FLOW dashboard home">
           <span className="brandmark">↗</span>
