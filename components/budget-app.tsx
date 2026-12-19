@@ -959,8 +959,10 @@ export default function BudgetApp() {
           <a className="sidebar-link" href="#money-flow"><span aria-hidden="true">↗</span> Money flow</a>
           <a className="sidebar-link" href="#financial-toolkit-spending"><span aria-hidden="true">◫</span> Daily expenses</a>
           <a className="sidebar-link" href="#planner"><span aria-hidden="true">▤</span> Budget planner</a>
-          <a className="sidebar-link" href="#financial-toolkit-goals"><span aria-hidden="true">◎</span> Goals</a>
+          <a className="sidebar-link" href="#financial-toolkit-goals"><span aria-hidden="true">◎</span> Savings goals</a>
           <a className="sidebar-link" href="#financial-toolkit-bills"><span aria-hidden="true">▣</span> Bills</a>
+          <a className="sidebar-link" href="#financial-toolkit-debts"><span aria-hidden="true">↘</span> Debt planner</a>
+          <a className="sidebar-link" href="#financial-toolkit-subscriptions"><span aria-hidden="true">↻</span> Subscriptions</a>
           <a className="sidebar-link" href="#financial-toolkit-reports"><span aria-hidden="true">▥</span> Reports</a>
           <a className="sidebar-link" href="#daily-boost"><span aria-hidden="true">✦</span> Daily boost</a>
           <a className="sidebar-link" href="#help"><span aria-hidden="true">♡</span> Free help</a>
@@ -1015,18 +1017,16 @@ export default function BudgetApp() {
             </div>
 
             <h1>
-              Free Budget Planner to Take Control of Your{" "}
+              Your money, clearly in view.{" "}
               <span style={{ color: "var(--green)" }}>
-                Money Flow.
+                Your next move, made simple.
               </span>
             </h1>
 
             <p>
-              Take control of your finances with a free monthly
-              budget planner. Track income and expenses, organize
-              bills, plan savings goals, manage debt and understand
-              where your money goes — all in one easy-to-use
-              personal money management workspace.
+              A calmer, more capable workspace to plan your monthly
+              budget, track everyday spending, stay ahead of bills,
+              build savings and understand your financial progress.
             </p>
 
             <div className="tabs">
