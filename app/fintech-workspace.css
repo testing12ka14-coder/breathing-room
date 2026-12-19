@@ -568,3 +568,17 @@ body { background: var(--mff-canvas) !important; color: var(--mff-ink) !importan
   .app-main .marketing-feature-grid { grid-template-columns:1fr !important; }
   .app-main .marketing-feature-card { min-height:0 !important; }
 }
+
+@media (max-width: 820px) {
+  .workspace-layout > .app-sidebar { position:relative !important; }
+  .sidebar-bottom {
+    display:flex !important;
+    position:absolute !important;
+    top:9px !important;
+    right:12px !important;
+    padding:0 !important;
+    margin:0 !important;
+  }
+  .sidebar-signin { min-height:31px !important; padding:6px 9px !important; font-size:9px !important; }
+  .sidebar-account-state { font-size:9px !important; }
+}
