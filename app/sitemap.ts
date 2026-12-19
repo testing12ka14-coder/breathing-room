@@ -1,4 +1,3 @@
-
 import type { MetadataRoute } from "next";
 
 export default function sitemap(): MetadataRoute.Sitemap {
@@ -16,6 +15,12 @@ export default function sitemap(): MetadataRoute.Sitemap {
     },
     {
       url: `${base}/50-30-20-budget-calculator`,
+      lastModified: new Date(),
+      changeFrequency: "monthly",
+      priority: 0.9,
+    },
+    {
+      url: `${base}/debt-payoff-calculator`,
       lastModified: new Date(),
       changeFrequency: "monthly",
       priority: 0.9,
