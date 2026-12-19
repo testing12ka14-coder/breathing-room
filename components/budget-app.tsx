@@ -660,6 +660,7 @@ export default function BudgetApp() {
         "br-locale": restoredLocale,
       };
 
+      localWritten = true;
       try {
         for (const key of allowed) {
           const target = storageTargets[key];
@@ -667,7 +668,6 @@ export default function BudgetApp() {
           if (typeof value === "string") localStorage.setItem(target, value);
           else localStorage.removeItem(target);
         }
-        localWritten = true;
       } catch (storageError) {
         throw storageError;
       }
