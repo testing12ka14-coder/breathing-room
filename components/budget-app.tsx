@@ -983,51 +983,27 @@ export default function BudgetApp() {
       </aside>
       <div className="app-main">
       <header className="topbar">
-        <div className="shell nav">
-          <a
-            className="brand"
-            href="#top"
-            aria-label="MY MONEY FLOW home"
-          >
-            <span className="brandmark">↗</span> MY MONEY FLOW
-          </a>
-
-          <nav
-            className="navlinks"
-            aria-label="Main navigation"
-          >
-            <a href="#planner">Planner</a>
-            <a href="#financial-toolkit">Tools</a>
-            <a href="#daily-boost">Daily boost</a>
-            <a href="#help">Free help</a>
-
-            <div className="authrow">
-              {!ready && supabase ? (
-                <span className="pill">Loading account…</span>
-              ) : session ? (
-                <>
-                  <span className="pill">Account active</span>
-                  <button
-                    className="btn ghost"
-                    onClick={signOut}
-                  >
-                    Sign out
-                  </button>
-                </>
-              ) : supabase ? (
-                <button
-                  className="btn secondary"
-                  onClick={() => setAuthOpen(true)}
-                >
-                  Sign in
-                </button>
-              ) : (
-                <span className="pill">
-                  Private · On this device
-                </span>
-              )}
-            </div>
-          </nav>
+        <div className="topbar-inner">
+          <div className="topbar-heading">
+            <span className="topbar-kicker">PERSONAL FINANCE WORKSPACE</span>
+            <h2>Overview</h2>
+            <p>Your complete financial picture, in one place.</p>
+          </div>
+          <div className="topbar-actions">
+            <span className="topbar-date">{new Date().toLocaleDateString(locale, { month: "long", day: "numeric", year: "numeric" })}</span>
+            {!ready && supabase ? (
+              <span className="pill">Loading account…</span>
+            ) : session ? (
+              <>
+                <span className="topbar-account"><i /> Account synced</span>
+                <button className="btn ghost" onClick={signOut}>Sign out</button>
+              </>
+            ) : supabase ? (
+              <button className="btn" onClick={() => setAuthOpen(true)}>Sign in</button>
+            ) : (
+              <span className="topbar-account"><i /> Private workspace</span>
+            )}
+          </div>
         </div>
       </header>
 
