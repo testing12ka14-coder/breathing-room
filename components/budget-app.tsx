@@ -509,7 +509,11 @@ export default function BudgetApp() {
       };
 
       for (const key of keys) {
-        data[key] = localStorage.getItem(key);
+        const storageKey =
+          key === "br-toolkit-v1" && session?.user.id
+            ? `br-toolkit-v1:${session.user.id}`
+            : key;
+        data[key] = localStorage.getItem(storageKey);
       }
 
       const blob = new Blob(
@@ -591,32 +595,47 @@ export default function BudgetApp() {
         return;
       }
 
-      const previous = Object.fromEntries(
+      const storageTargets = Object.fromEntries(
         allowed.map((key) => [
           key,
-          localStorage.getItem(key),
+          key === "br-budget" && session?.user.id
+            ? `br-budget:${session.user.id}`
+            : key === "br-history" && session?.user.id
+              ? `br-history:${session.user.id}`
+              : key === "br-toolkit-v1" && session?.user.id
+                ? `br-toolkit-v1:${session.user.id}`
+                : key,
+        ])
+      );
+
+      const previous = Object.fromEntries(
+        allowed.map((key) => [
+          storageTargets[key],
+          localStorage.getItem(storageTargets[key]),
         ])
       );
 
       try {
         for (const key of allowed) {
+          const target = storageTargets[key];
           const value = data[key];
 
           if (typeof value === "string") {
-            localStorage.setItem(key, value);
+            localStorage.setItem(target, value);
           } else if (value === null) {
-            localStorage.removeItem(key);
+            localStorage.removeItem(target);
           }
         }
       } catch (storageError) {
         for (const key of allowed) {
-          const value = previous[key];
+          const target = storageTargets[key];
+          const value = previous[target];
 
           try {
             if (typeof value === "string") {
-              localStorage.setItem(key, value);
+              localStorage.setItem(target, value);
             } else {
-              localStorage.removeItem(key);
+              localStorage.removeItem(target);
             }
           } catch {
             // Best-effort rollback.
