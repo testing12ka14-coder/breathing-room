@@ -6,49 +6,60 @@ type MoneyGrowthSceneProps = {
 
 export default function MoneyGrowthScene({ income, savings, balance }: MoneyGrowthSceneProps) {
   return (
-    <div className="money-growth-scene" aria-label="Motivational money growth illustration and live monthly figures">
-      <div className="money-growth-topline">
-        <span className="money-growth-kicker">YOUR FUTURE, IN MOTION</span>
-        <span className="money-growth-live"><i /> YOUR PLAN</span>
+    <section className="money-universe" aria-label="Your money universe and live monthly financial snapshot">
+      <div className="money-universe-head">
+        <div>
+          <span className="money-universe-kicker">MY MONEY FLOW · YOUR FINANCIAL UNIVERSE</span>
+          <h2>Your money.<br /><em>Your momentum.</em></h2>
+          <p>Give every dollar a direction. Build the future you want, one smart move at a time.</p>
+        </div>
+        <span className="money-universe-status"><i /> LIVE SNAPSHOT</span>
       </div>
-      <div className="money-growth-art" aria-hidden="true">
-        <div className="money-growth-halo money-growth-halo-one" />
-        <div className="money-growth-halo money-growth-halo-two" />
-        <div className="money-growth-orbit money-growth-orbit-one" />
-        <div className="money-growth-orbit money-growth-orbit-two" />
-        <div className="money-growth-coin">
-          <div className="money-growth-coin-inner">
-            <span className="money-growth-coin-symbol">$</span>
-            <span className="money-growth-coin-caption">GROWTH</span>
+
+      <div className="money-universe-stage" aria-hidden="true">
+        <div className="universe-nebula nebula-a" />
+        <div className="universe-nebula nebula-b" />
+        <div className="universe-grid" />
+        <div className="universe-orbit orbit-a" />
+        <div className="universe-orbit orbit-b" />
+        <div className="universe-orbit orbit-c" />
+        <div className="universe-planet">
+          <div className="universe-planet-shine" />
+          <div className="universe-planet-ring" />
+          <div className="universe-planet-mark">
+            <span className="universe-planet-symbol">$</span>
+            <span className="universe-planet-word">MONEY IN MOTION</span>
           </div>
         </div>
-        <div className="money-growth-coin-small coin-small-one">$</div>
-        <div className="money-growth-coin-small coin-small-two">$</div>
-        <svg className="money-growth-path" viewBox="0 0 460 230" fill="none">
-          <path className="money-growth-path-shadow" d="M24 194 C90 190 103 160 158 164 S232 126 275 129 S351 67 432 32" />
-          <path className="money-growth-path-line" d="M24 194 C90 190 103 160 158 164 S232 126 275 129 S351 67 432 32" />
-          <path className="money-growth-path-dash" d="M24 194 C90 190 103 160 158 164 S232 126 275 129 S351 67 432 32" />
-          <circle cx="158" cy="164" r="5" className="money-growth-node" />
-          <circle cx="275" cy="129" r="5" className="money-growth-node" />
-          <circle cx="432" cy="32" r="7" className="money-growth-node-final" />
-          <path d="M415 32h17V15" className="money-growth-arrow" />
-        </svg>
-        <div className="money-growth-platform" />
-        <span className="money-growth-star star-one">✦</span>
-        <span className="money-growth-star star-two">✧</span>
-        <span className="money-growth-star star-three">✦</span>
+        <div className="universe-token token-a"><span>$</span></div>
+        <div className="universe-token token-b"><span>↗</span></div>
+        <div className="universe-token token-c"><span>¢</span></div>
+        <div className="universe-token token-d"><span>+</span></div>
+        <span className="universe-star universe-star-a">✦</span>
+        <span className="universe-star universe-star-b">✧</span>
+        <span className="universe-star universe-star-c">✦</span>
+        <span className="universe-star universe-star-d">✧</span>
+        <div className="universe-stage-caption"><span>01</span> BUILD YOUR BASE <i /> <span>02</span> GROW YOUR GOALS</div>
       </div>
-      <div className="money-growth-message">
-        <span className="money-growth-eyebrow">A LITTLE PROGRESS ADDS UP</span>
-        <h2>Small steps today.<br /><em>More freedom tomorrow.</em></h2>
-        <p>Your goals deserve a plan. Your future deserves a chance to grow.</p>
+
+      <div className="money-universe-metrics">
+        <article className="universe-metric universe-metric-income">
+          <span className="universe-metric-label"><i /> MONTHLY INCOME</span>
+          <strong>{income}</strong>
+          <small>Your money coming in</small>
+        </article>
+        <article className="universe-metric universe-metric-savings">
+          <span className="universe-metric-label"><i /> MONTHLY SAVINGS</span>
+          <strong>{savings}</strong>
+          <small>Future you will thank you</small>
+        </article>
+        <article className="universe-metric universe-metric-balance">
+          <span className="universe-metric-label"><i /> AVAILABLE BALANCE</span>
+          <strong>{balance}</strong>
+          <small>Room to move forward</small>
+        </article>
       </div>
-      <div className="money-growth-stats">
-        <div><span>Monthly income</span><strong>{income}</strong></div>
-        <div><span>Monthly savings</span><strong>{savings}</strong></div>
-        <div><span>Available balance</span><strong>{balance}</strong></div>
-      </div>
-      <div className="money-growth-footer"><span>PLAN</span><b>→</b><span>GROW</span><b>→</b><span>THRIVE</span></div>
-    </div>
+      <div className="money-universe-mantra"><span>✦</span> Small steps today. <b>More freedom tomorrow.</b></div>
+    </section>
   );
 }
