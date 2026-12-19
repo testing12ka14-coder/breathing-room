@@ -65,6 +65,17 @@ export default function Home() {
       </section>
 
       <section className="shell panel">
+        <h2>Try the 50/30/20 Budget Calculator</h2>
+        <p className="sub">
+          Split your take-home income into needs, wants, and savings with a
+          simple 50/30/20 budget calculator.
+        </p>
+        <a className="btn" href="/50-30-20-budget-calculator">
+          Open 50/30/20 Budget Calculator
+        </a>
+      </section>
+
+      <section className="shell panel">
         <h2>Plan and Track Your Savings Goals</h2>
         <p className="sub">
           Set savings targets, track how much you have saved, and organize
