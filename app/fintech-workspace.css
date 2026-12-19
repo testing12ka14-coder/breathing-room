@@ -2289,3 +2289,56 @@ input:focus, select:focus, textarea:focus {
   .money-chart-line { animation:none !important; }
   .money-chart-plot svg circle animateMotion { display:none !important; }
 }
+
+
+/* Premium animated fintech chart — focused visual layer */
+.money-universe-chart {
+  position: relative !important;
+  overflow: hidden !important;
+  padding: 25px 27px 20px !important;
+  border: 1px solid #e5ebf1 !important;
+  border-radius: 18px !important;
+  background: #fff !important;
+  box-shadow: 0 12px 34px rgba(29,48,73,.055) !important;
+}
+.money-chart-top { align-items: flex-start !important; }
+.money-chart-top h3 { margin: 5px 0 0 !important; color: #1c2e47 !important; font-size: 19px !important; font-weight: 780 !important; letter-spacing: -.55px !important; }
+.money-chart-eyebrow { color: #8995a7 !important; font-size: 9px !important; font-weight: 850 !important; letter-spacing: 1.25px !important; }
+.money-chart-period {
+  padding: 8px 11px !important; border: 1px solid #e7edf2 !important;
+  border-radius: 8px !important; background: #fbfcfd !important;
+  color: #64758a !important; font-size: 9px !important; font-weight: 800 !important;
+}
+.money-chart-legend { gap: 17px !important; margin: 20px 0 7px !important; color: #78869a !important; font-size: 10px !important; }
+.money-chart-legend i { width: 7px !important; height: 7px !important; border-radius: 50% !important; }
+.money-chart-plot { position: relative !important; min-height: 190px !important; padding-left: 34px !important; }
+.money-chart-ylabels { color: #a0aaba !important; font-size: 9px !important; }
+.money-chart-plot svg { overflow: visible !important; }
+.money-chart-gridline { fill: none !important; stroke: #edf1f5 !important; stroke-width: 1 !important; stroke-dasharray: 3 5 !important; }
+.money-chart-line {
+  stroke-dasharray: 900 !important; stroke-dashoffset: 900 !important;
+  animation: mffChartDraw 2.1s cubic-bezier(.22,.7,.2,1) .25s forwards,
+             mffChartGlow 4.5s ease-in-out 2.4s infinite !important;
+  filter: drop-shadow(0 4px 5px rgba(22,138,117,.13)) !important;
+}
+.money-chart-area { opacity: 0 !important; animation: mffAreaReveal 1.1s ease-out .8s forwards !important; }
+.money-chart-expense {
+  stroke-dasharray: 5 7 !important;
+  animation: mffExpenseFlow 18s linear infinite !important;
+}
+.money-chart-point { filter: drop-shadow(0 2px 5px rgba(22,138,117,.25)) !important; }
+.money-chart-point-halo { transform-box: fill-box; transform-origin: center; animation: mffPointPulse 2.2s ease-out infinite !important; }
+.money-chart-xlabels { padding-left: 34px !important; color: #9aa6b5 !important; font-size: 9px !important; letter-spacing: .45px !important; }
+.money-chart-foot { margin-top: 17px !important; padding-top: 14px !important; border-top: 1px solid #edf1f4 !important; color: #8290a3 !important; font-size: 10px !important; }
+.money-chart-foot b { color: #61738a !important; font-weight: 650 !important; }
+.money-chart-foot > span i { background: #19a879 !important; box-shadow: 0 0 0 4px #e8f7f0 !important; }
+@keyframes mffChartDraw { to { stroke-dashoffset: 0; } }
+@keyframes mffAreaReveal { to { opacity: 1; } }
+@keyframes mffExpenseFlow { to { stroke-dashoffset: -240; } }
+@keyframes mffChartGlow { 0%,100% { filter: drop-shadow(0 3px 4px rgba(22,138,117,.1)); } 50% { filter: drop-shadow(0 5px 8px rgba(22,138,117,.24)); } }
+@keyframes mffPointPulse { 0% { opacity: .55; transform: scale(.75); } 70%,100% { opacity: 0; transform: scale(2.1); } }
+@media (prefers-reduced-motion: reduce) {
+  .money-chart-line,.money-chart-area,.money-chart-expense,.money-chart-point-halo { animation: none !important; }
+  .money-chart-line { stroke-dashoffset: 0 !important; }
+  .money-chart-area { opacity: 1 !important; }
+}
