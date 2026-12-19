@@ -992,7 +992,7 @@ export default function BudgetApp() {
             <p>Your complete financial picture, in one place.</p>
           </div>
           <div className="topbar-actions">
-            <span className="topbar-date">{new Date().toLocaleDateString(locale, { month: "long", day: "numeric", year: "numeric" })}</span>
+            <span className="topbar-date">Your personal dashboard</span>
             {!ready && supabase ? (
               <span className="pill">Loading account…</span>
             ) : session ? (
