@@ -8,6 +8,7 @@ import FinancialToolkit from "./financial-toolkit";
 import AllToolsPanel from "./all-tools-panel";
 import DailyBoost from "./daily-boost";
 import MoneyFaq from "./money-faq";
+import MoneyGrowthScene from "./money-growth-scene";
 import {
   LOCALES,
   currencyForLocale,
@@ -1002,33 +1003,7 @@ export default function BudgetApp() {
             </div>
           </div>
 
-          <div className="hero-preview" aria-label="Live preview of your financial overview">
-                        <div className="hero-preview-head">
-              <div>
-                <span className="hero-preview-kicker">YOUR MONEY, IN FOCUS</span>
-                <h2>Monthly overview</h2>
-              </div>
-              <span className="hero-preview-live"><i /> LIVE</span>
-            </div>
-            <div className="hero-preview-total">
-              <span>Take-home income</span>
-              <strong>{money(nums.income)}</strong>
-              <small>Updates as you edit your monthly plan</small>
-            </div>
-            <div className="hero-preview-metrics">
-              <div><span>Planned expenses</span><strong>{money(total)}</strong></div>
-              <div><span>Monthly savings</span><strong>{money(nums.savings)}</strong></div>
-            </div>
-            <div className="hero-preview-balance">
-              <span>Available after plan</span>
-              <strong className={left >= 0 ? "positive" : "negative"}>{money(left)}</strong>
-            </div>
-            <div className="hero-preview-foot">
-              <span><i className="preview-dot preview-dot-expense" /> Expenses</span>
-              <span><i className="preview-dot preview-dot-savings" /> Savings</span>
-              <span><i className="preview-dot preview-dot-available" /> Available</span>
-            </div>
-          </div>
+          <MoneyGrowthScene income={money(nums.income)} savings={money(nums.savings)} balance={money(left)} />
         </section>
 
         <section className="panel" id="planner">
