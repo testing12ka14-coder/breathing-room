@@ -8,7 +8,6 @@ import FinancialToolkit from "./financial-toolkit";
 import AllToolsPanel from "./all-tools-panel";
 import DailyBoost from "./daily-boost";
 import MoneyFaq from "./money-faq";
-import FinanceScene from "./finance-scene";
 import {
   LOCALES,
   currencyForLocale,
@@ -1004,8 +1003,7 @@ export default function BudgetApp() {
           </div>
 
           <div className="hero-preview" aria-label="Live preview of your financial overview">
-            <div className="hero-preview-scene"><FinanceScene /></div>
-            <div className="hero-preview-head">
+                        <div className="hero-preview-head">
               <div>
                 <span className="hero-preview-kicker">YOUR MONEY, IN FOCUS</span>
                 <h2>Monthly overview</h2>
