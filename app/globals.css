@@ -2491,3 +2491,35 @@ body {
   .app-main { margin: 0 !important; padding: 0 !important; }
   .app-main .topbar { display: none !important; }
 }
+
+
+/* Keep account access available in the compact navigation. */
+@media (max-width: 820px) {
+  .sidebar-bottom {
+    display: block;
+    flex: 0 0 auto;
+    margin: 0 0 0 5px;
+    padding: 0;
+    border: 0;
+  }
+  .sidebar-bottom .sidebar-section-label,
+  .sidebar-private-note { display: none; }
+  .sidebar-signin {
+    width: auto;
+    min-height: 36px;
+    padding: 8px 10px;
+    white-space: nowrap;
+    font-size: 10px;
+  }
+  .sidebar-account-state {
+    padding: 8px 9px;
+    white-space: nowrap;
+    font-size: 9px;
+  }
+}
+@media (max-width: 560px) {
+  .sidebar-bottom { margin-left: 2px; }
+  .sidebar-signin { padding: 7px 8px; font-size: 9px; }
+  .sidebar-signin span { display: none; }
+  .sidebar-account-state { padding: 7px; font-size: 0; }
+}
