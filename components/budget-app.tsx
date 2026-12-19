@@ -918,7 +918,7 @@ export default function BudgetApp() {
     <div className="workspace-layout">
       <aside className="app-sidebar" aria-label="Workspace navigation">
         <a className="sidebar-brand" href="#top" aria-label="MY MONEY FLOW dashboard home">
-          <span className="brandmark">↗</span>
+          <span className="brandmark" aria-hidden="true"><svg viewBox="0 0 48 48" role="img" focusable="false"><defs><linearGradient id="mffMoneyGradient" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stopColor="#d9ff8b"/><stop offset="100%" stopColor="#31d6a0"/></linearGradient></defs><rect x="2" y="2" width="44" height="44" rx="14" fill="url(#mffMoneyGradient)"/><circle cx="24" cy="24" r="13.5" fill="#103b39"/><path d="M29.4 17.9c-1.2-1.2-2.8-1.8-5-1.8-3.1 0-5.3 1.6-5.3 4 0 2.5 2.2 3.4 5.1 4.1 2.3.5 3.4 1 3.4 2.1 0 1.1-1.1 1.9-2.9 1.9-1.8 0-3.5-.7-4.8-2l-2 2.4c1.5 1.5 3.5 2.4 5.9 2.6v2.1h2.5v-2.2c3.3-.4 5.3-2.2 5.3-4.9 0-2.5-1.8-3.5-5.2-4.3-2.3-.5-3.3-.9-3.3-1.9 0-.9.9-1.6 2.5-1.6 1.5 0 2.9.5 4.1 1.5z" fill="#d9ff8b"/></svg></span>
           <span>MY MONEY FLOW</span>
         </a>
 
@@ -2100,7 +2100,7 @@ export default function BudgetApp() {
               className="brand"
               style={{ fontSize: 16 }}
             >
-              <span className="brandmark">↗</span> MY MONEY FLOW
+              <span className="brandmark" aria-hidden="true"><svg viewBox="0 0 48 48" role="img" focusable="false"><defs><linearGradient id="mffMoneyGradient" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stopColor="#d9ff8b"/><stop offset="100%" stopColor="#31d6a0"/></linearGradient></defs><rect x="2" y="2" width="44" height="44" rx="14" fill="url(#mffMoneyGradient)"/><circle cx="24" cy="24" r="13.5" fill="#103b39"/><path d="M29.4 17.9c-1.2-1.2-2.8-1.8-5-1.8-3.1 0-5.3 1.6-5.3 4 0 2.5 2.2 3.4 5.1 4.1 2.3.5 3.4 1 3.4 2.1 0 1.1-1.1 1.9-2.9 1.9-1.8 0-3.5-.7-4.8-2l-2 2.4c1.5 1.5 3.5 2.4 5.9 2.6v2.1h2.5v-2.2c3.3-.4 5.3-2.2 5.3-4.9 0-2.5-1.8-3.5-5.2-4.3-2.3-.5-3.3-.9-3.3-1.9 0-.9.9-1.6 2.5-1.6 1.5 0 2.9.5 4.1 1.5z" fill="#d9ff8b"/></svg></span> MY MONEY FLOW
             </div>
             <p>
               Plan better. Save smarter. Take control of your money.
