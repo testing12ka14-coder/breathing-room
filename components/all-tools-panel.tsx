@@ -1,6 +1,6 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 
 type Tool = { id: string; name: string; category: string; description: string; target: string; kind?: "budget" | "emergency" | "networth" | "goal" };
 
@@ -44,6 +44,24 @@ export default function AllToolsPanel({ currency, locale }: { currency: string; 
 
   const update = (key: string, value: string) => setValues((old) => ({ ...old, [key]: value }));
   const current = tools.find((tool) => tool.id === active);
+
+  useEffect(() => {
+    if (!active) return;
+    const frame = window.requestAnimationFrame(() => {
+      document.getElementById("tool-workbench")?.scrollIntoView({
+        behavior: "smooth",
+        block: "start",
+      });
+    });
+    return () => window.cancelAnimationFrame(frame);
+  }, [active]);
+
+  const openWorkspace = (event: React.MouseEvent<HTMLAnchorElement>, target: string) => {
+    event.preventDefault();
+    const destination = document.querySelector(target);
+    destination?.scrollIntoView({ behavior: "smooth", block: "start" });
+    if (!destination) window.location.hash = target;
+  };
   const result = (() => {
     if (!current) return null;
     if (current.id === "fifty-twenty") return [
@@ -113,7 +131,7 @@ export default function AllToolsPanel({ currency, locale }: { currency: string; 
             {tool.kind ? (
               <button type="button" className="all-tool-action" onClick={() => setActive(active === tool.id ? null : tool.id)}>{active === tool.id ? "Close calculator" : "Open calculator"} <span aria-hidden="true">→</span></button>
             ) : (
-              <a className="all-tool-action" href={tool.target}>Open workspace <span aria-hidden="true">→</span></a>
+              <a className="all-tool-action" href={tool.target} onClick={(event) => openWorkspace(event, tool.target)}>Open workspace <span aria-hidden="true">→</span></a>
             )}
           </article>
         ))}
