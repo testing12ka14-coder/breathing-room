@@ -1017,25 +1017,25 @@ export default function BudgetApp() {
             </div>
 
             <h1>
-              Your money, clearly in view.{" "}
+              One clear view of your money.{" "}
               <span style={{ color: "var(--green)" }}>
-                Your next move, made simple.
+                More confident next moves.
               </span>
             </h1>
 
             <p>
-              A calmer, more capable workspace to plan your monthly
-              budget, track everyday spending, stay ahead of bills,
-              build savings and understand your financial progress.
+              Plan your budget, track everyday spending, build savings,
+              manage bills and understand your financial progress — all
+              in one connected money workspace.
             </p>
 
             <div className="tabs">
               <a
                 className="btn"
-                href="#planner"
+                href="#money-flow"
                 style={{ textDecoration: "none" }}
               >
-                Build my budget ↓
+                Explore the workspace ↓
               </a>
               <span className="pill">Free to use</span>
             </div>
@@ -1203,6 +1203,50 @@ export default function BudgetApp() {
               <strong>{expenseWidth.toFixed(1)}%</strong>
               <div className="overview-track"><span style={{ width: `${expenseWidth}%` }} /></div>
               <small>Income allocated to planned expenses</small>
+            </article>
+          </div>
+
+          <div className="overview-insights">
+            <article className="overview-insight-panel allocation-panel">
+              <div className="overview-insight-heading">
+                <div>
+                  <span className="eyebrow">MONTHLY CASH FLOW</span>
+                  <h3>How your income is allocated</h3>
+                </div>
+                <strong>{money(nums.income)}</strong>
+              </div>
+              <div className="allocation-track" role="img" aria-label={`Expenses ${expenseWidth.toFixed(1)} percent, savings ${(savingsWidth).toFixed(1)} percent, remaining ${remainingWidth.toFixed(1)} percent`}>
+                <span className="allocation-expenses" style={{ width: `${expenseWidth}%` }} />
+                <span className="allocation-savings" style={{ width: `${savingsWidth}%` }} />
+                <span className="allocation-remaining" style={{ width: `${remainingWidth}%` }} />
+              </div>
+              <div className="allocation-legend">
+                <span><i className="legend-expenses" /> Expenses <b>{money(total)}</b></span>
+                <span><i className="legend-savings" /> Savings <b>{money(nums.savings)}</b></span>
+                <span><i className="legend-remaining" /> Available <b>{money(left)}</b></span>
+              </div>
+              <p className="overview-insight-note">Your allocation updates as you change the figures in your monthly planner.</p>
+            </article>
+
+            <article className="overview-insight-panel breakdown-panel">
+              <div className="overview-insight-heading">
+                <div>
+                  <span className="eyebrow">SPENDING BREAKDOWN</span>
+                  <h3>Where your money goes</h3>
+                </div>
+                <strong>{money(total)}</strong>
+              </div>
+              <div className="category-breakdown">
+                {fields.slice(0, 5).map(([label, key]) => (
+                  <div className="category-breakdown-row" key={key}>
+                    <div><span>{label}</span><b>{money(nums[key])}</b></div>
+                    <div className="category-breakdown-track">
+                      <span style={{ width: `${total > 0 ? Math.min(100, (nums[key] / total) * 100) : 0}%` }} />
+                    </div>
+                  </div>
+                ))}
+              </div>
+              <p className="overview-insight-note">Enter your own amounts to see a personalized breakdown. No sample transactions are used.</p>
             </article>
           </div>
         </section>
