@@ -947,6 +947,37 @@ export default function BudgetApp() {
 
   return (
     <>
+      <aside className="app-sidebar" aria-label="Workspace navigation">
+        <a className="sidebar-brand" href="#top" aria-label="MY MONEY FLOW dashboard home">
+          <span className="brandmark">↗</span>
+          <span>MY MONEY FLOW</span>
+        </a>
+
+        <div className="sidebar-section-label">WORKSPACE</div>
+        <nav className="sidebar-nav" aria-label="Workspace">
+          <a className="sidebar-link active" href="#top"><span aria-hidden="true">⌂</span> Overview</a>
+          <a className="sidebar-link" href="#planner"><span aria-hidden="true">▤</span> Monthly planner</a>
+          <a className="sidebar-link" href="#financial-toolkit"><span aria-hidden="true">◫</span> Financial tools</a>
+          <a className="sidebar-link" href="#daily-boost"><span aria-hidden="true">✦</span> Daily boost</a>
+          <a className="sidebar-link" href="#help"><span aria-hidden="true">♡</span> Free help</a>
+        </nav>
+
+        <div className="sidebar-bottom">
+          <div className="sidebar-section-label">YOUR ACCOUNT</div>
+          {session ? (
+            <div className="sidebar-account-state">
+              <span className="sidebar-online-dot" />
+              <span>Account connected</span>
+            </div>
+          ) : (
+            <button className="sidebar-signin" onClick={() => setAuthOpen(true)}>
+              Sign in / Create account <span aria-hidden="true">↗</span>
+            </button>
+          )}
+          <p className="sidebar-private-note">Your money data stays private to your device and account.</p>
+        </div>
+      </aside>
+      <div className="app-main">
       <header className="topbar">
         <div className="shell nav">
           <a
@@ -1085,6 +1116,47 @@ export default function BudgetApp() {
           </div>
         </section>
 
+        <section className="overview-section" aria-label="Live financial overview">
+          <div className="overview-heading">
+            <div>
+              <div className="eyebrow">YOUR MONEY AT A GLANCE</div>
+              <h2>Financial overview</h2>
+              <p>Live totals update as you edit your monthly plan.</p>
+            </div>
+            <a href="#planner" className="overview-edit-link">Edit monthly plan <span aria-hidden="true">↗</span></a>
+          </div>
+
+          <div className="overview-grid">
+            <article className="overview-card overview-income">
+              <div className="overview-card-top"><span className="overview-icon">↗</span><span>MONTHLY INCOME</span></div>
+              <strong>{money(nums.income)}</strong>
+              <div className="overview-track"><span style={{ width: "100%" }} /></div>
+              <small>Your take-home income</small>
+            </article>
+
+            <article className="overview-card overview-expenses">
+              <div className="overview-card-top"><span className="overview-icon">⌁</span><span>TOTAL EXPENSES</span></div>
+              <strong>{money(total)}</strong>
+              <div className="overview-track"><span style={{ width: `${expenseWidth}%` }} /></div>
+              <small>{expenseWidth.toFixed(1)}% of income planned</small>
+            </article>
+
+            <article className="overview-card overview-savings">
+              <div className="overview-card-top"><span className="overview-icon">✳</span><span>MONTHLY SAVINGS</span></div>
+              <strong>{money(nums.savings)}</strong>
+              <div className="overview-track"><span style={{ width: `${Math.min(100, savingsRate * 100)}%` }} /></div>
+              <small>{(savingsRate * 100).toFixed(1)}% savings rate</small>
+            </article>
+
+            <article className={`overview-card ${left >= 0 ? "overview-available" : "overview-negative"}`}>
+              <div className="overview-card-top"><span className="overview-icon">◎</span><span>AVAILABLE BALANCE</span></div>
+              <strong>{money(left)}</strong>
+              <div className="overview-track"><span style={{ width: `${remainingWidth}%` }} /></div>
+              <small>{left >= 0 ? "Remaining after expenses & savings" : "Your plan is above income"}</small>
+            </article>
+          </div>
+        </section>
+
         {/* SEO CONTENT SECTION */}
         <section
           className="panel"
@@ -1154,6 +1226,7 @@ export default function BudgetApp() {
         {authOpen && (
           <section
             ref={accountSectionRef}
+            id="account"
             className="panel account-panel"
             aria-label="Account access"
           >
@@ -2001,6 +2074,7 @@ export default function BudgetApp() {
           </div>
         </div>
       </footer>
+      </div>
     </>
   );
 }
