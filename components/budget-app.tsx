@@ -956,8 +956,12 @@ export default function BudgetApp() {
         <div className="sidebar-section-label">WORKSPACE</div>
         <nav className="sidebar-nav" aria-label="Workspace">
           <a className="sidebar-link active" href="#top"><span aria-hidden="true">⌂</span> Overview</a>
-          <a className="sidebar-link" href="#planner"><span aria-hidden="true">▤</span> Monthly planner</a>
-          <a className="sidebar-link" href="#financial-toolkit"><span aria-hidden="true">◫</span> Financial tools</a>
+          <a className="sidebar-link" href="#money-flow"><span aria-hidden="true">↗</span> Money flow</a>
+          <a className="sidebar-link" href="#financial-toolkit"><span aria-hidden="true">◫</span> Daily expenses</a>
+          <a className="sidebar-link" href="#planner"><span aria-hidden="true">▤</span> Budget planner</a>
+          <a className="sidebar-link" href="#financial-toolkit"><span aria-hidden="true">◎</span> Goals</a>
+          <a className="sidebar-link" href="#financial-toolkit"><span aria-hidden="true">▣</span> Bills</a>
+          <a className="sidebar-link" href="#financial-toolkit"><span aria-hidden="true">▥</span> Reports</a>
           <a className="sidebar-link" href="#daily-boost"><span aria-hidden="true">✦</span> Daily boost</a>
           <a className="sidebar-link" href="#help"><span aria-hidden="true">♡</span> Free help</a>
         </nav>
@@ -1116,7 +1120,7 @@ export default function BudgetApp() {
           </div>
         </section>
 
-        <section className="overview-section" aria-label="Live financial overview">
+        <section className="overview-section" id="money-flow" aria-label="Live financial overview">
           <div className="overview-heading">
             <div>
               <div className="eyebrow">YOUR MONEY AT A GLANCE</div>
@@ -1873,15 +1877,6 @@ export default function BudgetApp() {
             </section>
           </div>
 
-          <DailyBoost />
-
-          <FinancialToolkit
-            currency={currency}
-            locale={locale}
-          />
-
-          <MoneyFaq />
-
           <aside className="sidecol">
             <section className="panel">
               <h2>Safety cushion</h2>
@@ -2029,6 +2024,16 @@ export default function BudgetApp() {
             </section>
           </aside>
         </div>
+
+          <DailyBoost />
+
+          <FinancialToolkit
+            currency={currency}
+            locale={locale}
+          />
+
+          <MoneyFaq />
+
       </main>
 
       <footer className="footer">
