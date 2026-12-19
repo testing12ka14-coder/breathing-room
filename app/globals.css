@@ -3120,3 +3120,85 @@ body {
   #money-faq .faq-item summary { padding: 13px 36px 13px 12px; }
   #money-faq .faq-item p { padding: 0 12px 13px; }
 }
+
+
+/* =====================================================
+   MILESTONE 2 — ACCESSIBILITY & RESPONSIVE FINISHING
+===================================================== */
+
+/* Make keyboard navigation visible without changing pointer interactions. */
+:where(a,button,input,select,textarea,summary,[tabindex]):focus-visible {
+  outline: 3px solid #65f3c2;
+  outline-offset: 3px;
+}
+:where(button,a,summary) {
+  -webkit-tap-highlight-color: rgba(101,243,194,.16);
+}
+:where(input,select,textarea) {
+  accent-color: #42d9a8;
+}
+::selection {
+  color: #041b16;
+  background: #76f4ca;
+}
+
+/* Keep long labels and values from forcing horizontal page overflow. */
+.app-main,
+.app-main main,
+.dashboard,
+.maincol,
+.sidecol,
+.panel,
+.tool-content,
+.tool-item {
+  min-width: 0;
+}
+:where(.panel,p,li,small,label) {
+  overflow-wrap: break-word;
+}
+:where(input,select,textarea,button) {
+  max-width: 100%;
+}
+button,
+summary,
+.tool-tabs button {
+  touch-action: manipulation;
+}
+
+/* Respect the operating system's reduced-motion preference everywhere. */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto !important;
+  }
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    animation-duration: .01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: .01ms !important;
+    transition-delay: 0ms !important;
+  }
+}
+
+/* Give anchored sections room below the compact mobile navigation. */
+@media (max-width: 820px) {
+  html {
+    scroll-padding-top: 118px;
+  }
+  #top,
+  #planner,
+  #financial-toolkit,
+  #daily-boost,
+  #money-faq {
+    scroll-margin-top: 118px;
+  }
+}
+@media (max-width: 560px) {
+  :where(button,.btn,.text-button) {
+    min-height: 40px;
+  }
+  .tool-tabs {
+    max-width: 100%;
+  }
+}
