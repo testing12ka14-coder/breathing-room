@@ -52,6 +52,18 @@ export default function Home() {
       <BudgetApp />
 
       <section className="shell panel">
+        <h2>Free Monthly Budget Planner Guide</h2>
+        <p className="sub">
+          Learn how to plan your income, organize essential and flexible
+          expenses, budget with changing income, and decide what to do next.
+          Read our practical guide to making a monthly budget.
+        </p>
+        <a className="btn" href="/budget-planner">
+          Read the Free Budget Planning Guide
+        </a>
+      </section>
+
+      <section className="shell panel">
         <h2>Track Your Expenses with MY MONEY FLOW</h2>
         <p className="sub">
           Want to understand where your money goes? Use our free expense
