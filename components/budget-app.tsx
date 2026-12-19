@@ -149,87 +149,53 @@ export default function BudgetApp() {
   }, [authOpen, session?.user.id]);
 
   useEffect(() => {
-    try {
-      const raw = localStorage.getItem("br-budget");
+    if (!ready) return;
 
+    const userId = session?.user.id ?? null;
+    const budgetKey = userId ? `br-budget:${userId}` : "br-budget";
+    const historyKey = userId ? `br-history:${userId}` : "br-history";
+
+    setV(initial);
+    setHistory([]);
+
+    try {
+      const raw = localStorage.getItem(budgetKey);
       if (raw) {
         const parsed: unknown = JSON.parse(raw);
         setV(normalizeValues(parsed));
-
         if (parsed && typeof parsed === "object") {
-          const savedCurrency = (parsed as Record<string, unknown>)
-            .currency;
-          const savedLocale = (parsed as Record<string, unknown>)
-            .locale;
-
-          if (
-            typeof savedCurrency === "string" &&
-            isSupportedCurrency(savedCurrency)
-          ) {
-            setCurrency(savedCurrency);
-          } else {
-            setCurrency("USD");
-          }
-
-          if (
-            typeof savedLocale === "string" &&
-            LOCALES.some(([code]) => code === savedLocale)
-          ) {
-            setLocale(savedLocale);
-          }
-        } else {
-          setCurrency("USD");
+          const saved = parsed as Record<string, unknown>;
+          if (typeof saved.currency === "string" && isSupportedCurrency(saved.currency)) setCurrency(saved.currency);
+          else setCurrency("USD");
+          if (typeof saved.locale === "string" && LOCALES.some(([code]) => code === saved.locale)) setLocale(saved.locale);
         }
-      } else if (typeof navigator !== "undefined") {
+      } else if (!userId && typeof navigator !== "undefined") {
         const browserLocale = navigator.language || "en-US";
         setCurrency(currencyForLocale(browserLocale));
-
-        if (LOCALES.some(([code]) => code === browserLocale)) {
-          setLocale(browserLocale);
-        }
+        if (LOCALES.some(([code]) => code === browserLocale)) setLocale(browserLocale);
       }
 
       const savedCurrency = localStorage.getItem("br-currency");
       const savedLocale = localStorage.getItem("br-locale");
+      if (savedCurrency && isSupportedCurrency(savedCurrency)) setCurrency(savedCurrency);
+      if (savedLocale && LOCALES.some(([code]) => code === savedLocale)) setLocale(savedLocale);
 
-      if (savedCurrency && isSupportedCurrency(savedCurrency)) {
-        setCurrency(savedCurrency);
-      }
-
-      if (
-        savedLocale &&
-        LOCALES.some(([code]) => code === savedLocale)
-      ) {
-        setLocale(savedLocale);
-      }
-
-      const rawHistory = localStorage.getItem("br-history");
-
+      const rawHistory = localStorage.getItem(historyKey);
       if (rawHistory) {
         const parsed: unknown = JSON.parse(rawHistory);
-
         if (Array.isArray(parsed)) {
-          setHistory(
-            parsed
-              .filter(
-                (item): item is HistoryItem =>
-                  !!item &&
-                  typeof item.label === "string" &&
-                  typeof item.date === "string" &&
-                  Number.isFinite(item.left)
-              )
-              .slice(0, 8)
-          );
+          setHistory(parsed.filter((item): item is HistoryItem =>
+            !!item && typeof item.label === "string" &&
+            typeof item.date === "string" && Number.isFinite(item.left)
+          ).slice(0, 8));
         }
       }
     } catch {
-      setToast(
-        "We couldn't read saved browser data. You can still start a new budget."
-      );
+      setToast("We couldn't read saved browser data. You can still start a new budget.");
     } finally {
       setSettingsReady(true);
     }
-  }, []);
+  }, [ready, session?.user.id]);
 
   useEffect(() => {
     if (!settingsReady) return;
@@ -398,7 +364,7 @@ export default function BudgetApp() {
 
         try {
           localStorage.setItem(
-            "br-budget",
+            `br-budget:${userId}`,
             JSON.stringify({
               ...restored,
               currency: cloudData.currency ?? currency,
@@ -440,12 +406,12 @@ export default function BudgetApp() {
       const budgetToSave = { ...v, currency, locale };
 
       localStorage.setItem(
-        "br-budget",
+        session?.user.id ? `br-budget:${session.user.id}` : "br-budget",
         JSON.stringify(budgetToSave)
       );
 
       localStorage.setItem(
-        "br-history",
+        session?.user.id ? `br-history:${session.user.id}` : "br-history",
         JSON.stringify(nextHistory)
       );
 
@@ -509,7 +475,11 @@ export default function BudgetApp() {
       };
 
       for (const key of keys) {
-        data[key] = localStorage.getItem(key);
+        const storageKey =
+          key === "br-toolkit-v1" && session?.user.id
+            ? `br-toolkit-v1:${session.user.id}`
+            : key;
+        data[key] = localStorage.getItem(storageKey);
       }
 
       const blob = new Blob(
@@ -554,6 +524,11 @@ export default function BudgetApp() {
   const restoreFullBackup = async (file?: File) => {
     if (!file) return;
 
+    let previousLocal: Record<string, string | null> = {};
+    let localWritten = false;
+    let previousCloudBudget: Record<string, unknown> | null = null;
+    let cloudBudgetWritten = false;
+
     try {
       const parsed = JSON.parse(await file.text()) as {
         app?: unknown;
@@ -573,6 +548,75 @@ export default function BudgetApp() {
       }
 
       const data = parsed.data as Record<string, unknown>;
+      const rawBudget = data["br-budget"];
+      const rawHistory = data["br-history"];
+      const rawToolkit = data["br-toolkit-v1"];
+
+      if (typeof rawBudget !== "string" || typeof rawHistory !== "string") {
+        throw new Error("Backup is missing budget data");
+      }
+
+      const parsedBudget: unknown = JSON.parse(rawBudget);
+      if (!parsedBudget || typeof parsedBudget !== "object" || Array.isArray(parsedBudget)) {
+        throw new Error("Invalid budget data");
+      }
+
+      const budgetSource = parsedBudget as Record<string, unknown>;
+      const restoredCurrency =
+        typeof budgetSource.currency === "string" && isSupportedCurrency(budgetSource.currency)
+          ? budgetSource.currency
+          : typeof data["br-currency"] === "string" && isSupportedCurrency(data["br-currency"])
+            ? data["br-currency"]
+            : "USD";
+      const restoredLocale =
+        typeof budgetSource.locale === "string" && LOCALES.some(([code]) => code === budgetSource.locale)
+          ? budgetSource.locale
+          : typeof data["br-locale"] === "string" && LOCALES.some(([code]) => code === data["br-locale"])
+            ? data["br-locale"]
+            : "en-US";
+      const restoredBudget = {
+        ...normalizeValues(budgetSource),
+        currency: restoredCurrency,
+        locale: restoredLocale,
+      };
+
+      const parsedHistory: unknown = JSON.parse(rawHistory);
+      if (!Array.isArray(parsedHistory)) throw new Error("Invalid history data");
+      const restoredHistory = parsedHistory
+        .filter((item): item is HistoryItem =>
+          !!item &&
+          typeof item === "object" &&
+          typeof item.label === "string" &&
+          typeof item.date === "string" &&
+          typeof item.left === "number" &&
+          Number.isFinite(item.left)
+        )
+        .slice(0, 8);
+
+      let restoredToolkit: Record<string, unknown> = {
+        goals: [],
+        bills: [],
+        debts: [],
+        transactions: [],
+        subscriptions: [],
+      };
+      if (typeof rawToolkit === "string") {
+        const parsedToolkit: unknown = JSON.parse(rawToolkit);
+        if (!parsedToolkit || typeof parsedToolkit !== "object" || Array.isArray(parsedToolkit)) {
+          throw new Error("Invalid toolkit data");
+        }
+        const toolkit = parsedToolkit as Record<string, unknown>;
+        for (const key of ["goals", "bills", "debts", "transactions", "subscriptions"]) {
+          if (toolkit[key] !== undefined && !Array.isArray(toolkit[key])) {
+            throw new Error("Invalid toolkit list");
+          }
+          const list = (toolkit[key] as unknown[] | undefined) ?? [];
+          if (list.length > 1000) throw new Error("Toolkit backup too large");
+          restoredToolkit[key] = list;
+        }
+      } else if (rawToolkit !== null && rawToolkit !== undefined) {
+        throw new Error("Invalid toolkit data");
+      }
 
       const allowed = [
         "br-budget",
@@ -582,55 +626,163 @@ export default function BudgetApp() {
         "br-currency",
         "br-locale",
       ];
+      const userId = session?.user.id ?? null;
+      const storageTargets: Record<string, string> = {
+        "br-budget": userId ? `br-budget:${userId}` : "br-budget",
+        "br-history": userId ? `br-history:${userId}` : "br-history",
+        "br-toolkit-v1": userId ? `br-toolkit-v1:${userId}` : "br-toolkit-v1",
+        "br-daily-boost-favorite-v1": "br-daily-boost-favorite-v1",
+        "br-currency": "br-currency",
+        "br-locale": "br-locale",
+      };
 
       if (
         !window.confirm(
-          "Restore this backup? It will replace the current MY MONEY FLOW data saved in this browser. Download a backup of your current data first if you may need it."
+          "Restore this backup? It will replace the current MY MONEY FLOW data saved in this browser and, when signed in, your account's cloud budget and toolkit. Download a backup of your current data first if you may need it."
         )
       ) {
         return;
       }
 
-      const previous = Object.fromEntries(
-        allowed.map((key) => [
-          key,
-          localStorage.getItem(key),
-        ])
+      previousLocal = Object.fromEntries(
+        allowed.map((key) => [storageTargets[key], localStorage.getItem(storageTargets[key])])
       );
 
+      const localValues: Record<string, string | null> = {
+        "br-budget": JSON.stringify(restoredBudget),
+        "br-history": JSON.stringify(restoredHistory),
+        "br-toolkit-v1": JSON.stringify(restoredToolkit),
+        "br-daily-boost-favorite-v1":
+          typeof data["br-daily-boost-favorite-v1"] === "string"
+            ? data["br-daily-boost-favorite-v1"]
+            : null,
+        "br-currency": restoredCurrency,
+        "br-locale": restoredLocale,
+      };
+
+      localWritten = true;
       try {
         for (const key of allowed) {
-          const value = data[key];
-
-          if (typeof value === "string") {
-            localStorage.setItem(key, value);
-          } else if (value === null) {
-            localStorage.removeItem(key);
-          }
+          const target = storageTargets[key];
+          const value = localValues[key];
+          if (typeof value === "string") localStorage.setItem(target, value);
+          else localStorage.removeItem(target);
         }
       } catch (storageError) {
-        for (const key of allowed) {
-          const value = previous[key];
-
-          try {
-            if (typeof value === "string") {
-              localStorage.setItem(key, value);
-            } else {
-              localStorage.removeItem(key);
-            }
-          } catch {
-            // Best-effort rollback.
-          }
-        }
-
         throw storageError;
       }
 
-      setToast("Backup restored. Reloading your planner…");
+      if (userId && supabase) {
+        const client = supabase;
+        const { data: previousRow, error: readError } = await client
+          .from("budgets")
+          .select("data")
+          .eq("user_id", userId)
+          .eq("name", "My monthly budget")
+          .maybeSingle();
+
+        if (readError) throw readError;
+        previousCloudBudget =
+          previousRow?.data && typeof previousRow.data === "object" && !Array.isArray(previousRow.data)
+            ? previousRow.data as Record<string, unknown>
+            : null;
+
+        const { error: budgetError } = await client
+          .from("budgets")
+          .upsert(
+            {
+              user_id: userId,
+              name: "My monthly budget",
+              data: restoredBudget,
+              updated_at: new Date().toISOString(),
+            },
+            { onConflict: "user_id,name" }
+          );
+
+        if (budgetError) throw budgetError;
+        cloudBudgetWritten = true;
+
+        const { error: toolkitError } = await client
+          .from("financial_toolkits")
+          .upsert(
+            {
+              user_id: userId,
+              data: restoredToolkit,
+              updated_at: new Date().toISOString(),
+            },
+            { onConflict: "user_id" }
+          );
+
+        if (toolkitError) {
+          const rollbackData = previousCloudBudget ?? {
+            ...initial,
+            currency: restoredCurrency,
+            locale: restoredLocale,
+          };
+          const { error: rollbackError } = await client
+            .from("budgets")
+            .upsert(
+              {
+                user_id: userId,
+                name: "My monthly budget",
+                data: rollbackData,
+                updated_at: new Date().toISOString(),
+              },
+              { onConflict: "user_id,name" }
+            );
+          cloudBudgetWritten = !!rollbackError;
+          throw toolkitError;
+        }
+      }
+
+      setToast("Backup restored to this device and your account. Reloading…");
       window.location.reload();
     } catch {
+      if (cloudBudgetWritten && session?.user.id && supabase) {
+        try {
+          // If no budget row existed before restore, put the account back
+          // into a valid empty state. The client intentionally has no DELETE
+          // permission, so rollback does not remove the newly created row.
+          const rollbackData = previousCloudBudget ?? {
+            ...initial,
+            currency,
+            locale,
+          };
+
+          const { error: rollbackError } = await supabase
+            .from("budgets")
+            .upsert(
+              {
+                user_id: session.user.id,
+                name: "My monthly budget",
+                data: rollbackData,
+                updated_at: new Date().toISOString(),
+              },
+              { onConflict: "user_id,name" }
+            );
+
+          if (rollbackError) {
+            // Best-effort rollback; the error notice below asks the user
+            // to verify cloud data before retrying.
+          }
+        } catch {
+          // Best-effort cloud rollback.
+        }
+      }
+
+      if (localWritten) {
+        for (const [key, value] of Object.entries(previousLocal)) {
+          try {
+            if (typeof value === "string") localStorage.setItem(key, value);
+            else localStorage.removeItem(key);
+          } catch {
+            // Best-effort local rollback.
+          }
+        }
+      }
+
       setToast(
-        "We couldn't restore that backup. Your current data was kept where browser storage allowed it."
+        "We couldn't restore that backup completely. Your previous browser data was restored where possible; check your cloud account before retrying."
       );
     }
   };
