@@ -480,7 +480,7 @@ body { background: var(--mff-canvas) !important; color: var(--mff-ink) !importan
   border-radius: 15px !important;
   background: #fff !important;
 }
-.app-main .overview-insight-heading { display:flex !important; align-items:start !important; justify-content:space-between !important; gap:12px !important; }
+.app-main .overview-insight-heading { display:flex !important; align-items:flex-start !important; justify-content:space-between !important; gap:12px !important; }
 .app-main .overview-insight-heading .eyebrow { color:#84948b !important; font-size:9px !important; font-weight:850 !important; letter-spacing:1px !important; }
 .app-main .overview-insight-heading h3 { margin:5px 0 0 !important; color:#203f37 !important; font-size:15px !important; letter-spacing:-.3px !important; }
 .app-main .overview-insight-heading > strong { color:#173b36 !important; font-size:14px !important; white-space:nowrap !important; }
