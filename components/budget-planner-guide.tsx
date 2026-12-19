@@ -1,7 +1,7 @@
 export default function BudgetPlannerGuide() {
   return (
-    <main className="shell">
-      <header className="hero">
+    <main className="shell budget-guide">
+      <header className="guide-hero">
         <span className="eyebrow">MY MONEY FLOW · FREE MONEY PLANNING</span>
         <h1>Free Budget Planner: Make a Monthly Budget That Works</h1>
         <p className="sub">
