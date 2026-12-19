@@ -1033,6 +1033,156 @@ export default function BudgetApp() {
           </div>
         </section>
 
+        <section className="panel" id="planner">
+              <div
+                style={{
+                  display: "flex",
+                  justifyContent: "space-between",
+                  gap: 10,
+                  alignItems: "start",
+                  flexWrap: "wrap",
+                }}
+              >
+                <div>
+                  <h2>Your monthly snapshot</h2>
+                  <p className="sub">
+                    Start with take-home income, then add your
+                    monthly costs.
+                  </p>
+                </div>
+
+                <div className="display-settings">
+                  <label>
+                    Currency
+                    <select
+                      aria-label="Display currency"
+                      value={currency}
+                      onChange={(e) =>
+                        changeCurrency(e.target.value)
+                      }
+                    >
+                      {getCurrencyOptions(locale).map(
+                        ([code, name]) => (
+                          <option key={code} value={code}>
+                            {code} — {name}
+                          </option>
+                        )
+                      )}
+                    </select>
+                  </label>
+
+                  <label>
+                    Number & date format
+                    <select
+                      aria-label="Number and date format"
+                      value={locale}
+                      onChange={(e) =>
+                        setLocale(e.target.value)
+                      }
+                    >
+                      {LOCALES.map(([code, name]) => (
+                        <option key={code} value={code}>
+                          {name}
+                        </option>
+                      ))}
+                    </select>
+                  </label>
+                </div>
+              </div>
+
+              <p className="notice currency-note">
+                Currency changes update labels and formatting
+                only — they do not exchange or convert existing
+                amounts. Your entries remain the same numbers.
+              </p>
+
+              <div className="formgrid">
+                <div className="field">
+                  <label htmlFor="income">
+                    Monthly take-home income
+                  </label>
+                  <div className="money-input">
+                    <span>{symbol}</span>
+                    <input
+                      id="income"
+                      type="number"
+                      min="0"
+                      max="999999999"
+                      step="0.001"
+                      inputMode="decimal"
+                      value={v.income}
+                      onChange={(e) =>
+                        set("income", e.target.value)
+                      }
+                      onBlur={() =>
+                        set(
+                          "income",
+                          String(safeNumber(v.income))
+                        )
+                      }
+                    />
+                  </div>
+                </div>
+
+                <div className="field">
+                  <label htmlFor="savings">
+                    Monthly savings contribution
+                  </label>
+                  <div className="money-input">
+                    <span>{symbol}</span>
+                    <input
+                      id="savings"
+                      type="number"
+                      min="0"
+                      max="999999999"
+                      step="0.001"
+                      inputMode="decimal"
+                      value={v.savings}
+                      onChange={(e) =>
+                        set("savings", e.target.value)
+                      }
+                      onBlur={() =>
+                        set(
+                          "savings",
+                          String(safeNumber(v.savings))
+                        )
+                      }
+                    />
+                  </div>
+                </div>
+
+                <div className="field">
+                  <label htmlFor="emergencyFund">
+                    Current emergency savings balance
+                  </label>
+                  <div className="money-input">
+                    <span>{symbol}</span>
+                    <input
+                      id="emergencyFund"
+                      type="number"
+                      min="0"
+                      max="999999999"
+                      step="0.001"
+                      inputMode="decimal"
+                      value={v.emergencyFund}
+                      onChange={(e) =>
+                        set("emergencyFund", e.target.value)
+                      }
+                      onBlur={() =>
+                        set(
+                          "emergencyFund",
+                          String(safeNumber(v.emergencyFund))
+                        )
+                      }
+                    />
+                  </div>
+                  <span className="notice">
+                    Money set aside for unexpected essentials.
+                  </span>
+                </div>
+              </div>
+            </section>
+
         <section className="overview-section" id="money-flow" aria-label="Live financial overview">
           <div className="overview-heading">
             <div>
@@ -1333,157 +1483,9 @@ export default function BudgetApp() {
           </div>
         )}
 
-        <div className="dashboard" id="planner">
+        <div className="dashboard">
           <div className="maincol">
-            <section className="panel">
-              <div
-                style={{
-                  display: "flex",
-                  justifyContent: "space-between",
-                  gap: 10,
-                  alignItems: "start",
-                  flexWrap: "wrap",
-                }}
-              >
-                <div>
-                  <h2>Your monthly snapshot</h2>
-                  <p className="sub">
-                    Start with take-home income, then add your
-                    monthly costs.
-                  </p>
-                </div>
-
-                <div className="display-settings">
-                  <label>
-                    Currency
-                    <select
-                      aria-label="Display currency"
-                      value={currency}
-                      onChange={(e) =>
-                        changeCurrency(e.target.value)
-                      }
-                    >
-                      {getCurrencyOptions(locale).map(
-                        ([code, name]) => (
-                          <option key={code} value={code}>
-                            {code} — {name}
-                          </option>
-                        )
-                      )}
-                    </select>
-                  </label>
-
-                  <label>
-                    Number & date format
-                    <select
-                      aria-label="Number and date format"
-                      value={locale}
-                      onChange={(e) =>
-                        setLocale(e.target.value)
-                      }
-                    >
-                      {LOCALES.map(([code, name]) => (
-                        <option key={code} value={code}>
-                          {name}
-                        </option>
-                      ))}
-                    </select>
-                  </label>
-                </div>
-              </div>
-
-              <p className="notice currency-note">
-                Currency changes update labels and formatting
-                only — they do not exchange or convert existing
-                amounts. Your entries remain the same numbers.
-              </p>
-
-              <div className="formgrid">
-                <div className="field">
-                  <label htmlFor="income">
-                    Monthly take-home income
-                  </label>
-                  <div className="money-input">
-                    <span>{symbol}</span>
-                    <input
-                      id="income"
-                      type="number"
-                      min="0"
-                      max="999999999"
-                      step="0.001"
-                      inputMode="decimal"
-                      value={v.income}
-                      onChange={(e) =>
-                        set("income", e.target.value)
-                      }
-                      onBlur={() =>
-                        set(
-                          "income",
-                          String(safeNumber(v.income))
-                        )
-                      }
-                    />
-                  </div>
-                </div>
-
-                <div className="field">
-                  <label htmlFor="savings">
-                    Monthly savings contribution
-                  </label>
-                  <div className="money-input">
-                    <span>{symbol}</span>
-                    <input
-                      id="savings"
-                      type="number"
-                      min="0"
-                      max="999999999"
-                      step="0.001"
-                      inputMode="decimal"
-                      value={v.savings}
-                      onChange={(e) =>
-                        set("savings", e.target.value)
-                      }
-                      onBlur={() =>
-                        set(
-                          "savings",
-                          String(safeNumber(v.savings))
-                        )
-                      }
-                    />
-                  </div>
-                </div>
-
-                <div className="field">
-                  <label htmlFor="emergencyFund">
-                    Current emergency savings balance
-                  </label>
-                  <div className="money-input">
-                    <span>{symbol}</span>
-                    <input
-                      id="emergencyFund"
-                      type="number"
-                      min="0"
-                      max="999999999"
-                      step="0.001"
-                      inputMode="decimal"
-                      value={v.emergencyFund}
-                      onChange={(e) =>
-                        set("emergencyFund", e.target.value)
-                      }
-                      onBlur={() =>
-                        set(
-                          "emergencyFund",
-                          String(safeNumber(v.emergencyFund))
-                        )
-                      }
-                    />
-                  </div>
-                  <span className="notice">
-                    Money set aside for unexpected essentials.
-                  </span>
-                </div>
-              </div>
-            </section>
+            
 
             <section className="panel">
               <h2>Where your money goes</h2>
