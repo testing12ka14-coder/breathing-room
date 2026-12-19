@@ -1108,21 +1108,29 @@ export default function BudgetApp() {
                 </div>
                 <strong>{money(nums.income)}</strong>
               </div>
-              <div className="cashflow-3d-stage" role="img" aria-label={`Monthly cash flow: expenses ${expenseWidth.toFixed(1)} percent, savings ${savingsWidth.toFixed(1)} percent, available ${remainingWidth.toFixed(1)} percent`}>
-                <div className="cashflow-3d-donut" style={{ background: `conic-gradient(from -90deg, #65a9d6 0% ${expenseWidth}%, #55d6ad ${expenseWidth}% ${expenseWidth + savingsWidth}%, #e7bd78 ${expenseWidth + savingsWidth}% 100%)` }}>
-                  <div className="cashflow-3d-hole">
-                    <span>MONTHLY INCOME</span>
-                    <strong>{money(nums.income)}</strong>
-                    <small>100% allocated view</small>
+              <div className="allocation-summary">
+                <div className="allocation-total">
+                  <span>Monthly income</span>
+                  <strong>{money(nums.income)}</strong>
+                  <small>Based on your current monthly plan</small>
+                </div>
+                <div className="allocation-bars" aria-label={`Monthly cash flow: expenses ${expenseWidth.toFixed(1)} percent, savings ${savingsWidth.toFixed(1)} percent, available ${remainingWidth.toFixed(1)} percent`}>
+                  <div className="allocation-bar-row">
+                    <div><span><i className="allocation-dot expense-dot" /> Expenses</span><b>{money(total)}</b></div>
+                    <div className="allocation-track"><span className="allocation-fill expense-fill" style={{ width: `${Math.min(100, expenseWidth)}%` }} /></div>
+                    <small>{expenseWidth.toFixed(1)}% of income</small>
+                  </div>
+                  <div className="allocation-bar-row">
+                    <div><span><i className="allocation-dot savings-dot" /> Savings</span><b>{money(nums.savings)}</b></div>
+                    <div className="allocation-track"><span className="allocation-fill savings-fill" style={{ width: `${Math.min(100, savingsWidth)}%` }} /></div>
+                    <small>{savingsWidth.toFixed(1)}% of income</small>
+                  </div>
+                  <div className="allocation-bar-row">
+                    <div><span><i className="allocation-dot available-dot" /> Available</span><b className={left >= 0 ? "positive" : "negative"}>{money(left)}</b></div>
+                    <div className="allocation-track"><span className="allocation-fill available-fill" style={{ width: `${Math.min(100, remainingWidth)}%` }} /></div>
+                    <small>{remainingWidth.toFixed(1)}% of income</small>
                   </div>
                 </div>
-                <div className="cashflow-float-card cashflow-float-expense"><span>Expenses</span><strong>{money(total)}</strong><small>{expenseWidth.toFixed(1)}%</small></div>
-                <div className="cashflow-float-card cashflow-float-savings"><span>Savings</span><strong>{money(nums.savings)}</strong><small>{(savingsRate * 100).toFixed(1)}%</small></div>
-              </div>
-              <div className="allocation-legend">
-                <span><i className="legend-expenses" /> Expenses <b>{money(total)}</b></span>
-                <span><i className="legend-savings" /> Savings <b>{money(nums.savings)}</b></span>
-                <span><i className="legend-remaining" /> Available <b>{money(left)}</b></span>
               </div>
               <p className="overview-insight-note">Your allocation updates as you change the figures in your monthly planner.</p>
             </article>
