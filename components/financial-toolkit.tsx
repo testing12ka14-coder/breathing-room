@@ -135,6 +135,16 @@ export default function FinancialToolkit({
 
   const [data, setData] = useState<Store>(empty);
   const [tab, setTab] = useState<ToolkitTab>(initialTab);
+
+  useEffect(() => {
+    const syncTabFromHash = () => {
+      const match = window.location.hash.match(/^#financial-toolkit-(goals|bills|debts|spending|subscriptions|backup)$/);
+      if (match) setTab(match[1] as ToolkitTab);
+    };
+    syncTabFromHash();
+    window.addEventListener("hashchange", syncTabFromHash);
+    return () => window.removeEventListener("hashchange", syncTabFromHash);
+  }, []);
   const [loadedScope, setLoadedScope] = useState("");
   const [notice, setNotice] = useState("");
   const [syncStatus, setSyncStatus] = useState("Connecting...");
