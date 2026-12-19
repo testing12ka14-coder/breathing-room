@@ -32,10 +32,13 @@ export default function AllToolsPanel({ currency, locale }: { currency: string; 
     target: "", saved: "", contribution: "", additional: "",
   });
 
-  const visible = useMemo(() => tools.filter((tool) =>
-    (category === "All tools" || tool.category === category) &&
-    (tool.name + " " + tool.description).toLowerCase().includes(query.toLowerCase())
-  ), [category, query]);
+  const visible = useMemo(() => tools
+    .filter((tool) =>
+      (category === "All tools" || tool.category === category) &&
+      (tool.name + " " + tool.description).toLowerCase().includes(query.toLowerCase())
+    )
+    .sort((a, b) => Number(Boolean(b.kind)) - Number(Boolean(a.kind))),
+  [category, query]);
 
   const number = (key: string) => Math.max(0, Number(values[key]) || 0);
   const money = (amount: number) => new Intl.NumberFormat(locale, {
@@ -123,17 +126,20 @@ export default function AllToolsPanel({ currency, locale }: { currency: string; 
       </div>
 
       <div className="all-tools-grid">
-        {visible.map((tool) => (
-          <article className={active === tool.id ? "all-tool-card active" : "all-tool-card"} key={tool.id}>
-            <div className="all-tool-card-top"><span>{tool.category}</span><span aria-hidden="true">{tool.kind ? "∑" : "↗"}</span></div>
-            <h3>{tool.name}</h3>
-            <p>{tool.description}</p>
-            {tool.kind ? (
-              <button type="button" className="all-tool-action" onClick={() => setActive(active === tool.id ? null : tool.id)}>{active === tool.id ? "Close calculator" : "Open calculator"} <span aria-hidden="true">→</span></button>
-            ) : (
-              <a className="all-tool-action" href={tool.target} onClick={(event) => openWorkspace(event, tool.target)}>Open workspace <span aria-hidden="true">→</span></a>
-            )}
-          </article>
+        {visible.map((tool, index) => (
+          <div className="all-tools-row-wrap" key={tool.id}>
+            {index === 0 && <h3 className="all-tools-group-title">{tool.kind ? "Useful calculators" : "More money tools"}</h3>}
+            {!tool.kind && index > 0 && visible[index - 1]?.kind && <h3 className="all-tools-group-title">More money tools</h3>}
+            <article className={active === tool.id ? "all-tool-card active" : "all-tool-card"}>
+              <div className="all-tool-card-top"><span>{tool.category}</span><span aria-hidden="true">{tool.kind ? "∑" : "↗"}</span></div>
+              <div className="all-tool-card-copy"><h3>{tool.name}</h3><p>{tool.description}</p></div>
+              {tool.kind ? (
+                <button type="button" className="all-tool-action" onClick={() => setActive(active === tool.id ? null : tool.id)}>{active === tool.id ? "Close calculator" : "Open calculator"} <span aria-hidden="true">→</span></button>
+              ) : (
+                <a className="all-tool-action" href={tool.target} onClick={(event) => openWorkspace(event, tool.target)}>Open workspace <span aria-hidden="true">→</span></a>
+              )}
+            </article>
+          </div>
         ))}
         {!visible.length && <p className="all-tools-empty">No tools match that search. Try another word or choose “All tools”.</p>}
       </div>
