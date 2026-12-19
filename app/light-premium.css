@@ -484,3 +484,235 @@ a { color: #086b47; }
     margin-left: 0 !important;
   }
 }
+
+
+/* Professional fintech system: confident contrast, clean hierarchy, no washed-out surfaces. */
+:root {
+  --sidebar-width: 264px;
+  --ink: #172b3b;
+  --muted: #617383;
+  --green: #087a55;
+  --mint: #d9f2e8;
+  --line: #d7e0e7;
+  --paper: #f1f4f7;
+  --white: #ffffff;
+  --shadow: 0 12px 32px rgba(20,42,61,.09);
+}
+html { background: #f1f4f7 !important; }
+body {
+  color: #172b3b !important;
+  background: #f1f4f7 !important;
+  background-image: none !important;
+}
+.workspace-layout {
+  display: grid !important;
+  grid-template-columns: var(--sidebar-width) minmax(0,1fr) !important;
+  align-items: stretch !important;
+  width: 100% !important;
+  min-height: 100vh !important;
+}
+.workspace-layout > .app-sidebar {
+  position: sticky !important;
+  top: 0 !important;
+  inset: auto !important;
+  width: 100% !important;
+  height: 100vh !important;
+  min-height: 100vh !important;
+  align-self: start !important;
+  overflow-y: auto !important;
+  padding: 30px 19px 22px !important;
+  background: linear-gradient(180deg,#10283a 0%,#142f43 58%,#0d2233 100%) !important;
+  border-right: 0 !important;
+  box-shadow: 8px 0 28px rgba(13,34,51,.14) !important;
+  z-index: 5 !important;
+}
+.workspace-layout > .app-main {
+  width: 100% !important;
+  min-width: 0 !important;
+  min-height: 100vh !important;
+  margin: 0 !important;
+  box-sizing: border-box !important;
+  background: #f1f4f7 !important;
+}
+.sidebar-brand { color: #fff !important; }
+.sidebar-brand .brandmark {
+  color: #fff !important;
+  background: linear-gradient(145deg,#0da978,#087a55) !important;
+  box-shadow: 0 7px 18px rgba(0,0,0,.22) !important;
+}
+.sidebar-section-label { color: #8da8b9 !important; }
+.sidebar-link {
+  color: #d1dee7 !important;
+  border-color: transparent !important;
+}
+.sidebar-link > span { color: #55d5a7 !important; }
+.sidebar-link:hover {
+  color: #fff !important;
+  background: rgba(255,255,255,.09) !important;
+  border-color: rgba(255,255,255,.10) !important;
+}
+.sidebar-link.active {
+  color: #fff !important;
+  background: linear-gradient(100deg,rgba(13,169,120,.30),rgba(13,169,120,.12)) !important;
+  border-color: rgba(75,220,170,.25) !important;
+  box-shadow: inset 3px 0 #20c58c !important;
+}
+.sidebar-link.active > span { color: #62e3b4 !important; }
+.sidebar-bottom { border-top-color: rgba(255,255,255,.14) !important; }
+.sidebar-account-state {
+  color: #e1fff3 !important;
+  background: rgba(13,169,120,.17) !important;
+  border-color: rgba(75,220,170,.24) !important;
+}
+.sidebar-private-note { color: #9bb1bf !important; }
+.sidebar-signin {
+  color: #fff !important;
+  background: #087a55 !important;
+  border-color: #159c70 !important;
+}
+.app-main .topbar {
+  background: #fff !important;
+  border-bottom: 1px solid #dce4ea !important;
+  box-shadow: 0 3px 14px rgba(20,42,61,.05) !important;
+}
+.app-main .shell {
+  max-width: 1500px !important;
+}
+.app-main .navlinks a { color: #43596a !important; }
+.app-main .navlinks a:hover { color: #087a55 !important; }
+.hero h1 { color: #142b3d !important; }
+.hero p { color: #586e7e !important; }
+.eyebrow { color: #087a55 !important; }
+.hero-holo {
+  background: linear-gradient(145deg,#153b4d 0%,#087a66 100%) !important;
+  border: 1px solid #176d65 !important;
+  color: #fff !important;
+  box-shadow: 0 20px 42px rgba(14,67,72,.22) !important;
+}
+.hero-holo :is(strong,b,span,p,small,div) { text-shadow: none !important; }
+.holo-top,.holo-bottom { color: #d2eee6 !important; }
+.holo-float {
+  color: #173849 !important;
+  background: #fff !important;
+  border-color: #d4e6e2 !important;
+  box-shadow: 0 9px 22px rgba(0,0,0,.15) !important;
+}
+.overview-section,.panel,#financial-toolkit,#money-faq {
+  background: #fff !important;
+  border: 1px solid #d8e1e8 !important;
+  border-radius: 18px !important;
+  box-shadow: 0 10px 28px rgba(20,42,61,.07) !important;
+}
+.overview-heading h2,.panel h2,.panel h3 { color: #172f42 !important; }
+.overview-heading p,.sub,.notice { color: #637687 !important; }
+.overview-card {
+  background: #f2f6f8 !important;
+  border: 1px solid #dce5eb !important;
+}
+.overview-card-top,.overview-card > small { color: #637687 !important; }
+.overview-card > strong { color: #17364a !important; }
+.overview-icon {
+  color: #087a55 !important;
+  background: #d9f2e8 !important;
+  border-color: #bce5d5 !important;
+}
+.btn {
+  color: #fff !important;
+  background: #087a55 !important;
+  border-color: #087a55 !important;
+  box-shadow: 0 5px 13px rgba(8,122,85,.2) !important;
+}
+.btn:hover { background: #066344 !important; }
+.btn.secondary {
+  color: #075d43 !important;
+  background: #d9f2e8 !important;
+  border-color: #bce5d5 !important;
+}
+.btn.ghost {
+  color: #304b5e !important;
+  background: #fff !important;
+  border-color: #cbd8e1 !important;
+}
+.field label,#planner .field label { color: #40596b !important; }
+.field input,.field select,.field textarea,input,select,textarea {
+  color: #172f42 !important;
+  background: #fff !important;
+  border: 1px solid #cbd8e1 !important;
+}
+#planner .formgrid > .field,#planner .expense-list > .field,
+#planner .metric,#planner .score-breakdown > div,
+#planner .sidecol .goal,#financial-toolkit .tool-item,
+#financial-toolkit .toolkit-stats > div,#money-faq .faq-item {
+  background: #f2f6f8 !important;
+  border-color: #d8e3e9 !important;
+}
+#planner .metric strong,#financial-toolkit .toolkit-stats strong,
+#financial-toolkit .tool-item-top strong { color: #17364a !important; }
+#planner .metric span,#financial-toolkit .toolkit-stats span,
+#financial-toolkit .tool-form label,#planner .score-breakdown span { color: #607687 !important; }
+#financial-toolkit .tool-tabs button {
+  color: #3e596b !important;
+  background: #edf2f5 !important;
+  border-color: #d6e0e7 !important;
+}
+#financial-toolkit .tool-tabs button.active {
+  color: #fff !important;
+  background: #087a55 !important;
+  border-color: #087a55 !important;
+}
+#daily-boost {
+  color: #fff !important;
+  background: linear-gradient(125deg,#143b50 0%,#087a66 100%) !important;
+  border: 0 !important;
+  box-shadow: 0 14px 30px rgba(14,67,72,.16) !important;
+}
+#daily-boost blockquote { color: #fff !important; }
+#daily-boost .daily-theme { color: #9af0ce !important; }
+#daily-boost .text-button {
+  color: #075d43 !important;
+  background: #fff !important;
+  border-color: #fff !important;
+}
+#money-faq .faq-item { background: #f6f8fa !important; border-color: #dce5eb !important; }
+#money-faq .faq-item[open] { background: #eaf6f0 !important; border-color: #b9dfcc !important; }
+#money-faq .faq-item summary { color: #203d51 !important; }
+#money-faq .faq-item p { color: #5d7282 !important; }
+.footer {
+  display: block !important;
+  position: relative !important;
+  width: 100% !important;
+  max-width: none !important;
+  margin: 0 !important;
+  padding: 36px clamp(22px,3vw,48px) 42px !important;
+  box-sizing: border-box !important;
+  color: #d4e0e8 !important;
+  background: #10283a !important;
+  border-top: 4px solid #0da978 !important;
+}
+.app-main > .footer .shell {
+  width: 100% !important;
+  max-width: 1500px !important;
+  margin: 0 auto !important;
+  padding: 0 !important;
+  box-sizing: border-box !important;
+}
+.footer .brand { color: #fff !important; }
+.footer a { color: #69dfb2 !important; font-weight: 700 !important; }
+.footer p { color: #b6c8d4 !important; }
+@media (max-width: 820px) {
+  .workspace-layout { grid-template-columns: minmax(0,1fr) !important; }
+  .workspace-layout > .app-sidebar {
+    position: sticky !important;
+    top: 0 !important;
+    width: 100% !important;
+    height: 66px !important;
+    min-height: 66px !important;
+    overflow: visible !important;
+    padding: 0 16px !important;
+  }
+  .workspace-layout > .app-main { width: 100% !important; margin: 0 !important; }
+}
+@media (max-width: 560px) {
+  .workspace-layout > .app-sidebar { height: 60px !important; min-height: 60px !important; padding: 0 10px !important; }
+  .footer { padding: 28px 16px 34px !important; }
+}
