@@ -1,4 +1,3 @@
-
 import BudgetApp from "@/components/budget-app";
 
 const faqSchema = {
@@ -83,6 +82,17 @@ export default function Home() {
         </p>
         <a className="btn" href="/savings-goal-calculator">
           Open Free Savings Goal Calculator
+        </a>
+      </section>
+
+      <section className="shell panel">
+        <h2>Estimate Your Debt Payoff Timeline</h2>
+        <p className="sub">
+          Enter a debt balance, APR, and planned monthly payment to estimate
+          how long repayment may take with the free debt payoff calculator.
+        </p>
+        <a className="btn" href="/debt-payoff-calculator">
+          Open Free Debt Payoff Calculator
         </a>
       </section>
     </>
