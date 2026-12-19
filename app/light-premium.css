@@ -1171,3 +1171,33 @@ body {
   .marketing-features { padding:18px; border-radius:15px; }
   .marketing-feature-grid { gap:10px; }
 }
+
+
+/* Daily motivation uses a calm photographic backdrop with a readable text veil. */
+.app-main #daily-boost {
+  min-height: 270px !important;
+  background-image:
+    linear-gradient(90deg,rgba(255,255,255,.97) 0%,rgba(255,255,255,.91) 58%,rgba(255,255,255,.62) 100%),
+    url("https://images.unsplash.com/photo-1470252649378-9c29740c9fa8?auto=format&fit=crop&w=1500&q=85") !important;
+  background-size: cover !important;
+  background-position: center 48% !important;
+  border-color: #dce8df !important;
+}
+.app-main #daily-boost blockquote {
+  max-width: 780px;
+  color: #1b382b !important;
+  text-shadow: none !important;
+}
+.app-main #daily-boost .daily-theme { color:#16845d !important; }
+.app-main .overview-grid { grid-template-columns:repeat(4,minmax(0,1fr)) !important; }
+@media (max-width:1050px) {
+  .app-main .overview-grid { grid-template-columns:repeat(2,minmax(0,1fr)) !important; }
+}
+@media (max-width:560px) {
+  .app-main .overview-grid { grid-template-columns:1fr !important; }
+  .app-main #daily-boost {
+    background-image:
+      linear-gradient(90deg,rgba(255,255,255,.96),rgba(255,255,255,.88)),
+      url("https://images.unsplash.com/photo-1470252649378-9c29740c9fa8?auto=format&fit=crop&w=900&q=80") !important;
+  }
+}
