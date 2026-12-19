@@ -29,7 +29,7 @@ export default function AllToolsPanel({ currency, locale }: { currency: string; 
   const [active, setActive] = useState<string | null>(null);
   const [values, setValues] = useState<Record<string, string>>({
     income: "", essentials: "", months: "3", assets: "", liabilities: "",
-    target: "", saved: "", contribution: "",
+    target: "", saved: "", contribution: "", additional: "",
   });
 
   const visible = useMemo(() => tools.filter((tool) =>
@@ -50,6 +50,16 @@ export default function AllToolsPanel({ currency, locale }: { currency: string; 
       ["Needs · 50%", money(number("income") * .5)],
       ["Wants · 30%", money(number("income") * .3)],
       ["Savings & debt · 20%", money(number("income") * .2)],
+    ];
+    if (current.id === "yearly-overview") return [
+      ["Estimated annual income", money(number("income") * 12)],
+      ["Estimated annual expenses", money(number("essentials") * 12)],
+      ["Annual amount remaining", money((number("income") - number("essentials")) * 12)],
+    ];
+    if (current.id === "income-tracker") return [
+      ["Base monthly income", money(number("income"))],
+      ["Additional monthly income", money(number("additional"))],
+      ["Total monthly income", money(number("income") + number("additional"))],
     ];
     if (current.id === "emergency-fund") return [
       ["3-month starter target", money(number("essentials") * 3)],
@@ -117,7 +127,9 @@ export default function AllToolsPanel({ currency, locale }: { currency: string; 
             <button type="button" className="tool-close" onClick={() => setActive(null)} aria-label="Close calculator">×</button>
           </div>
 
-          {current.id === "fifty-twenty" && <label>Monthly take-home income ({currency})<input type="number" min="0" value={values.income} onChange={(e) => update("income", e.target.value)} placeholder="e.g. 3000" /></label>}
+          {(current.id === "fifty-twenty" || current.id === "yearly-overview" || current.id === "income-tracker") && <label>{current.id === "income-tracker" ? "Base monthly take-home income" : "Monthly take-home income"} ({currency})<input type="number" min="0" value={values.income} onChange={(e) => update("income", e.target.value)} placeholder="e.g. 3000" /></label>}
+          {current.id === "yearly-overview" && <label>Monthly expenses ({currency})<input type="number" min="0" value={values.essentials} onChange={(e) => update("essentials", e.target.value)} placeholder="e.g. 1800" /></label>}
+          {current.id === "income-tracker" && <label>Additional monthly income ({currency})<input type="number" min="0" value={values.additional} onChange={(e) => update("additional", e.target.value)} placeholder="Freelance, bonus, side income…" /></label>}
           {current.id === "emergency-fund" && <>
             <label>Essential monthly expenses ({currency})<input type="number" min="0" value={values.essentials} onChange={(e) => update("essentials", e.target.value)} placeholder="e.g. 1800" /></label>
             <label>Months of cover<input type="number" min="1" max="6" value={values.months} onChange={(e) => update("months", e.target.value)} /></label>
