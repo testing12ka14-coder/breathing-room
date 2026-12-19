@@ -685,3 +685,164 @@ body,.workspace-layout,.app-main { background: #f3f5f8 !important; color: #18263
 .app-main #money-faq .faq-item summary { color: #23364f !important; }
 .app-main #money-faq .faq-item p { color: #68788e !important; }
 .footer { background: #fff !important; border-color: #e1e7ee !important; color: #68788e !important; }
+
+
+/* =========================================================
+   MY MONEY FLOW — Executive light fintech design system
+   Design direction: confident corporate blue, clean surfaces,
+   restrained teal accents, accessible contrast and no 3D.
+========================================================= */
+:root {
+  color-scheme: light;
+  --mff-ink: #172b45;
+  --mff-muted: #64758b;
+  --mff-green: #0f887d;
+  --mff-line: #dfe7f0;
+  --mff-canvas: #f3f6fb;
+  --mff-card: #ffffff;
+  --mff-blue: #245b91;
+  --mff-blue-soft: #eaf1f9;
+  --mff-teal-soft: #e8f5f2;
+}
+html, body { background: #f3f6fb !important; color: #172b45 !important; }
+body { background-image: none !important; }
+.workspace-layout { background: #f3f6fb !important; grid-template-columns: 248px minmax(0,1fr) !important; }
+.workspace-layout > .app-sidebar {
+  background: #244b78 !important;
+  box-shadow: 5px 0 24px rgba(30,61,96,.09) !important;
+}
+.sidebar-brand { color: #fff !important; letter-spacing: .45px !important; }
+.sidebar-brand .brandmark { background: #fff !important; color: #245b91 !important; border-radius: 10px !important; }
+.sidebar-section-label { color: #b7c9dd !important; }
+.sidebar-link { color: #e0e9f3 !important; border-radius: 9px !important; }
+.sidebar-link > span { color: #c4d6e9 !important; }
+.sidebar-link:hover, .sidebar-link.active {
+  color: #fff !important; background: rgba(255,255,255,.13) !important;
+  border-color: rgba(255,255,255,.12) !important; box-shadow: inset 3px 0 #67d2c2 !important;
+}
+.sidebar-link.active > span { color: #8ce1d3 !important; }
+.sidebar-bottom { border-top: 1px solid rgba(255,255,255,.15) !important; }
+.sidebar-account-state, .sidebar-private-note { color: #d1deeb !important; }
+.sidebar-signin { background: #fff !important; color: #244b78 !important; border: 1px solid #fff !important; border-radius: 9px !important; }
+.app-main { background: #f3f6fb !important; }
+.topbar {
+  min-height: 78px !important; background: rgba(255,255,255,.97) !important;
+  border-bottom: 1px solid #e1e8f0 !important; box-shadow: 0 3px 14px rgba(31,55,83,.035) !important;
+}
+.topbar-inner { min-height: 78px !important; max-width: 1500px !important; }
+.topbar-kicker { color: #71839a !important; }
+.topbar-heading h2 { color: #172b45 !important; }
+.topbar-heading p, .topbar-date { color: #718198 !important; }
+.topbar-account { color: #1d796f !important; }
+.topbar-account i { background: #1b9a8d !important; }
+.shell { max-width: 1500px !important; padding-left: clamp(20px,3vw,42px) !important; padding-right: clamp(20px,3vw,42px) !important; }
+.hero.hero-editorial {
+  padding: 34px 0 28px !important; gap: clamp(28px,4vw,58px) !important;
+  align-items: center !important;
+}
+.hero-editorial .eyebrow { color: #167b79 !important; letter-spacing: 1.25px !important; }
+.hero-editorial h1 { color: #172b45 !important; text-shadow: none !important; letter-spacing: -2.2px !important; }
+.hero-editorial h1 span { color: #245b91 !important; }
+.hero-editorial p { color: #60738a !important; max-width: 610px !important; line-height: 1.75 !important; }
+.hero-trust-line { color: #63758b !important; }
+.hero-preview {
+  background: linear-gradient(145deg,#ffffff 0%,#edf4fb 100%) !important;
+  border: 1px solid #dbe6f1 !important; border-radius: 18px !important;
+  box-shadow: 0 16px 42px rgba(34,70,110,.10) !important;
+  color: #172b45 !important;
+}
+.hero-preview-scene { display: none !important; }
+.hero-preview-kicker { color: #247c80 !important; }
+.hero-preview-head h2, .hero-preview-total strong, .hero-preview-metrics strong { color: #172b45 !important; }
+.hero-preview-live { color: #16766e !important; background: #e6f5f1 !important; border-color: #cce9e2 !important; }
+.hero-preview-live i { background: #159486 !important; }
+.hero-preview-total > span, .hero-preview-metrics span, .hero-preview-balance span { color: #687b91 !important; }
+.hero-preview-total { border-bottom-color: #dce6f0 !important; }
+.hero-preview-balance { background: #e9f5f2 !important; border-color: #d2eae3 !important; }
+.hero-preview-balance strong.positive { color: #0c8174 !important; }
+.hero-preview-balance strong.negative { color: #b94d59 !important; }
+.hero-preview-foot { color: #6c7d91 !important; }
+.btn { background: #245b91 !important; border-color: #245b91 !important; box-shadow: 0 5px 13px rgba(36,91,145,.15) !important; }
+.btn:hover { background: #1d4976 !important; border-color: #1d4976 !important; }
+.btn.secondary { color: #245b91 !important; background: #eaf1f9 !important; border-color: #d5e2f0 !important; }
+.btn.ghost { color: #4c6179 !important; background: #fff !important; border-color: #dce5ef !important; }
+.panel, #planner > .maincol > .panel, #planner > .sidecol > .panel {
+  background: #fff !important; border: 1px solid #e1e8f0 !important;
+  border-radius: 15px !important; box-shadow: 0 7px 24px rgba(31,55,83,.045) !important;
+}
+.panel h2, .panel h3, .overview-heading h2 { color: #172b45 !important; }
+.sub, .notice, .panel p { color: #687a90; }
+#planner .formgrid > .field, #planner .expense-list > .field,
+#planner .metric, #planner .score-breakdown > div {
+  background: #f7f9fc !important; border: 1px solid #e5ebf2 !important;
+}
+#planner .field label, .field label { color: #4d627a !important; }
+#planner .field input, #planner .field select, input, select, textarea {
+  color: #203650 !important; background: #fff !important; border: 1px solid #d5dfeb !important;
+}
+#planner .field input:focus, input:focus, select:focus, textarea:focus {
+  border-color: #6b9ac5 !important; box-shadow: 0 0 0 3px rgba(36,91,145,.10) !important;
+}
+#planner .money-input span { color: #245b91 !important; }
+.overview-section {
+  background: #fff !important; border: 1px solid #e1e8f0 !important;
+  border-radius: 17px !important; box-shadow: 0 8px 26px rgba(31,55,83,.045) !important;
+}
+.overview-heading p, .overview-card-top, .overview-card small, .overview-insight-note { color: #718198 !important; }
+.overview-edit-link { color: #245b91 !important; background: #edf3fa !important; border-color: #dce7f3 !important; }
+.overview-grid { gap: 14px !important; }
+.overview-card, .overview-insight-panel {
+  background: #fff !important; border: 1px solid #e3eaf2 !important;
+  border-radius: 13px !important; box-shadow: 0 3px 12px rgba(31,55,83,.035) !important;
+  transform: none !important;
+}
+.overview-card:hover { transform: translateY(-2px) !important; border-color: #bfd2e5 !important; box-shadow: 0 9px 20px rgba(31,55,83,.07) !important; }
+.overview-card::after { display: none !important; }
+.overview-card strong, .overview-insight-heading strong { color: #172b45 !important; }
+.overview-icon { color: #245b91 !important; background: #eaf1f9 !important; border-color: #dce7f3 !important; }
+.overview-available strong { color: #0f887d !important; }
+.overview-negative strong { color: #bb4f5c !important; }
+.overview-track, .goalbar, .bar { background: #e9eef4 !important; box-shadow: none !important; }
+.overview-track span { background: #0f887d !important; }
+.overview-income .overview-track span { background: #3976ad !important; }
+.overview-expenses .overview-track span { background: #d49a4b !important; }
+.overview-available .overview-track span { background: #0f887d !important; }
+.all-tools-panel, .all-tools-card, .marketing-feature-card, .marketing-step {
+  background: #fff !important; border-color: #e1e8f0 !important; box-shadow: 0 5px 18px rgba(31,55,83,.04) !important;
+}
+.all-tools-card:hover { border-color: #bfd2e5 !important; }
+#daily-boost { background: linear-gradient(135deg,#eaf3fb,#f2f8fb) !important; border-color: #d8e5f1 !important; }
+#daily-boost blockquote { color: #203b59 !important; }
+#money-faq .faq-item { background: #f8fafd !important; border-color: #e2e9f1 !important; }
+#money-faq .faq-item summary { color: #29435f !important; }
+.activity { color: #52677f !important; border-bottom-color: #edf1f5 !important; }
+.footer { background: #fff !important; border-top: 1px solid #e1e8f0 !important; color: #6d7e93 !important; }
+.footer .brand { color: #172b45 !important; }
+:where(a,button,input,select,textarea,summary):focus-visible { outline: 3px solid #79b7d8 !important; outline-offset: 3px !important; }
+@media (max-width: 820px) {
+  .workspace-layout { display: flex !important; flex-direction: column !important; }
+  .workspace-layout > .app-sidebar {
+    position: sticky !important; top: 0 !important; z-index: 40 !important;
+    width: 100% !important; height: auto !important; min-height: 0 !important;
+    padding: 10px 14px !important; background: #244b78 !important;
+  }
+  .sidebar-brand { padding: 0 4px 8px !important; }
+  .sidebar-section-label, .sidebar-bottom { display: none !important; }
+  .sidebar-nav { display: flex !important; overflow-x: auto !important; gap: 5px !important; padding-bottom: 2px !important; }
+  .sidebar-link { flex: 0 0 auto !important; min-height: 36px !important; padding: 0 10px !important; font-size: 11px !important; }
+  .sidebar-link.active { box-shadow: inset 0 -2px #67d2c2 !important; }
+  .topbar { min-height: 68px !important; padding: 0 17px !important; }
+  .topbar-inner { min-height: 68px !important; }
+  .topbar-date { display: none !important; }
+  .shell { padding-left: 17px !important; padding-right: 17px !important; }
+}
+@media (max-width: 600px) {
+  .hero.hero-editorial { padding: 28px 0 20px !important; }
+  .hero-editorial h1 { font-size: clamp(34px,9vw,46px) !important; letter-spacing: -1.7px !important; }
+  .hero-preview { padding: 19px !important; min-height: 0 !important; }
+  .hero-preview-metrics { align-items: flex-start !important; }
+  .overview-section { padding: 17px !important; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; animation-duration: .01ms !important; }
+}
