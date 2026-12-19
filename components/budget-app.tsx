@@ -1183,306 +1183,6 @@ export default function BudgetApp() {
               </div>
             </section>
 
-        <section className="overview-section" id="money-flow" aria-label="Live financial overview">
-          <div className="overview-heading">
-            <div>
-              <div className="eyebrow">YOUR MONEY AT A GLANCE</div>
-              <h2>Financial overview</h2>
-              <p>Live totals update as you edit your monthly plan.</p>
-            </div>
-            <a href="#planner" className="overview-edit-link">Edit monthly plan <span aria-hidden="true">↗</span></a>
-          </div>
-
-          <div className="overview-grid">
-            <article className="overview-card overview-income">
-              <div className="overview-card-top"><span className="overview-icon">↗</span><span>MONTHLY INCOME</span></div>
-              <strong>{money(nums.income)}</strong>
-              <div className="overview-track"><span style={{ width: "100%" }} /></div>
-              <small>Your take-home income</small>
-            </article>
-
-            <article className="overview-card overview-expenses">
-              <div className="overview-card-top"><span className="overview-icon">⌁</span><span>TOTAL EXPENSES</span></div>
-              <strong>{money(total)}</strong>
-              <div className="overview-track"><span style={{ width: `${expenseWidth}%` }} /></div>
-              <small>{expenseWidth.toFixed(1)}% of income planned</small>
-            </article>
-
-            <article className="overview-card overview-savings">
-              <div className="overview-card-top"><span className="overview-icon">✳</span><span>MONTHLY SAVINGS</span></div>
-              <strong>{money(nums.savings)}</strong>
-              <div className="overview-track"><span style={{ width: `${Math.min(100, savingsRate * 100)}%` }} /></div>
-              <small>{(savingsRate * 100).toFixed(1)}% savings rate</small>
-            </article>
-
-            <article className={`overview-card ${left >= 0 ? "overview-available" : "overview-negative"}`}>
-              <div className="overview-card-top"><span className="overview-icon">◎</span><span>AVAILABLE BALANCE</span></div>
-              <strong>{money(left)}</strong>
-              <div className="overview-track"><span style={{ width: `${remainingWidth}%` }} /></div>
-              <small>{left >= 0 ? "Remaining after expenses & savings" : "Your plan is above income"}</small>
-            </article>
-
-            <article className="overview-card overview-savings">
-              <div className="overview-card-top"><span className="overview-icon">%</span><span>SAVINGS RATE</span></div>
-              <strong>{(savingsRate * 100).toFixed(1)}%</strong>
-              <div className="overview-track"><span style={{ width: `${Math.min(100, savingsRate * 100 / 20)}%` }} /></div>
-              <small>Compared with a 20% planning benchmark</small>
-            </article>
-
-            <article className="overview-card">
-              <div className="overview-card-top"><span className="overview-icon">◉</span><span>EMERGENCY FUND</span></div>
-              <strong>{monthlyCushion.toFixed(1)} mo</strong>
-              <div className="overview-track"><span style={{ width: `${Math.min(100, monthlyCushion / 3 * 100)}%` }} /></div>
-              <small>Of essential costs covered · 3-month starter target</small>
-            </article>
-
-            <article className="overview-card">
-              <div className="overview-card-top"><span className="overview-icon">✦</span><span>MONEY FLOW SCORE</span></div>
-              <strong>{scoreReady ? `${moneyFlowScore}/100` : "—"}</strong>
-              <div className="overview-track"><span style={{ width: `${scoreReady ? moneyFlowScore : 0}%` }} /></div>
-              <small>{scoreReady ? scoreLabel : "Add income and essentials to calculate"}</small>
-            </article>
-
-            <article className="overview-card">
-              <div className="overview-card-top"><span className="overview-icon">▦</span><span>BUDGET UTILIZATION</span></div>
-              <strong>{expenseWidth.toFixed(1)}%</strong>
-              <div className="overview-track"><span style={{ width: `${expenseWidth}%` }} /></div>
-              <small>Income allocated to planned expenses</small>
-            </article>
-          </div>
-
-          <div className="overview-insights">
-            <article className="overview-insight-panel allocation-panel">
-              <div className="overview-insight-heading">
-                <div>
-                  <span className="eyebrow">MONTHLY CASH FLOW</span>
-                  <h3>How your income is allocated</h3>
-                </div>
-                <strong>{money(nums.income)}</strong>
-              </div>
-              <div className="allocation-summary">
-                <div className="allocation-total">
-                  <span>Monthly income</span>
-                  <strong>{money(nums.income)}</strong>
-                  <small>Based on your current monthly plan</small>
-                </div>
-                <div className="allocation-bars" aria-label={`Monthly cash flow: expenses ${expenseWidth.toFixed(1)} percent, savings ${savingsWidth.toFixed(1)} percent, available ${remainingWidth.toFixed(1)} percent`}>
-                  <div className="allocation-bar-row">
-                    <div><span><i className="allocation-dot expense-dot" /> Expenses</span><b>{money(total)}</b></div>
-                    <div className="allocation-track"><span className="allocation-fill expense-fill" style={{ width: `${Math.min(100, expenseWidth)}%` }} /></div>
-                    <small>{expenseWidth.toFixed(1)}% of income</small>
-                  </div>
-                  <div className="allocation-bar-row">
-                    <div><span><i className="allocation-dot savings-dot" /> Savings</span><b>{money(nums.savings)}</b></div>
-                    <div className="allocation-track"><span className="allocation-fill savings-fill" style={{ width: `${Math.min(100, savingsWidth)}%` }} /></div>
-                    <small>{savingsWidth.toFixed(1)}% of income</small>
-                  </div>
-                  <div className="allocation-bar-row">
-                    <div><span><i className="allocation-dot available-dot" /> Available</span><b className={left >= 0 ? "positive" : "negative"}>{money(left)}</b></div>
-                    <div className="allocation-track"><span className="allocation-fill available-fill" style={{ width: `${Math.min(100, remainingWidth)}%` }} /></div>
-                    <small>{remainingWidth.toFixed(1)}% of income</small>
-                  </div>
-                </div>
-              </div>
-              <p className="overview-insight-note">Your allocation updates as you change the figures in your monthly planner.</p>
-            </article>
-
-            <article className="overview-insight-panel breakdown-panel">
-              <div className="overview-insight-heading">
-                <div>
-                  <span className="eyebrow">SPENDING BREAKDOWN</span>
-                  <h3>Where your money goes</h3>
-                </div>
-                <strong>{money(total)}</strong>
-              </div>
-              <div className="category-breakdown">
-                {fields.slice(0, 5).map(([label, key]) => (
-                  <div className="category-breakdown-row" key={key}>
-                    <div><span>{label}</span><b>{money(nums[key])}</b></div>
-                    <div className="category-breakdown-track">
-                      <span style={{ width: `${total > 0 ? Math.min(100, (nums[key] / total) * 100) : 0}%` }} />
-                    </div>
-                  </div>
-                ))}
-              </div>
-              <p className="overview-insight-note">Enter your own amounts to see a personalized breakdown. No sample transactions are used.</p>
-            </article>
-          </div>
-        </section>
-
-        {authOpen && (
-          <div
-            className="auth-modal-backdrop"
-            role="presentation"
-            onMouseDown={(event) => {
-              if (event.target === event.currentTarget) setAuthOpen(false);
-            }}
-          >
-            <section
-              id="account"
-              className="panel account-panel auth-modal"
-              role="dialog"
-              aria-modal="true"
-              aria-labelledby="account-modal-title"
-              aria-label="Account access"
-            >
-              <button type="button" className="auth-modal-close" onClick={() => setAuthOpen(false)} aria-label="Close account window">×</button>
-            <div className="account-layout">
-              <div>
-                <div className="eyebrow">
-                  MY MONEY FLOW · SECURE ACCESS
-                </div>
-
-                <h2 id="account-modal-title" style={{ fontSize: 25, marginTop: 12 }}>
-                  {session
-                    ? "Your account is connected."
-                    : "Your personal money workspace."}
-                </h2>
-
-                <p className="sub" style={{ marginTop: 10 }}>
-                  {session
-                    ? "Your account is active. Your saved budget can sync with your account."
-                    : "Sign in to access your saved budget across devices and keep your money planning organized."}
-                </p>
-
-                {session ? (
-                  <div className="account-status">
-                    <div className="eyebrow">
-                      CONNECTION STATUS
-                    </div>
-
-                    <h3
-                      style={{
-                        margin: "10px 0",
-                        color: "#aaffdf",
-                      }}
-                    >
-                      ● Account online
-                    </h3>
-
-                    <p
-                      className="notice"
-                      style={{
-                        margin: 0,
-                        overflowWrap: "anywhere",
-                      }}
-                    >
-                      Signed in as: {session.user.email}
-                    </p>
-
-                    <button
-                      className="btn ghost"
-                      style={{ marginTop: 18 }}
-                      onClick={signOut}
-                      disabled={authBusy}
-                    >
-                      Sign out
-                    </button>
-                  </div>
-                ) : (
-                  <>
-                    <div className="formgrid">
-                      <div className="field">
-                        <label htmlFor="account-email">
-                          Email
-                        </label>
-                        <input
-                          id="account-email"
-                          type="email"
-                          autoComplete="email"
-                          value={email}
-                          onChange={(e) =>
-                            setEmail(e.target.value)
-                          }
-                          placeholder="you@example.com"
-                        />
-                      </div>
-
-                      <div className="field">
-                        <label htmlFor="account-password">
-                          Password
-                        </label>
-                        <input
-                          id="account-password"
-                          type="password"
-                          autoComplete="current-password"
-                          value={password}
-                          onChange={(e) =>
-                            setPassword(e.target.value)
-                          }
-                          placeholder="At least 8 characters"
-                        />
-                      </div>
-                    </div>
-
-                    <div
-                      style={{
-                        display: "flex",
-                        gap: 9,
-                        marginTop: 15,
-                        flexWrap: "wrap",
-                      }}
-                    >
-                      <button
-                        className="btn"
-                        disabled={authBusy}
-                        onClick={() => void signIn("in")}
-                      >
-                        {authBusy ? "Please wait…" : "Sign in"}
-                      </button>
-
-                      <button
-                        className="btn secondary"
-                        disabled={authBusy}
-                        onClick={() => void signIn("up")}
-                      >
-                        Create account
-                      </button>
-
-                      <button
-                        className="btn ghost"
-                        disabled={authBusy}
-                        onClick={() => void signInWithGoogle()}
-                      >
-                        Continue with Google
-                      </button>
-                    </div>
-
-                    <p
-                      className="notice"
-                      style={{ marginTop: 16 }}
-                    >
-                      By continuing, you agree to our{" "}
-                      <a href="/terms">Terms</a> and{" "}
-                      <a href="/privacy">Privacy Policy</a>. Never
-                      enter bank passwords or full card numbers
-                      here.
-                    </p>
-                  </>
-                )}
-
-                <div
-                  className="toast"
-                  role="status"
-                  aria-live="polite"
-                >
-                  {toast}
-                </div>
-              </div>
-
-              <div
-                className="account-visual"
-                aria-hidden="true"
-              >
-                <div className="account-orbit" />
-                <div className="account-orbit second" />
-                <div className="account-orb">↗</div>
-              </div>
-            </div>
-            </section>
-          </div>
-        )}
-
         <div className="dashboard">
           <div className="maincol">
             
@@ -1970,6 +1670,308 @@ export default function BudgetApp() {
             </section>
           </aside>
         </div>
+
+        <section className="overview-section" id="money-flow" aria-label="Live financial overview">
+          <div className="overview-heading">
+            <div>
+              <div className="eyebrow">YOUR MONEY AT A GLANCE</div>
+              <h2>Financial overview</h2>
+              <p>Live totals update as you edit your monthly plan.</p>
+            </div>
+            <a href="#planner" className="overview-edit-link">Edit monthly plan <span aria-hidden="true">↗</span></a>
+          </div>
+
+          <div className="overview-grid">
+            <article className="overview-card overview-income">
+              <div className="overview-card-top"><span className="overview-icon">↗</span><span>MONTHLY INCOME</span></div>
+              <strong>{money(nums.income)}</strong>
+              <div className="overview-track"><span style={{ width: "100%" }} /></div>
+              <small>Your take-home income</small>
+            </article>
+
+            <article className="overview-card overview-expenses">
+              <div className="overview-card-top"><span className="overview-icon">⌁</span><span>TOTAL EXPENSES</span></div>
+              <strong>{money(total)}</strong>
+              <div className="overview-track"><span style={{ width: `${expenseWidth}%` }} /></div>
+              <small>{expenseWidth.toFixed(1)}% of income planned</small>
+            </article>
+
+            <article className="overview-card overview-savings">
+              <div className="overview-card-top"><span className="overview-icon">✳</span><span>MONTHLY SAVINGS</span></div>
+              <strong>{money(nums.savings)}</strong>
+              <div className="overview-track"><span style={{ width: `${Math.min(100, savingsRate * 100)}%` }} /></div>
+              <small>{(savingsRate * 100).toFixed(1)}% savings rate</small>
+            </article>
+
+            <article className={`overview-card ${left >= 0 ? "overview-available" : "overview-negative"}`}>
+              <div className="overview-card-top"><span className="overview-icon">◎</span><span>AVAILABLE BALANCE</span></div>
+              <strong>{money(left)}</strong>
+              <div className="overview-track"><span style={{ width: `${remainingWidth}%` }} /></div>
+              <small>{left >= 0 ? "Remaining after expenses & savings" : "Your plan is above income"}</small>
+            </article>
+
+            <article className="overview-card overview-savings">
+              <div className="overview-card-top"><span className="overview-icon">%</span><span>SAVINGS RATE</span></div>
+              <strong>{(savingsRate * 100).toFixed(1)}%</strong>
+              <div className="overview-track"><span style={{ width: `${Math.min(100, savingsRate * 100 / 20)}%` }} /></div>
+              <small>Compared with a 20% planning benchmark</small>
+            </article>
+
+            <article className="overview-card">
+              <div className="overview-card-top"><span className="overview-icon">◉</span><span>EMERGENCY FUND</span></div>
+              <strong>{monthlyCushion.toFixed(1)} mo</strong>
+              <div className="overview-track"><span style={{ width: `${Math.min(100, monthlyCushion / 3 * 100)}%` }} /></div>
+              <small>Of essential costs covered · 3-month starter target</small>
+            </article>
+
+            <article className="overview-card">
+              <div className="overview-card-top"><span className="overview-icon">✦</span><span>MONEY FLOW SCORE</span></div>
+              <strong>{scoreReady ? `${moneyFlowScore}/100` : "—"}</strong>
+              <div className="overview-track"><span style={{ width: `${scoreReady ? moneyFlowScore : 0}%` }} /></div>
+              <small>{scoreReady ? scoreLabel : "Add income and essentials to calculate"}</small>
+            </article>
+
+            <article className="overview-card">
+              <div className="overview-card-top"><span className="overview-icon">▦</span><span>BUDGET UTILIZATION</span></div>
+              <strong>{expenseWidth.toFixed(1)}%</strong>
+              <div className="overview-track"><span style={{ width: `${expenseWidth}%` }} /></div>
+              <small>Income allocated to planned expenses</small>
+            </article>
+          </div>
+
+          <div className="overview-insights">
+            <article className="overview-insight-panel allocation-panel">
+              <div className="overview-insight-heading">
+                <div>
+                  <span className="eyebrow">MONTHLY CASH FLOW</span>
+                  <h3>How your income is allocated</h3>
+                </div>
+                <strong>{money(nums.income)}</strong>
+              </div>
+              <div className="allocation-summary">
+                <div className="allocation-total">
+                  <span>Monthly income</span>
+                  <strong>{money(nums.income)}</strong>
+                  <small>Based on your current monthly plan</small>
+                </div>
+                <div className="allocation-bars" aria-label={`Monthly cash flow: expenses ${expenseWidth.toFixed(1)} percent, savings ${savingsWidth.toFixed(1)} percent, available ${remainingWidth.toFixed(1)} percent`}>
+                  <div className="allocation-bar-row">
+                    <div><span><i className="allocation-dot expense-dot" /> Expenses</span><b>{money(total)}</b></div>
+                    <div className="allocation-track"><span className="allocation-fill expense-fill" style={{ width: `${Math.min(100, expenseWidth)}%` }} /></div>
+                    <small>{expenseWidth.toFixed(1)}% of income</small>
+                  </div>
+                  <div className="allocation-bar-row">
+                    <div><span><i className="allocation-dot savings-dot" /> Savings</span><b>{money(nums.savings)}</b></div>
+                    <div className="allocation-track"><span className="allocation-fill savings-fill" style={{ width: `${Math.min(100, savingsWidth)}%` }} /></div>
+                    <small>{savingsWidth.toFixed(1)}% of income</small>
+                  </div>
+                  <div className="allocation-bar-row">
+                    <div><span><i className="allocation-dot available-dot" /> Available</span><b className={left >= 0 ? "positive" : "negative"}>{money(left)}</b></div>
+                    <div className="allocation-track"><span className="allocation-fill available-fill" style={{ width: `${Math.min(100, remainingWidth)}%` }} /></div>
+                    <small>{remainingWidth.toFixed(1)}% of income</small>
+                  </div>
+                </div>
+              </div>
+              <p className="overview-insight-note">Your allocation updates as you change the figures in your monthly planner.</p>
+            </article>
+
+            <article className="overview-insight-panel breakdown-panel">
+              <div className="overview-insight-heading">
+                <div>
+                  <span className="eyebrow">SPENDING BREAKDOWN</span>
+                  <h3>Where your money goes</h3>
+                </div>
+                <strong>{money(total)}</strong>
+              </div>
+              <div className="category-breakdown">
+                {fields.slice(0, 5).map(([label, key]) => (
+                  <div className="category-breakdown-row" key={key}>
+                    <div><span>{label}</span><b>{money(nums[key])}</b></div>
+                    <div className="category-breakdown-track">
+                      <span style={{ width: `${total > 0 ? Math.min(100, (nums[key] / total) * 100) : 0}%` }} />
+                    </div>
+                  </div>
+                ))}
+              </div>
+              <p className="overview-insight-note">Enter your own amounts to see a personalized breakdown. No sample transactions are used.</p>
+            </article>
+          </div>
+        </section>
+
+        {authOpen && (
+          <div
+            className="auth-modal-backdrop"
+            role="presentation"
+            onMouseDown={(event) => {
+              if (event.target === event.currentTarget) setAuthOpen(false);
+            }}
+          >
+            <section
+              id="account"
+              className="panel account-panel auth-modal"
+              role="dialog"
+              aria-modal="true"
+              aria-labelledby="account-modal-title"
+              aria-label="Account access"
+            >
+              <button type="button" className="auth-modal-close" onClick={() => setAuthOpen(false)} aria-label="Close account window">×</button>
+            <div className="account-layout">
+              <div>
+                <div className="eyebrow">
+                  MY MONEY FLOW · SECURE ACCESS
+                </div>
+
+                <h2 id="account-modal-title" style={{ fontSize: 25, marginTop: 12 }}>
+                  {session
+                    ? "Your account is connected."
+                    : "Your personal money workspace."}
+                </h2>
+
+                <p className="sub" style={{ marginTop: 10 }}>
+                  {session
+                    ? "Your account is active. Your saved budget can sync with your account."
+                    : "Sign in to access your saved budget across devices and keep your money planning organized."}
+                </p>
+
+                {session ? (
+                  <div className="account-status">
+                    <div className="eyebrow">
+                      CONNECTION STATUS
+                    </div>
+
+                    <h3
+                      style={{
+                        margin: "10px 0",
+                        color: "#aaffdf",
+                      }}
+                    >
+                      ● Account online
+                    </h3>
+
+                    <p
+                      className="notice"
+                      style={{
+                        margin: 0,
+                        overflowWrap: "anywhere",
+                      }}
+                    >
+                      Signed in as: {session.user.email}
+                    </p>
+
+                    <button
+                      className="btn ghost"
+                      style={{ marginTop: 18 }}
+                      onClick={signOut}
+                      disabled={authBusy}
+                    >
+                      Sign out
+                    </button>
+                  </div>
+                ) : (
+                  <>
+                    <div className="formgrid">
+                      <div className="field">
+                        <label htmlFor="account-email">
+                          Email
+                        </label>
+                        <input
+                          id="account-email"
+                          type="email"
+                          autoComplete="email"
+                          value={email}
+                          onChange={(e) =>
+                            setEmail(e.target.value)
+                          }
+                          placeholder="you@example.com"
+                        />
+                      </div>
+
+                      <div className="field">
+                        <label htmlFor="account-password">
+                          Password
+                        </label>
+                        <input
+                          id="account-password"
+                          type="password"
+                          autoComplete="current-password"
+                          value={password}
+                          onChange={(e) =>
+                            setPassword(e.target.value)
+                          }
+                          placeholder="At least 8 characters"
+                        />
+                      </div>
+                    </div>
+
+                    <div
+                      style={{
+                        display: "flex",
+                        gap: 9,
+                        marginTop: 15,
+                        flexWrap: "wrap",
+                      }}
+                    >
+                      <button
+                        className="btn"
+                        disabled={authBusy}
+                        onClick={() => void signIn("in")}
+                      >
+                        {authBusy ? "Please wait…" : "Sign in"}
+                      </button>
+
+                      <button
+                        className="btn secondary"
+                        disabled={authBusy}
+                        onClick={() => void signIn("up")}
+                      >
+                        Create account
+                      </button>
+
+                      <button
+                        className="btn ghost"
+                        disabled={authBusy}
+                        onClick={() => void signInWithGoogle()}
+                      >
+                        Continue with Google
+                      </button>
+                    </div>
+
+                    <p
+                      className="notice"
+                      style={{ marginTop: 16 }}
+                    >
+                      By continuing, you agree to our{" "}
+                      <a href="/terms">Terms</a> and{" "}
+                      <a href="/privacy">Privacy Policy</a>. Never
+                      enter bank passwords or full card numbers
+                      here.
+                    </p>
+                  </>
+                )}
+
+                <div
+                  className="toast"
+                  role="status"
+                  aria-live="polite"
+                >
+                  {toast}
+                </div>
+              </div>
+
+              <div
+                className="account-visual"
+                aria-hidden="true"
+              >
+                <div className="account-orbit" />
+                <div className="account-orbit second" />
+                <div className="account-orb">↗</div>
+              </div>
+            </div>
+            </section>
+          </div>
+        )}
+
+
 
         {/* SEO CONTENT SECTION */}
         <section
