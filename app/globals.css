@@ -3798,3 +3798,154 @@ body:has(.auth-modal-backdrop) { overflow: hidden; }
   .auth-modal-backdrop, .auth-modal { animation: none; }
   .overview-card, .cashflow-3d-donut, .cashflow-float-card { transition: none; }
 }
+
+
+/* =====================================================
+   MY MONEY FLOW — calm premium fintech palette
+   Replaces the heavy 3D treatment with clear data hierarchy.
+===================================================== */
+:root {
+  --ink: #182b32;
+  --muted: #64777d;
+  --green: #168568;
+  --mint: #e7f4ef;
+  --line: #dce6e5;
+  --paper: #f4f7f6;
+  --white: #ffffff;
+  --gold: #b98436;
+  --red: #c45b62;
+  --shadow: 0 12px 32px rgba(25, 54, 58, .07);
+  --neon: #168568;
+  --blue: #527da0;
+  --violet: #8174a8;
+}
+html { background: #f4f7f6; }
+body {
+  background: #f4f7f6 !important;
+  color: #182b32 !important;
+}
+.topbar {
+  background: rgba(255,255,255,.96) !important;
+  border-bottom: 1px solid #e1e9e7 !important;
+  box-shadow: 0 3px 16px rgba(26,53,55,.045) !important;
+}
+.brand { color: #182b32 !important; }
+.navlinks a { color: #52666b; }
+.navlinks a:hover { color: #168568 !important; }
+.eyebrow, .hero-editorial .eyebrow { color: #168568 !important; }
+.btn {
+  background: #168568 !important;
+  color: #fff !important;
+  border-color: #168568 !important;
+  box-shadow: 0 5px 13px rgba(22,133,104,.14) !important;
+}
+.btn:hover { background: #116d55 !important; border-color: #116d55 !important; }
+.btn.secondary {
+  background: #eaf3ef !important;
+  color: #176b55 !important;
+  border-color: #d4e7df !important;
+}
+.btn.ghost {
+  background: #fff !important;
+  color: #435b60 !important;
+  border-color: #dce6e5 !important;
+}
+.panel, #planner > .maincol > .panel, #planner > .sidecol > .panel {
+  background: #fff !important;
+  border: 1px solid #e1e9e7 !important;
+  box-shadow: 0 9px 26px rgba(25,54,58,.055) !important;
+  backdrop-filter: none !important;
+}
+.panel:hover { border-color: #c8ddd5 !important; box-shadow: 0 13px 30px rgba(25,54,58,.075) !important; }
+.panel h2, .marketing-section-head h2, .overview-heading h2 { color: #182b32 !important; }
+.sub, .notice, .activity small, .faq-item p,
+.marketing-section-head p, .marketing-feature-card p, .marketing-step p { color: #64777d !important; }
+#planner .formgrid > .field, #planner .expense-list > .field {
+  background: #f8faf9 !important;
+  border: 1px solid #e5ecea !important;
+}
+#planner .field label { color: #52666b !important; }
+#planner .field input, #planner .field select, #planner .money-input input {
+  background: #fff !important;
+  color: #182b32 !important;
+  border: 1px solid #d8e3e0 !important;
+}
+#planner .money-input span { color: #168568 !important; }
+.hero-editorial h1 { color: #182b32 !important; }
+.hero-editorial h1 span { color: #168568 !important; }
+.hero-editorial p { color: #5e7277 !important; }
+.hero-text-link { color: #405a60 !important; }
+.hero-preview {
+  background: linear-gradient(145deg, #183b3b, #102d32 76%) !important;
+  border-color: #d6e5df !important;
+  box-shadow: 0 18px 42px rgba(28,73,67,.13) !important;
+}
+.overview-section {
+  overflow: visible !important;
+  border: 1px solid #dfe9e5 !important;
+  border-radius: 22px !important;
+  background: #fff !important;
+  box-shadow: 0 12px 34px rgba(25,54,58,.06) !important;
+  transform: none !important;
+}
+.overview-card, .overview-insight-panel {
+  background: #fff !important;
+  border: 1px solid #e2eae7 !important;
+  box-shadow: 0 5px 16px rgba(25,54,58,.045) !important;
+}
+.overview-card { transform: none !important; }
+.overview-card:hover { transform: translateY(-3px) !important; border-color: #b9d9cd !important; box-shadow: 0 11px 22px rgba(25,54,58,.075) !important; }
+.overview-card::after { display: none !important; }
+.overview-card strong, .overview-insight-heading strong { color: #182b32 !important; }
+.overview-card small, .overview-card-top, .overview-insight-note { color: #718287 !important; }
+.overview-icon { background: #eaf4f0 !important; color: #168568 !important; }
+.overview-track { background: #edf2f0 !important; }
+.overview-track span { background: #168568 !important; }
+.overview-income .overview-track span { background: #527da0 !important; }
+.overview-expenses .overview-track span { background: #c58a43 !important; }
+.overview-available .overview-track span { background: #168568 !important; }
+.overview-negative .overview-track span { background: #c45b62 !important; }
+.overview-heading p { color: #64777d !important; }
+.overview-edit-link { color: #168568 !important; }
+.overview-insight-heading h3 { color: #182b32 !important; }
+.overview-insight-panel { overflow: hidden !important; }
+.all-tools-panel, .all-tools-card, .marketing-feature-card, .marketing-step {
+  background: #fff !important;
+  border-color: #e1e9e7 !important;
+  box-shadow: 0 7px 22px rgba(25,54,58,.045) !important;
+}
+.all-tools-card:hover { border-color: #b9d9cd !important; }
+input, select, textarea { color: #182b32; }
+:focus-visible { outline-color: #168568 !important; }
+
+/* Clean, readable allocation visualization — no perspective or floating objects. */
+.allocation-summary { display: grid; grid-template-columns: minmax(150px,.72fr) minmax(0,1.5fr); gap: 26px; align-items: center; padding: 14px 2px 8px; }
+.allocation-total { display: flex; flex-direction: column; gap: 8px; padding: 18px; border-radius: 14px; background: #f3f8f5; border: 1px solid #e2eee8; }
+.allocation-total span { color: #657a79; font-size: 11px; font-weight: 700; }
+.allocation-total strong { color: #173b36; font: 800 clamp(22px,2.4vw,30px)/1.2 Manrope,sans-serif; overflow-wrap: anywhere; }
+.allocation-total small { color: #82928e; font-size: 10px; line-height: 1.5; }
+.allocation-bars { display: grid; gap: 17px; }
+.allocation-bar-row { display: grid; gap: 7px; }
+.allocation-bar-row > div:first-child { display: flex; justify-content: space-between; align-items: center; gap: 12px; color: #42585d; font-size: 12px; }
+.allocation-bar-row > div:first-child > span { display: inline-flex; align-items: center; gap: 8px; font-weight: 700; }
+.allocation-bar-row b { color: #182b32; font-size: 12px; font-weight: 800; }
+.allocation-bar-row small { color: #82918f; font-size: 10px; }
+.allocation-dot { width: 9px; height: 9px; display: inline-block; border-radius: 50%; }
+.expense-dot { background: #c58a43; }
+.savings-dot { background: #168568; }
+.available-dot { background: #527da0; }
+.allocation-track { height: 9px; overflow: hidden; border-radius: 20px; background: #edf2f0; }
+.allocation-fill { display: block; height: 100%; border-radius: inherit; transition: width .3s ease; }
+.expense-fill { background: #c58a43; }
+.savings-fill { background: #168568; }
+.available-fill { background: #527da0; }
+.breakdown-panel .category-breakdown-row { background: #f8faf9 !important; border-color: #e8efec !important; box-shadow: none !important; }
+.breakdown-panel .category-breakdown-track { background: #edf2f0 !important; box-shadow: none !important; }
+.breakdown-panel .category-breakdown-track span { background: linear-gradient(90deg,#527da0,#168568) !important; box-shadow: none !important; }
+@media (max-width: 680px) {
+  .allocation-summary { grid-template-columns: 1fr; gap: 18px; }
+  .allocation-total { padding: 15px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .overview-card, .allocation-fill { transition: none !important; }
+}
