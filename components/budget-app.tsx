@@ -5,6 +5,7 @@ import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { supabase } from "./supabase";
 import { useAuth } from "./auth-provider";
 import FinancialToolkit from "./financial-toolkit";
+import AllToolsPanel from "./all-tools-panel";
 import DailyBoost from "./daily-boost";
 import MoneyFaq from "./money-faq";
 import {
@@ -956,14 +957,9 @@ export default function BudgetApp() {
         <div className="sidebar-section-label">WORKSPACE</div>
         <nav className="sidebar-nav" aria-label="Workspace">
           <a className="sidebar-link active" href="#top"><span aria-hidden="true">⌂</span> Overview</a>
-          <a className="sidebar-link" href="#money-flow"><span aria-hidden="true">↗</span> Money flow</a>
-          <a className="sidebar-link" href="#financial-toolkit-spending"><span aria-hidden="true">◫</span> Daily expenses</a>
-          <a className="sidebar-link" href="#planner"><span aria-hidden="true">▤</span> Budget planner</a>
-          <a className="sidebar-link" href="#financial-toolkit-goals"><span aria-hidden="true">◎</span> Savings goals</a>
-          <a className="sidebar-link" href="#financial-toolkit-bills"><span aria-hidden="true">▣</span> Bills</a>
-          <a className="sidebar-link" href="#financial-toolkit-debts"><span aria-hidden="true">↘</span> Debt planner</a>
-          <a className="sidebar-link" href="#financial-toolkit-subscriptions"><span aria-hidden="true">↻</span> Subscriptions</a>
-          <a className="sidebar-link" href="#financial-toolkit-reports"><span aria-hidden="true">▥</span> Reports</a>
+          <a className="sidebar-link" href="#money-flow"><span aria-hidden="true">↗</span> Financial overview</a>
+          <a className="sidebar-link" href="#planner"><span aria-hidden="true">▤</span> Monthly planner</a>
+          <a className="sidebar-link" href="#all-tools"><span aria-hidden="true">▦</span> All tools</a>
           <a className="sidebar-link" href="#daily-boost"><span aria-hidden="true">✦</span> Daily boost</a>
           <a className="sidebar-link" href="#help"><span aria-hidden="true">♡</span> Free help</a>
         </nav>
@@ -2117,6 +2113,8 @@ export default function BudgetApp() {
             </section>
           </aside>
         </div>
+
+          <AllToolsPanel currency={currency} locale={locale} />
 
           <DailyBoost />
 
