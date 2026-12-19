@@ -611,3 +611,77 @@ body { background: var(--mff-canvas) !important; color: var(--mff-ink) !importan
 .app-main #daily-boost { order: 6 !important; }
 .app-main #money-faq { order: 7 !important; }
 .app-main .ad-slot { order: 8 !important; }
+
+/* =========================================================
+   PREMIUM FINTECH COLOR CORRECTION
+   Restrained navy + teal palette; layout/order untouched.
+========================================================= */
+:root {
+  --mff-ink: #18263b;
+  --mff-muted: #68778c;
+  --mff-green: #147d70;
+  --mff-lime: #e8f2ee;
+  --mff-canvas: #f3f5f8;
+  --mff-line: #e3e8ef;
+}
+body,.workspace-layout,.app-main { background: #f3f5f8 !important; color: #18263b !important; }
+.workspace-layout > .app-sidebar { background: #17263d !important; box-shadow: 0 8px 26px rgba(18,32,54,.12) !important; }
+.sidebar-brand .brandmark { background: #dcefe9 !important; color: #126e63 !important; }
+.sidebar-link { color: #c1ccda !important; }
+.sidebar-link:hover,.sidebar-link.active { background: rgba(105,190,171,.13) !important; border-color: rgba(145,211,194,.16) !important; color: #fff !important; }
+.sidebar-link.active { box-shadow: inset 3px 0 #48b7a2 !important; }
+.sidebar-link.active > span { color: #76d2bf !important; }
+.sidebar-signin { background: #e1f1ed !important; color: #155c56 !important; border-color: rgba(255,255,255,.2) !important; }
+.sidebar-online-dot,.topbar-account i { background: #39b99c !important; }
+.app-main .hero {
+  background:
+    radial-gradient(circle at 14% 12%,rgba(104,183,169,.15),transparent 28%),
+    radial-gradient(circle at 88% 8%,rgba(105,135,177,.13),transparent 30%),
+    linear-gradient(135deg,#e9eef4 0%,#f4f6f8 55%,#e8f0ef 100%) !important;
+}
+.app-main .hero::before,.app-main .hero::after { border-color: rgba(41,93,112,.09) !important; }
+.app-main .hero .eyebrow,.app-main .hero .pill { background: #f8fbfc !important; border-color: #d9e5e8 !important; color: #276e6a !important; }
+.app-main .hero h1,.app-main .overview-heading h2,.app-main .marketing-section-head h2 { color: #18263b !important; }
+.app-main .hero h1 span,.app-main .overview-heading .eyebrow,.app-main .marketing-section-head .eyebrow { color: #147d70 !important; }
+.app-main .hero p { color: #617187 !important; }
+.app-main .hero .btn,.app-main #financial-toolkit .tool-tabs button.active {
+  background: #147d70 !important; color: #fff !important; border-color: #147d70 !important;
+  box-shadow: 0 8px 18px rgba(20,125,112,.16) !important;
+}
+.app-main .overview-section,.app-main .dashboard .panel,.app-main .marketing-features,
+.app-main #financial-toolkit,.app-main #money-faq,
+.app-main > main.shell > .panel[aria-labelledby="budget-planner-guide"] {
+  border-color: #e1e7ee !important; background: #fff !important;
+  box-shadow: 0 10px 30px rgba(25,42,66,.045) !important;
+}
+.app-main .overview-card,.app-main .marketing-feature-card,.app-main .marketing-step,
+.app-main .dashboard .metric,.app-main .dashboard .goal,
+.app-main #financial-toolkit .toolkit-stats > div,.app-main #financial-toolkit .tool-item,
+.app-main #money-faq .faq-item {
+  border-color: #e5eaf0 !important; background: #f7f9fb !important;
+}
+.app-main .overview-card:hover { border-color: #b8d8d0 !important; box-shadow: 0 10px 24px rgba(25,55,72,.07) !important; }
+.app-main .overview-icon,.app-main .marketing-feature-icon { background: #e3f1ed !important; border-color: #d3e8e2 !important; color: #147d70 !important; }
+.app-main .overview-card > strong,.app-main .overview-insight-heading > strong,
+.app-main .overview-insight-heading h3,.app-main .category-breakdown-row b,
+.app-main .dashboard .panel h2,.app-main .dashboard .metric strong,
+.app-main .marketing-feature-card h3,.app-main .marketing-step h3 { color: #1b2c43 !important; }
+.app-main .overview-card-top,.app-main .overview-card > small,
+.app-main .overview-heading p,.app-main .overview-insight-note,
+.app-main .dashboard .sub,.app-main .dashboard .notice,
+.app-main .marketing-section-head p,.app-main .marketing-feature-card p,
+.app-main .marketing-step p { color: #718096 !important; }
+.app-main .overview-track,.app-main .allocation-track,.app-main .category-breakdown-track,
+.app-main .dashboard .bar,.app-main .score-track,.app-main .dashboard .goalbar { background: #e8edf2 !important; }
+.app-main .overview-track span,.app-main .category-breakdown-track span { background: linear-gradient(90deg,#147d70,#5aa99a) !important; }
+.app-main .allocation-expenses,.legend-expenses { background: #315b78 !important; }
+.app-main .allocation-savings,.legend-savings { background: #269b86 !important; }
+.app-main .allocation-remaining,.legend-remaining { background: #d4a95e !important; }
+.app-main .dashboard .score-panel { background: linear-gradient(145deg,#edf5f3,#fff) !important; }
+.app-main .dashboard .score-breakdown > div { border-color: #e3e9ef !important; background: #fff !important; }
+.app-main .dashboard .score-breakdown span { color: #62748a !important; }
+.app-main .dashboard .activity { border-color: #e7ebf0 !important; color: #52647a !important; }
+.app-main #financial-toolkit .tool-tabs button { border-color: #e1e7ee !important; background: #f5f7fa !important; color: #53657b !important; }
+.app-main #money-faq .faq-item summary { color: #23364f !important; }
+.app-main #money-faq .faq-item p { color: #68788e !important; }
+.footer { background: #fff !important; border-color: #e1e7ee !important; color: #68788e !important; }
