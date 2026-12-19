@@ -2678,3 +2678,192 @@ body {
   .overview-card { background: white !important; border: 1px solid #dce5dd !important; }
   .overview-edit-link { display: none; }
 }
+
+
+/* =====================================================
+   MILESTONE 2 — PLANNER & CASH-FLOW WORKSPACE POLISH
+===================================================== */
+#planner {
+  align-items: start;
+  gap: 20px;
+}
+#planner > .maincol {
+  min-width: 0;
+  gap: 18px;
+}
+#planner > .sidecol {
+  min-width: 0;
+  gap: 16px;
+}
+#planner > .maincol > .panel {
+  overflow: hidden;
+  border-color: rgba(104,190,190,.16);
+  background:
+    radial-gradient(ellipse at 100% 0%,rgba(53,151,255,.055),transparent 36%),
+    linear-gradient(145deg,rgba(15,34,45,.97),rgba(7,20,30,.97));
+}
+#planner > .maincol > .panel:first-child {
+  border-color: rgba(76,220,181,.24);
+}
+#planner > .maincol > .panel h2 {
+  font-size: clamp(18px,1.7vw,21px);
+  letter-spacing: -.65px;
+}
+#planner .formgrid {
+  gap: 13px;
+  margin-top: 5px;
+}
+#planner .formgrid > .field,
+#planner .expense-list > .field {
+  min-width: 0;
+  padding: 13px;
+  border: 1px solid rgba(113,174,177,.105);
+  border-radius: 13px;
+  background: rgba(5,17,26,.48);
+  transition: border-color .2s ease,background .2s ease,transform .2s ease;
+}
+#planner .formgrid > .field:focus-within,
+#planner .expense-list > .field:focus-within {
+  border-color: rgba(69,230,181,.42);
+  background: rgba(10,34,39,.75);
+}
+#planner .field label {
+  min-height: 17px;
+  color: #b0d1c9;
+  letter-spacing: .1px;
+}
+#planner .field input {
+  min-width: 0;
+  min-height: 45px;
+  border-color: rgba(115,185,183,.19);
+  border-radius: 10px;
+  background: rgba(3,13,22,.78);
+  font: 700 14px Manrope,sans-serif;
+  font-variant-numeric: tabular-nums;
+}
+#planner .field input:hover {
+  border-color: rgba(95,216,187,.36);
+}
+#planner .money-input span {
+  top: 15px;
+  color: #79bba8;
+  font-weight: 700;
+}
+#planner .currency-note {
+  padding: 10px 12px;
+  margin: 0 0 17px;
+  border: 1px solid rgba(92,165,214,.14);
+  border-radius: 10px;
+  background: rgba(38,104,151,.075);
+}
+#planner .expense-list {
+  gap: 10px;
+}
+#planner .expense-list > .field {
+  padding: 12px;
+}
+#planner .actionrow {
+  gap: 9px;
+}
+#planner .actionrow .btn {
+  min-height: 40px;
+}
+#planner .summary {
+  gap: 11px;
+  margin: 18px 0;
+}
+#planner .metric {
+  min-width: 0;
+  padding: 17px;
+  border-color: rgba(104,204,184,.17);
+  background: linear-gradient(145deg,rgba(22,54,53,.82),rgba(9,29,37,.92));
+}
+#planner .metric span {
+  display: block;
+  margin-bottom: 8px;
+  color: #91b9ad;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: .75px;
+  text-transform: uppercase;
+}
+#planner .metric strong {
+  display: block;
+  overflow-wrap: anywhere;
+  font: 800 clamp(17px,1.8vw,23px) Manrope,sans-serif;
+  letter-spacing: -.65px;
+  font-variant-numeric: tabular-nums;
+}
+#planner .bar {
+  height: 12px;
+  overflow: hidden;
+  border-radius: 99px;
+  background: rgba(151,190,185,.1);
+  box-shadow: inset 0 2px 4px rgba(0,0,0,.3);
+}
+#planner .bar span {
+  transition: width .35s ease;
+}
+#planner .score-panel {
+  background:
+    radial-gradient(ellipse at 95% 0%,rgba(37,180,151,.13),transparent 42%),
+    linear-gradient(145deg,#102c32,#081923);
+}
+#planner .score-breakdown {
+  gap: 10px;
+}
+#planner .score-breakdown > div {
+  border-color: rgba(100,205,180,.15);
+  background: rgba(4,20,28,.5);
+}
+#planner .score-breakdown span {
+  color: #a4cfc0;
+}
+#planner .score-breakdown strong {
+  font-variant-numeric: tabular-nums;
+}
+#planner .sidecol .panel {
+  border-color: rgba(103,179,184,.14);
+  background: linear-gradient(150deg,rgba(14,34,43,.96),rgba(7,19,29,.96));
+}
+#planner .sidecol .goal {
+  padding: 15px;
+  border: 1px solid rgba(91,213,177,.16);
+  border-radius: 13px;
+  background: rgba(4,19,27,.48);
+}
+#planner .sidecol .goalbar {
+  height: 8px;
+  overflow: hidden;
+  border-radius: 99px;
+  background: rgba(151,190,185,.12);
+}
+#planner .sidecol .goalbar span {
+  border-radius: inherit;
+  background: linear-gradient(90deg,#32d9a4,#66c8ff);
+}
+#planner .sidecol .activity {
+  padding: 12px 0;
+  border-bottom: 1px solid rgba(126,177,171,.1);
+}
+#planner .sidecol .activity:last-child {
+  border-bottom: 0;
+}
+@media (max-width: 820px) {
+  #planner { gap: 16px; }
+  #planner > .maincol,
+  #planner > .sidecol { gap: 14px; }
+}
+@media (max-width: 560px) {
+  #planner .formgrid,
+  #planner .expense-list { grid-template-columns: 1fr; }
+  #planner .formgrid > .field,
+  #planner .expense-list > .field { padding: 11px; }
+  #planner .summary { grid-template-columns: 1fr; }
+  #planner .metric { padding: 14px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  #planner .field,
+  #planner .bar span,
+  #planner .score-number { transition: none; animation: none; }
+}
