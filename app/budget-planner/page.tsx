@@ -6,14 +6,14 @@ const siteUrl = (
 ).replace(/\/$/, "");
 
 export const metadata: Metadata = {
-  title: "Free Budget Planner | Monthly Budget Planning Tool | MY MONEY FLOW",
+  title: "Free Monthly Budget Planner & Guide | MY MONEY FLOW",
   description:
-    "Use a free budget planner to organize monthly income, expenses, bills, debt payments, and savings. Learn how to make a practical budget with MY MONEY FLOW.",
+    "Use this free monthly budget planner guide to organize take-home income, bills, everyday expenses, debt payments, and savings. Build a practical budget with MY MONEY FLOW.",
   alternates: {
     canonical: `${siteUrl}/budget-planner`,
   },
   openGraph: {
-    title: "Free Budget Planner | MY MONEY FLOW",
+    title: "Free Monthly Budget Planner | MY MONEY FLOW",
     description:
       "Plan monthly income, expenses, bills, debt payments, and savings with practical budgeting guidance and free money tools.",
     url: `${siteUrl}/budget-planner`,
