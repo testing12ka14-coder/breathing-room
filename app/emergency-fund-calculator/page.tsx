@@ -106,8 +106,7 @@ export default function EmergencyFundCalculatorPage() {
       <section className="panel">
         <h2>Build an emergency fund into your monthly budget</h2>
         <p>
-          A savings target is easier to maintain when it appears in your monthly plan. Use the
-          <a href="/budget-planner"> free monthly budget planner</a> to compare income, bills, expenses,
+          A savings target is easier to maintain when it appears in your monthly plan. Use our <a href="/budget-planner">free monthly budget planner</a> to compare income, bills, expenses,
           and savings. You can also use the <a href="/savings-goal-calculator">savings goal calculator</a>
           {" "}to track a separate goal and the <a href="/50-30-20-budget-calculator">50/30/20 calculator</a>
           {" "}to review one possible way to divide take-home income.
