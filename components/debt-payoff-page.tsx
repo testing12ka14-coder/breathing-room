@@ -134,6 +134,10 @@ export default function DebtPayoffPage() {
             <a href="/expense-tracker">Expense tracker</a> — review spending
             categories and identify costs you may be able to adjust.
           </li>
+          <li>
+            <a href="/emergency-fund-calculator">Emergency fund calculator</a> —
+            estimate a cash buffer while planning your monthly payments.
+          </li>
         </ul>
       </section>
 
