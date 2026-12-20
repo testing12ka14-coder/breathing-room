@@ -2780,3 +2780,101 @@ body,
   .money-orbit-ring,.money-core-coin,.money-orbit-node,
   .app-main .hero-copy h1 span,.app-main .overview-heading h2,.app-main .money-universe-head h2 em { animation:none !important; }
 }
+
+
+/* FUTURE CASHFLOW — holographic telemetry chart */
+.money-chart-future {
+  position:relative;
+  overflow:hidden;
+  padding:19px !important;
+  border:1px solid #dce8ef !important;
+  border-radius:19px !important;
+  background:linear-gradient(145deg,#fff 0%,#f8fbfd 100%) !important;
+  box-shadow:0 14px 35px rgba(25,58,82,.07),inset 0 1px 0 #fff !important;
+}
+.money-chart-future:before {
+  content:"";position:absolute;inset:0 0 auto;height:2px;
+  background:linear-gradient(90deg,transparent,#38bca2 22%,#54a8d1 72%,transparent);
+  opacity:.8;
+}
+.money-chart-future .money-chart-top h3 { color:#172f46 !important;letter-spacing:-.8px; }
+.money-chart-future .money-chart-top h3 em { color:#168a75;font-style:normal; }
+.money-chart-future .money-chart-period {
+  display:inline-flex;align-items:center;gap:7px;
+  padding:8px 10px;border:1px solid #dce9ee;border-radius:8px;
+  color:#527080;background:#f6fafb;font-size:9px;font-weight:800;letter-spacing:.8px;
+}
+.money-chart-future .money-chart-period i {
+  width:6px;height:6px;border-radius:50%;background:#27b993;
+  box-shadow:0 0 0 4px rgba(39,185,147,.12),0 0 12px #27b993;
+  animation:futureStatusBlink 1.8s ease-in-out infinite;
+}
+.future-chart-summary {
+  display:flex;align-items:center;justify-content:space-between;gap:12px;
+  margin:15px 0 13px;padding:13px 15px;border-radius:12px;
+  background:linear-gradient(105deg,#102b3b,#153e4b 62%,#164b50);
+  color:#fff;box-shadow:0 8px 20px rgba(18,54,67,.13);
+}
+.future-chart-summary>div:first-child { display:grid;gap:4px; }
+.future-chart-summary>div:first-child>span { color:#9bbbc6;font-size:8px;font-weight:800;letter-spacing:1.3px; }
+.future-chart-summary strong { color:#eafff7;font-size:clamp(20px,2.4vw,27px);letter-spacing:-.7px; }
+.future-chart-summary small { color:#a7c3c9;font-size:9px; }
+.future-chart-summary small i { display:inline-block;width:5px;height:5px;margin-right:5px;border-radius:50%;background:#53ddb5; }
+.future-chart-signal { display:flex;align-items:center;gap:7px;color:#9bbbc6;font-size:8px;font-weight:800;letter-spacing:.8px; }
+.future-chart-signal b { color:#72e0bc;font-size:9px; }
+.future-signal-pulse { width:7px;height:7px;border-radius:50%;background:#54d9b0;box-shadow:0 0 0 4px rgba(84,217,176,.12),0 0 13px #54d9b0; }
+.money-chart-future .money-chart-legend { gap:15px;margin:0 0 9px;color:#718697;font-size:9px; }
+.money-chart-future .money-chart-legend i { width:15px;height:3px;border-radius:5px; }
+.money-chart-future .legend-income { background:linear-gradient(90deg,#278fbe,#43d9b1);box-shadow:0 0 7px rgba(53,214,176,.35); }
+.money-chart-future .legend-expense { background:#d9a75e; }
+.money-chart-future .legend-projection { background:repeating-linear-gradient(90deg,#168a75 0 4px,transparent 4px 7px); }
+.future-chart-viewport {
+  position:relative;min-height:180px;padding-left:35px;overflow:hidden;
+  border-radius:12px;background:linear-gradient(180deg,#102b3b 0%,#102b3b 100%);
+  box-shadow:inset 0 0 35px rgba(29,104,117,.13);
+}
+.future-chart-ylabels {
+  position:absolute;z-index:2;left:8px;top:10px;bottom:13px;
+  display:flex;flex-direction:column;justify-content:space-between;
+  color:#7694a2;font:700 8px/1 ui-monospace,monospace;
+}
+.future-chart-svg { display:block;width:100%;height:180px;overflow:visible; }
+.future-grid-major { fill:none;stroke:#b5d1db;stroke-opacity:.14;stroke-width:1;stroke-dasharray:2 5; }
+.future-grid-vertical { fill:none;stroke:#b5d1db;stroke-opacity:.09;stroke-width:1; }
+.future-income-line { stroke-dasharray:1000;stroke-dashoffset:1000;animation:futureLineReveal 2.2s cubic-bezier(.22,.7,.2,1) forwards,futureLineGlow 3s ease-in-out 2.2s infinite alternate; }
+.future-area-draw { opacity:0;animation:futureAreaReveal 1.8s ease-out .35s forwards; }
+.future-expense-line { stroke-dasharray:900;stroke-dashoffset:900;animation:futureLineReveal 2.6s ease-out .3s forwards; }
+.future-projection-line { stroke-dasharray:5 7;animation:futureDashFlow 1.2s linear infinite; }
+.future-scan-line { stroke:#83f4d3;stroke-width:1.2;stroke-dasharray:3 7;opacity:.55;animation:futureScan 6s linear infinite; }
+.future-data-point { fill:#eafff8;stroke:#36d4ad;stroke-width:3;filter:drop-shadow(0 0 7px #36d4ad); }
+.future-data-pulse { fill:none;stroke:#5ce7c1;stroke-width:1.2;opacity:.65;transform-box:fill-box;transform-origin:center;animation:futurePulse 2s ease-out infinite; }
+.future-end-point { fill:#dffff4;stroke:#3ad8b0;stroke-width:3;filter:drop-shadow(0 0 8px #3ad8b0); }
+.future-chart-tooltip { animation:futureTooltipFloat 4s ease-in-out infinite; }
+.future-chart-tooltip text { font-family:ui-monospace,monospace; }
+.future-chart-xlabels { display:flex;justify-content:space-between;padding:8px 1px 0 35px;color:#8295a3;font:700 8px/1 ui-monospace,monospace;letter-spacing:.6px; }
+.money-chart-future .money-chart-foot { margin-top:13px;padding-top:10px;border-top:1px solid #e8eef2; }
+.money-chart-future .money-chart-foot span { color:#168a75;font-weight:800; }
+.money-chart-future .money-chart-foot b { color:#8797a2;font-size:8px; }
+@keyframes futureLineReveal { to { stroke-dashoffset:0; } }
+@keyframes futureAreaReveal { to { opacity:1; } }
+@keyframes futureLineGlow { from { filter:drop-shadow(0 0 2px rgba(53,214,176,.2)); } to { filter:drop-shadow(0 0 7px rgba(53,214,176,.55)); } }
+@keyframes futureDashFlow { to { stroke-dashoffset:-24; } }
+@keyframes futureScan { from { transform:translateX(0); } to { transform:translateX(620px); } }
+@keyframes futurePulse { 0% { transform:scale(.55);opacity:.8; } 100% { transform:scale(2.2);opacity:0; } }
+@keyframes futureTooltipFloat { 0%,100% { transform:translateY(0); } 50% { transform:translateY(-4px); } }
+@keyframes futureStatusBlink { 0%,100% { opacity:1; } 50% { opacity:.45; } }
+@media(max-width:620px) {
+ .money-chart-future { padding:13px !important; }
+ .future-chart-summary { align-items:flex-start; }
+ .future-chart-signal { flex-wrap:wrap;justify-content:flex-end;max-width:105px; }
+ .future-chart-viewport,.future-chart-svg { min-height:150px;height:150px; }
+ .future-chart-tooltip { display:none; }
+ .money-chart-future .money-chart-legend { flex-wrap:wrap; }
+}
+@media(prefers-reduced-motion:reduce) {
+ .money-chart-future *,.money-chart-future *:before,.money-chart-future *:after {
+  animation:none !important;transition:none !important;
+ }
+ .future-income-line,.future-expense-line { stroke-dashoffset:0; }
+ .future-area-draw { opacity:1; }
+}
