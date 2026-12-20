@@ -2581,3 +2581,123 @@ body,
   .workspace-layout .sidebar-link,
   .app-main .overview-card { transition: none !important; }
 }
+
+
+/* =========================================================
+   MY MONEY FLOW — COMMAND CENTRE LAYOUT
+   Structural hierarchy: live overview → monthly plan → tools.
+========================================================= */
+.app-main .shell { max-width: 1510px !important; padding-top: 30px !important; }
+.app-main .hero.hero-editorial {
+  display: grid !important;
+  grid-template-columns: minmax(0, .82fr) minmax(480px, 1.18fr) !important;
+  align-items: stretch !important;
+  gap: 24px !important;
+  margin-bottom: 24px !important;
+}
+.app-main .hero-copy {
+  align-self: center !important;
+  padding: clamp(22px,3vw,42px) !important;
+}
+.app-main .hero-copy h1 {
+  max-width: 620px !important;
+  font-size: clamp(36px,4.2vw,62px) !important;
+  line-height: 1.02 !important;
+  letter-spacing: -2.8px !important;
+}
+.app-main .hero-copy h1 span { display:block !important; }
+.app-main .money-universe {
+  align-self: stretch !important;
+  min-height: 100% !important;
+  border-radius: 24px !important;
+  box-shadow: 0 24px 65px rgba(31,55,83,.10) !important;
+}
+.app-main .overview-section {
+  margin: 0 0 24px !important;
+  padding: clamp(20px,2.5vw,32px) !important;
+}
+.app-main .overview-heading {
+  display:flex !important;
+  align-items:flex-end !important;
+  justify-content:space-between !important;
+  gap:18px !important;
+  margin-bottom:22px !important;
+}
+.app-main .overview-heading h2 {
+  margin:7px 0 5px !important;
+  font-size:clamp(24px,2.5vw,34px) !important;
+  letter-spacing:-1.1px !important;
+}
+.app-main .overview-grid {
+  display:grid !important;
+  grid-template-columns:repeat(4,minmax(0,1fr)) !important;
+  gap:12px !important;
+}
+.app-main .overview-card {
+  min-height:145px !important;
+  padding:18px !important;
+  display:flex !important;
+  flex-direction:column !important;
+  justify-content:space-between !important;
+}
+.app-main .overview-card > strong {
+  margin:14px 0 8px !important;
+  font-size:clamp(21px,2vw,29px) !important;
+  letter-spacing:-.9px !important;
+}
+.app-main .overview-insights {
+  display:grid !important;
+  grid-template-columns:minmax(0,1.25fr) minmax(280px,.75fr) !important;
+  gap:14px !important;
+  margin-top:15px !important;
+}
+.app-main .overview-insight-panel {
+  min-width:0 !important;
+  padding:20px !important;
+  border:1px solid var(--mmf-border) !important;
+  border-radius:16px !important;
+  background:#fbfcfe !important;
+}
+.app-main #planner {
+  scroll-margin-top:22px !important;
+  margin-bottom:18px !important;
+  padding:clamp(20px,2.5vw,32px) !important;
+}
+.app-main .dashboard {
+  display:grid !important;
+  grid-template-columns:minmax(0,1.55fr) minmax(285px,.75fr) !important;
+  align-items:start !important;
+  gap:18px !important;
+}
+.app-main .maincol,.app-main .sidecol {
+  display:grid !important;
+  align-content:start !important;
+  gap:18px !important;
+  min-width:0 !important;
+}
+.app-main .dashboard .panel { margin:0 !important; padding:clamp(18px,2vw,26px) !important; }
+.app-main .all-tools-suite { margin-top:22px !important; }
+.app-main #money-flow { scroll-margin-top:24px !important; }
+.app-main .marketing-features { margin-top:24px !important; }
+@media(max-width:1100px) {
+  .app-main .hero.hero-editorial { grid-template-columns:1fr !important; }
+  .app-main .money-universe { min-height:unset !important; }
+  .app-main .overview-grid { grid-template-columns:repeat(2,minmax(0,1fr)) !important; }
+  .app-main .dashboard { grid-template-columns:minmax(0,1fr) !important; }
+  .app-main .overview-insights { grid-template-columns:1fr !important; }
+}
+@media(max-width:620px) {
+  .app-main .shell { padding:16px 12px 30px !important; }
+  .app-main .hero.hero-editorial { gap:12px !important; }
+  .app-main .hero-copy { padding:22px 18px !important; }
+  .app-main .hero-copy h1 { font-size:38px !important; letter-spacing:-1.8px !important; }
+  .app-main .overview-heading { align-items:flex-start !important; flex-direction:column !important; }
+  .app-main .overview-grid { grid-template-columns:repeat(2,minmax(0,1fr)) !important; gap:8px !important; }
+  .app-main .overview-card { min-height:126px !important; padding:12px !important; }
+  .app-main .overview-card > strong { font-size:19px !important; }
+  .app-main .overview-card-top { font-size:8px !important; }
+  .app-main .overview-insight-panel { padding:15px !important; }
+}
+@media(prefers-reduced-motion:reduce) {
+  .app-main .overview-card { transition:none !important; }
+}
