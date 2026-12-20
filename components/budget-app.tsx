@@ -931,6 +931,24 @@ export default function BudgetApp() {
           <a className="sidebar-link" href="#help"><span aria-hidden="true">♡</span> Free Help</a>
         </nav>
 
+        <div className="sidebar-section-label sidebar-tools-label">QUICK ACCESS · ALL TOOLS</div>
+        <nav className="sidebar-tools-nav" aria-label="All financial tools">
+          <a className="sidebar-link" href="#planner"><span aria-hidden="true">▤</span> Monthly budget planner</a>
+          <a className="sidebar-link" href="#financial-toolkit-spending"><span aria-hidden="true">↗</span> Daily expense tracker</a>
+          <a className="sidebar-link" href="#mff-tool-fifty-twenty"><span aria-hidden="true">◫</span> 50 / 30 / 20 calculator</a>
+          <a className="sidebar-link" href="#financial-toolkit-goals"><span aria-hidden="true">◎</span> Savings goals</a>
+          <a className="sidebar-link" href="#mff-tool-emergency-fund"><span aria-hidden="true">＋</span> Emergency fund calculator</a>
+          <a className="sidebar-link" href="#financial-toolkit-debts"><span aria-hidden="true">↘</span> Debt payoff planner</a>
+          <a className="sidebar-link" href="#financial-toolkit-bills"><span aria-hidden="true">▣</span> Bill calendar & reminders</a>
+          <a className="sidebar-link" href="#financial-toolkit-subscriptions"><span aria-hidden="true">⟳</span> Subscription tracker</a>
+          <a className="sidebar-link" href="#mff-tool-net-worth"><span aria-hidden="true">◇</span> Net worth tracker</a>
+          <a className="sidebar-link" href="#financial-toolkit-spending"><span aria-hidden="true">▥</span> Reports & spending insights</a>
+          <a className="sidebar-link" href="#planner"><span aria-hidden="true">⌂</span> Family & couple budget</a>
+          <a className="sidebar-link" href="#mff-tool-yearly-overview"><span aria-hidden="true">▦</span> Yearly money overview</a>
+          <a className="sidebar-link" href="#mff-tool-income-tracker"><span aria-hidden="true">↗</span> Income & salary tracker</a>
+          <a className="sidebar-link" href="#mff-tool-goal-forecast"><span aria-hidden="true">✦</span> Savings goal forecast</a>
+        </nav>
+
         <div className="sidebar-bottom">
           <div className="sidebar-section-label">YOUR ACCOUNT</div>
           {session ? (
