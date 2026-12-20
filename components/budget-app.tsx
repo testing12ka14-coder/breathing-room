@@ -1,10 +1,11 @@
 
 "use client";
 
-import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { useCallback, useEffect, useMemo, useState } from "react";
 import { supabase } from "./supabase";
 import { useAuth } from "./auth-provider";
 import FinancialToolkit from "./financial-toolkit";
+import AllToolsPanel from "./all-tools-panel";
 import DailyBoost from "./daily-boost";
 import MoneyFaq from "./money-faq";
 import {
@@ -114,39 +115,6 @@ export default function BudgetApp() {
   const [settingsReady, setSettingsReady] = useState(false);
 
   const { session, ready } = useAuth();
-
-  const accountSectionRef = useRef<HTMLElement | null>(null);
-  const previousUserIdRef = useRef<string | null | undefined>(
-    undefined
-  );
-
-  useEffect(() => {
-    if (!ready) return;
-
-    const currentUserId = session?.user.id ?? null;
-
-    if (
-      previousUserIdRef.current !== undefined &&
-      previousUserIdRef.current !== currentUserId
-    ) {
-      setAuthOpen(true);
-    }
-
-    previousUserIdRef.current = currentUserId;
-  }, [ready, session?.user.id]);
-
-  useEffect(() => {
-    if (!authOpen) return;
-
-    const frame = window.requestAnimationFrame(() => {
-      accountSectionRef.current?.scrollIntoView({
-        behavior: "smooth",
-        block: "start",
-      });
-    });
-
-    return () => window.cancelAnimationFrame(frame);
-  }, [authOpen, session?.user.id]);
 
   useEffect(() => {
     if (!ready) return;
@@ -893,7 +861,8 @@ export default function BudgetApp() {
             : "Signed in successfully."
         );
 
-        setAuthOpen(true);
+        setAuthOpen(false);
+        setPassword("");
       }
     } catch {
       setToast(
@@ -946,29 +915,50 @@ export default function BudgetApp() {
   };
 
   return (
-    <>
+    <div className="workspace-layout">
       <aside className="app-sidebar" aria-label="Workspace navigation">
         <a className="sidebar-brand" href="#top" aria-label="MY MONEY FLOW dashboard home">
-          <span className="brandmark">↗</span>
+          <span className="brandmark" aria-hidden="true"><svg viewBox="0 0 52 52" role="img" focusable="false"><defs><linearGradient id="mffFlowMark" x1="5" y1="4" x2="47" y2="48" gradientUnits="userSpaceOnUse"><stop stopColor="#E0FF91"/><stop offset=".52" stopColor="#42DDAF"/><stop offset="1" stopColor="#58C9E4"/></linearGradient><linearGradient id="mffFlowCore" x1="12" y1="13" x2="42" y2="39" gradientUnits="userSpaceOnUse"><stop stopColor="#173E42"/><stop offset="1" stopColor="#0D293A"/></linearGradient></defs><rect x="1.5" y="1.5" width="49" height="49" rx="16" fill="url(#mffFlowMark)"/><path d="M9 14.5a5.5 5.5 0 0 1 5.5-5.5h23A5.5 5.5 0 0 1 43 14.5v23a5.5 5.5 0 0 1-5.5 5.5h-23A5.5 5.5 0 0 1 9 37.5v-23Z" fill="url(#mffFlowCore)"/><path d="M14 34.5V20.2c0-2.2 2.7-3.1 4-1.3l7.7 10.2 7.8-10.2c1.3-1.8 4-0.9 4 1.3v14.3" fill="none" stroke="url(#mffFlowMark)" strokeWidth="4.1" strokeLinecap="round" strokeLinejoin="round"/><path d="M33.5 12.7h6.2v6.2" fill="none" stroke="#DFFF91" strokeWidth="2.3" strokeLinecap="round" strokeLinejoin="round"/><path d="m39.5 13-7.1 7.1" fill="none" stroke="#DFFF91" strokeWidth="2.3" strokeLinecap="round"/></svg></span>
           <span>MY MONEY FLOW</span>
         </a>
 
         <div className="sidebar-section-label">WORKSPACE</div>
         <nav className="sidebar-nav" aria-label="Workspace">
-          <a className="sidebar-link active" href="#top"><span aria-hidden="true">⌂</span> Overview</a>
-          <a className="sidebar-link" href="#planner"><span aria-hidden="true">▤</span> Monthly planner</a>
-          <a className="sidebar-link" href="#financial-toolkit"><span aria-hidden="true">◫</span> Financial tools</a>
-          <a className="sidebar-link" href="#daily-boost"><span aria-hidden="true">✦</span> Daily boost</a>
-          <a className="sidebar-link" href="#help"><span aria-hidden="true">♡</span> Free help</a>
+          <a className="sidebar-link active" href="#top"><span aria-hidden="true">⌂</span> Dashboard</a>
+          <a className="sidebar-link" href="#planner"><span aria-hidden="true">▤</span> Planner</a>
+          <a className="sidebar-link" href="#all-tools"><span aria-hidden="true">▦</span> Tools</a>
+          <a className="sidebar-link" href="#daily-boost"><span aria-hidden="true">✦</span> Daily Boost</a>
+          <a className="sidebar-link" href="#help"><span aria-hidden="true">♡</span> Free Help</a>
+        </nav>
+
+        <div className="sidebar-section-label sidebar-tools-label">QUICK ACCESS · ALL TOOLS</div>
+        <nav className="sidebar-tools-nav" aria-label="All financial tools">
+          <a className="sidebar-link" href="#planner"><span aria-hidden="true">▤</span> Monthly budget planner</a>
+          <a className="sidebar-link" href="#financial-toolkit-spending"><span aria-hidden="true">↗</span> Daily expense tracker</a>
+          <a className="sidebar-link" href="#mff-tool-fifty-twenty"><span aria-hidden="true">◫</span> 50 / 30 / 20 calculator</a>
+          <a className="sidebar-link" href="#financial-toolkit-goals"><span aria-hidden="true">◎</span> Savings goals</a>
+          <a className="sidebar-link" href="#mff-tool-emergency-fund"><span aria-hidden="true">＋</span> Emergency fund calculator</a>
+          <a className="sidebar-link" href="#financial-toolkit-debts"><span aria-hidden="true">↘</span> Debt payoff planner</a>
+          <a className="sidebar-link" href="#financial-toolkit-bills"><span aria-hidden="true">▣</span> Bill calendar & reminders</a>
+          <a className="sidebar-link" href="#financial-toolkit-subscriptions"><span aria-hidden="true">⟳</span> Subscription tracker</a>
+          <a className="sidebar-link" href="#mff-tool-net-worth"><span aria-hidden="true">◇</span> Net worth tracker</a>
+          <a className="sidebar-link" href="#financial-toolkit-spending"><span aria-hidden="true">▥</span> Reports & spending insights</a>
+          <a className="sidebar-link" href="#planner"><span aria-hidden="true">⌂</span> Family & couple budget</a>
+          <a className="sidebar-link" href="#mff-tool-yearly-overview"><span aria-hidden="true">▦</span> Yearly money overview</a>
+          <a className="sidebar-link" href="#mff-tool-income-tracker"><span aria-hidden="true">↗</span> Income & salary tracker</a>
+          <a className="sidebar-link" href="#mff-tool-goal-forecast"><span aria-hidden="true">✦</span> Savings goal forecast</a>
         </nav>
 
         <div className="sidebar-bottom">
           <div className="sidebar-section-label">YOUR ACCOUNT</div>
           {session ? (
-            <div className="sidebar-account-state">
-              <span className="sidebar-online-dot" />
-              <span>Account connected</span>
-            </div>
+            <>
+              <div className="sidebar-account-state">
+                <span className="sidebar-online-dot" />
+                <span>Account connected</span>
+              </div>
+              <button className="sidebar-signin" onClick={signOut}>Sign out</button>
+            </>
           ) : (
             <button className="sidebar-signin" onClick={() => setAuthOpen(true)}>
               Sign in / Create account <span aria-hidden="true">↗</span>
@@ -979,415 +969,144 @@ export default function BudgetApp() {
       </aside>
       <div className="app-main">
       <header className="topbar">
-        <div className="shell nav">
-          <a
-            className="brand"
-            href="#top"
-            aria-label="MY MONEY FLOW home"
-          >
-            <span className="brandmark">↗</span> MY MONEY FLOW
-          </a>
-
-          <nav
-            className="navlinks"
-            aria-label="Main navigation"
-          >
-            <a href="#planner">Planner</a>
-            <a href="#financial-toolkit">Tools</a>
-            <a href="#daily-boost">Daily boost</a>
-            <a href="#help">Free help</a>
-
-            <div className="authrow">
-              {!ready && supabase ? (
-                <span className="pill">Loading account…</span>
-              ) : session ? (
-                <>
-                  <span className="pill">Account active</span>
-                  <button
-                    className="btn ghost"
-                    onClick={signOut}
-                  >
-                    Sign out
-                  </button>
-                </>
-              ) : supabase ? (
-                <button
-                  className="btn secondary"
-                  onClick={() => setAuthOpen(true)}
-                >
-                  Sign in
-                </button>
-              ) : (
-                <span className="pill">
-                  Private · On this device
-                </span>
-              )}
-            </div>
-          </nav>
+        <div className="topbar-inner">
+          <div className="topbar-heading">
+            <span className="topbar-kicker">MY MONEY FLOW · FINANCIAL COMMAND CENTER</span>
+            <h2>Dashboard</h2>
+            <p>Your money, goals and progress at a glance.</p>
+          </div>
+          <div className="topbar-actions">
+            <span className="topbar-date">Your personal dashboard</span>
+            {!ready && supabase ? (
+              <span className="pill">Loading account…</span>
+            ) : session ? (
+              <>
+                <span className="topbar-account"><i /> Account synced</span>
+                <button className="btn ghost" onClick={signOut}>Sign out</button>
+              </>
+            ) : supabase ? (
+              <button className="btn" onClick={() => setAuthOpen(true)}>Sign in</button>
+            ) : (
+              <span className="topbar-account"><i /> Private workspace</span>
+            )}
+          </div>
         </div>
       </header>
 
       <main className="shell" id="top">
-        <section className="hero">
-          <div>
-            <div className="eyebrow">
-              A little more clarity. A little less stress.
-            </div>
-
-            <h1>
-              Free Budget Planner to Take Control of Your{" "}
-              <span style={{ color: "var(--green)" }}>
-                Money Flow.
-              </span>
-            </h1>
-
-            <p>
-              Take control of your finances with a free monthly
-              budget planner. Track income and expenses, organize
-              bills, plan savings goals, manage debt and understand
-              where your money goes — all in one easy-to-use
-              personal money management workspace.
-            </p>
-
-            <div className="tabs">
-              <a
-                className="btn"
-                href="#planner"
-                style={{ textDecoration: "none" }}
-              >
-                Build my budget ↓
-              </a>
-              <span className="pill">Free to use</span>
-            </div>
+        <section className="dashboard-welcome" aria-label="Dashboard introduction">
+          <div className="dashboard-welcome-copy">
+            <span className="dashboard-eyebrow">MY MONEY FLOW / OVERVIEW</span>
+            <h1>Your financial command center</h1>
+            <p>One clear view of your monthly plan, cash flow and financial progress.</p>
           </div>
-
-          <div className="hero-holo">
-            <div className="holo-top">
-              <span className="eyebrow">
-                LIVE FINANCIAL OVERVIEW
-              </span>
-              <span className="holo-status">
-                <i /> SYSTEM ACTIVE
-              </span>
-            </div>
-
-            <div className="holo-stage">
-              <div
-                className="holo-ring"
-                style={{
-                  background: `conic-gradient(#42ffd0 0% ${expenseWidth}%, #8291ff ${expenseWidth}% ${expenseWidth + savingsWidth}%, rgba(111,160,153,.13) ${expenseWidth + savingsWidth}% 100%)`,
-                }}
-              >
-                <div className="holo-ring-inner">
-                  <span>MONTHLY INCOME</span>
-                  <strong>{money(nums.income)}</strong>
-                  <small>YOUR FINANCIAL UNIVERSE</small>
-                </div>
-              </div>
-
-              <div className="holo-float holo-float-one">
-                <span>EXPENSES</span>
-                <strong>{money(total)}</strong>
-              </div>
-
-              <div className="holo-float holo-float-two">
-                <span>MONTHLY SAVINGS</span>
-                <strong>{money(nums.savings)}</strong>
-              </div>
-
-              <div className="holo-core">✳</div>
-            </div>
-
-            <div className="holo-bottom">
-              <div>
-                <span>AVAILABLE BALANCE</span>
-                <strong
-                  className={
-                    left >= 0 ? "positive" : "negative"
-                  }
-                >
-                  {money(left)}
-                </strong>
-              </div>
-              <div className="holo-live-label">
-                ✦ LIVE DATA
-              </div>
-            </div>
+          <div className="dashboard-welcome-actions">
+            <a className="dashboard-primary-action" href="#planner">Edit monthly plan <span aria-hidden="true">↗</span></a>
+            <span className="dashboard-privacy"><i /> Private financial workspace</span>
           </div>
         </section>
 
-        <section className="overview-section" aria-label="Live financial overview">
-          <div className="overview-heading">
-            <div>
-              <div className="eyebrow">YOUR MONEY AT A GLANCE</div>
-              <h2>Financial overview</h2>
-              <p>Live totals update as you edit your monthly plan.</p>
-            </div>
-            <a href="#planner" className="overview-edit-link">Edit monthly plan <span aria-hidden="true">↗</span></a>
-          </div>
-
-          <div className="overview-grid">
-            <article className="overview-card overview-income">
-              <div className="overview-card-top"><span className="overview-icon">↗</span><span>MONTHLY INCOME</span></div>
-              <strong>{money(nums.income)}</strong>
-              <div className="overview-track"><span style={{ width: "100%" }} /></div>
-              <small>Your take-home income</small>
-            </article>
-
-            <article className="overview-card overview-expenses">
-              <div className="overview-card-top"><span className="overview-icon">⌁</span><span>TOTAL EXPENSES</span></div>
-              <strong>{money(total)}</strong>
-              <div className="overview-track"><span style={{ width: `${expenseWidth}%` }} /></div>
-              <small>{expenseWidth.toFixed(1)}% of income planned</small>
-            </article>
-
-            <article className="overview-card overview-savings">
-              <div className="overview-card-top"><span className="overview-icon">✳</span><span>MONTHLY SAVINGS</span></div>
-              <strong>{money(nums.savings)}</strong>
-              <div className="overview-track"><span style={{ width: `${Math.min(100, savingsRate * 100)}%` }} /></div>
-              <small>{(savingsRate * 100).toFixed(1)}% savings rate</small>
-            </article>
-
-            <article className={`overview-card ${left >= 0 ? "overview-available" : "overview-negative"}`}>
-              <div className="overview-card-top"><span className="overview-icon">◎</span><span>AVAILABLE BALANCE</span></div>
-              <strong>{money(left)}</strong>
-              <div className="overview-track"><span style={{ width: `${remainingWidth}%` }} /></div>
-              <small>{left >= 0 ? "Remaining after expenses & savings" : "Your plan is above income"}</small>
-            </article>
-          </div>
+        <section className="dashboard-kpi-grid" aria-label="Monthly financial summary">
+          <article className="dashboard-kpi dashboard-kpi-featured">
+            <div className="dashboard-kpi-top"><span>AVAILABLE AFTER PLAN</span><span className="dashboard-kpi-icon">↗</span></div>
+            <strong>{money(left)}</strong>
+            <p>{left >= 0 ? "Your remaining monthly balance" : "Your planned outflow is above income"}</p>
+            <div className="dashboard-kpi-foot"><span className={left >= 0 ? "dashboard-status-positive" : "dashboard-status-negative"}>{left >= 0 ? "Within available income" : "Review your plan"}</span></div>
+          </article>
+          <article className="dashboard-kpi">
+            <div className="dashboard-kpi-top"><span>MONTHLY INCOME</span><span className="dashboard-kpi-icon income-icon">↓</span></div>
+            <strong>{money(nums.income)}</strong>
+            <p>Take-home income entered</p>
+            <div className="dashboard-kpi-foot"><span>Income</span><b>100%</b></div>
+          </article>
+          <article className="dashboard-kpi">
+            <div className="dashboard-kpi-top"><span>PLANNED EXPENSES</span><span className="dashboard-kpi-icon expense-icon">↗</span></div>
+            <strong>{money(total)}</strong>
+            <p>Across your expense categories</p>
+            <div className="dashboard-kpi-foot"><span>Share of income</span><b>{expenseWidth.toFixed(1)}%</b></div>
+          </article>
+          <article className="dashboard-kpi">
+            <div className="dashboard-kpi-top"><span>MONTHLY SAVINGS</span><span className="dashboard-kpi-icon savings-icon">✦</span></div>
+            <strong>{money(nums.savings)}</strong>
+            <p>Amount set aside each month</p>
+            <div className="dashboard-kpi-foot"><span>Savings rate</span><b>{(savingsRate * 100).toFixed(1)}%</b></div>
+          </article>
         </section>
 
-        {/* SEO CONTENT SECTION */}
-        <section
-          className="panel"
-          aria-labelledby="budget-planner-guide"
-        >
-          <div className="eyebrow">
-            SMARTER MONEY MANAGEMENT
-          </div>
+        <section className="dashboard-main-grid" aria-label="Cash flow and financial health">
+          <article className="dashboard-card dashboard-cashflow-card">
+            <div className="dashboard-card-heading">
+              <div><span className="dashboard-eyebrow">MONTHLY BREAKDOWN</span><h2>Cash flow overview</h2><p>How your planned income is allocated.</p></div>
+              <a href="#planner">Manage plan <span aria-hidden="true">↗</span></a>
+            </div>
+            <div className="dashboard-balance-line">
+              <div><span>Available balance</span><strong className={left >= 0 ? "dashboard-positive" : "dashboard-negative"}>{money(left)}</strong></div>
+              <span className="dashboard-balance-caption">After expenses and savings</span>
+            </div>
+            <div className="dashboard-allocation-track" role="img" aria-label={`Expenses ${expenseWidth.toFixed(1)} percent, savings ${savingsWidth.toFixed(1)} percent, available ${remainingWidth.toFixed(1)} percent`}>
+              <span className="allocation-expenses" style={{width:`${expenseWidth}%`}} />
+              <span className="allocation-savings" style={{width:`${savingsWidth}%`}} />
+              <span className="allocation-available" style={{width:`${remainingWidth}%`}} />
+            </div>
+            <div className="dashboard-allocation-legend">
+              <div><i className="allocation-expenses" /><span>Expenses</span><strong>{money(total)}</strong><small>{expenseWidth.toFixed(1)}%</small></div>
+              <div><i className="allocation-savings" /><span>Savings</span><strong>{money(nums.savings)}</strong><small>{(savingsRate * 100).toFixed(1)}%</small></div>
+              <div><i className="allocation-available" /><span>Available</span><strong>{money(left)}</strong><small>{remainingWidth.toFixed(1)}%</small></div>
+            </div>
+            <div className="dashboard-card-footnote">Based on the figures currently saved in your monthly planner. No estimated or sample transactions.</div>
+          </article>
 
-          <h2 id="budget-planner-guide">
-            A Simple Monthly Budget Planner for Everyday Life
-          </h2>
-
-          <p className="sub">
-            A good budget helps you understand your income,
-            manage regular expenses and make informed decisions
-            about your money. MY MONEY FLOW brings your monthly
-            financial picture together in one simple workspace.
-          </p>
-
-          <h3>Plan Your Monthly Income and Expenses</h3>
-          <p>
-            Start by entering your monthly take-home income.
-            Add housing, utilities, groceries, transportation,
-            healthcare, debt payments and other regular costs.
-            Your budget updates automatically to show how much
-            money remains after planned expenses and savings.
-          </p>
-
-          <h3>Build Savings and an Emergency Fund</h3>
-          <p>
-            Set a monthly savings contribution and track your
-            current emergency savings balance. The planner
-            estimates a starter emergency fund target based on
-            your essential monthly expenses, helping you monitor
-            your progress over time.
-          </p>
-
-          <h3>Understand Your Spending and Cash Flow</h3>
-          <p>
-            Review your income, expenses and remaining balance
-            in one place. Use the Money Flow Score as a simple
-            planning guide to understand monthly flexibility,
-            savings habits and your emergency financial cushion.
-          </p>
-
-          <h3>Free Personal Finance Tools in One Place</h3>
-          <p>
-            Explore budgeting, savings, debt and bill management
-            resources with MY MONEY FLOW. Save your budget,
-            download your figures as a CSV file and keep a backup
-            of your planning data. Your entries are manually
-            provided; the planner does not connect to bank
-            accounts or initiate payments.
-          </p>
-
-          <p>
-            Ready to get started?{" "}
-            <a href="#planner">
-              Create your monthly budget
-            </a>{" "}
-            and take your first step toward better money
-            management.
-          </p>
+          <article className="dashboard-card dashboard-health-card">
+            <div className="dashboard-card-heading">
+              <div><span className="dashboard-eyebrow">FINANCIAL WELLBEING</span><h2>Money Flow Score</h2><p>A snapshot of your current plan.</p></div>
+            </div>
+            <div className="dashboard-score-layout">
+              <div className="dashboard-score-ring" style={{background:`conic-gradient(#168b70 0% ${scoreReady ? moneyFlowScore : 0}%, #e8edf3 ${scoreReady ? moneyFlowScore : 0}% 100%)`}}>
+                <div><strong>{scoreReady ? moneyFlowScore : "—"}</strong><span>{scoreReady ? "out of 100" : "not ready"}</span></div>
+              </div>
+              <div className="dashboard-score-copy"><strong>{scoreReady ? scoreLabel : "Add your numbers"}</strong><p>{scoreReady ? "Your score reflects cash flow, savings rate and emergency fund coverage." : "Enter income and essential expenses to calculate your score."}</p></div>
+            </div>
+            <div className="dashboard-health-metrics">
+              <div><span>Savings rate</span><strong>{(savingsRate * 100).toFixed(1)}%</strong></div>
+              <div><span>Emergency cover</span><strong>{monthlyCushion.toFixed(1)} months</strong></div>
+            </div>
+          </article>
         </section>
 
-        {authOpen && (
-          <section
-            ref={accountSectionRef}
-            id="account"
-            className="panel account-panel"
-            aria-label="Account access"
-          >
-            <div className="account-layout">
-              <div>
-                <div className="eyebrow">
-                  MY MONEY FLOW · SECURE ACCESS
-                </div>
-
-                <h2 style={{ fontSize: 25, marginTop: 12 }}>
-                  {session
-                    ? "Your account is connected."
-                    : "Your personal money workspace."}
-                </h2>
-
-                <p className="sub" style={{ marginTop: 10 }}>
-                  {session
-                    ? "Your account is active. Your saved budget can sync with your account."
-                    : "Sign in to access your saved budget across devices and keep your money planning organized."}
-                </p>
-
-                {session ? (
-                  <div className="account-status">
-                    <div className="eyebrow">
-                      CONNECTION STATUS
-                    </div>
-
-                    <h3
-                      style={{
-                        margin: "10px 0",
-                        color: "#aaffdf",
-                      }}
-                    >
-                      ● Account online
-                    </h3>
-
-                    <p
-                      className="notice"
-                      style={{
-                        margin: 0,
-                        overflowWrap: "anywhere",
-                      }}
-                    >
-                      Signed in as: {session.user.email}
-                    </p>
-
-                    <button
-                      className="btn ghost"
-                      style={{ marginTop: 18 }}
-                      onClick={signOut}
-                      disabled={authBusy}
-                    >
-                      Sign out
-                    </button>
-                  </div>
-                ) : (
-                  <>
-                    <div className="formgrid">
-                      <div className="field">
-                        <label htmlFor="account-email">
-                          Email
-                        </label>
-                        <input
-                          id="account-email"
-                          type="email"
-                          autoComplete="email"
-                          value={email}
-                          onChange={(e) =>
-                            setEmail(e.target.value)
-                          }
-                          placeholder="you@example.com"
-                        />
-                      </div>
-
-                      <div className="field">
-                        <label htmlFor="account-password">
-                          Password
-                        </label>
-                        <input
-                          id="account-password"
-                          type="password"
-                          autoComplete="current-password"
-                          value={password}
-                          onChange={(e) =>
-                            setPassword(e.target.value)
-                          }
-                          placeholder="At least 8 characters"
-                        />
-                      </div>
-                    </div>
-
-                    <div
-                      style={{
-                        display: "flex",
-                        gap: 9,
-                        marginTop: 15,
-                        flexWrap: "wrap",
-                      }}
-                    >
-                      <button
-                        className="btn"
-                        disabled={authBusy}
-                        onClick={() => void signIn("in")}
-                      >
-                        {authBusy ? "Please wait…" : "Sign in"}
-                      </button>
-
-                      <button
-                        className="btn secondary"
-                        disabled={authBusy}
-                        onClick={() => void signIn("up")}
-                      >
-                        Create account
-                      </button>
-
-                      <button
-                        className="btn ghost"
-                        disabled={authBusy}
-                        onClick={() => void signInWithGoogle()}
-                      >
-                        Continue with Google
-                      </button>
-                    </div>
-
-                    <p
-                      className="notice"
-                      style={{ marginTop: 16 }}
-                    >
-                      By continuing, you agree to our{" "}
-                      <a href="/terms">Terms</a> and{" "}
-                      <a href="/privacy">Privacy Policy</a>. Never
-                      enter bank passwords or full card numbers
-                      here.
-                    </p>
-                  </>
-                )}
-
-                <div
-                  className="toast"
-                  role="status"
-                  aria-live="polite"
-                >
-                  {toast}
-                </div>
-              </div>
-
-              <div
-                className="account-visual"
-                aria-hidden="true"
-              >
-                <div className="account-orbit" />
-                <div className="account-orbit second" />
-                <div className="account-orb">↗</div>
-              </div>
+        <section className="dashboard-lower-grid" aria-label="Spending and emergency fund details">
+          <article className="dashboard-card dashboard-spending-card">
+            <div className="dashboard-card-heading">
+              <div><span className="dashboard-eyebrow">SPENDING ANALYSIS</span><h2>Where your money goes</h2><p>Expense categories from your monthly plan.</p></div>
+              <strong className="dashboard-card-total">{money(total)}</strong>
             </div>
-          </section>
-        )}
+            <div className="dashboard-spending-list">
+              {fields.filter(([, key]) => nums[key] > 0).sort((a,b) => nums[b[1]] - nums[a[1]]).map(([label,key]) => {
+                const share = total > 0 ? (nums[key] / total) * 100 : 0;
+                return <div className="dashboard-spending-row" key={key}>
+                  <div><span>{label}</span><strong>{money(nums[key])}</strong></div>
+                  <div className="dashboard-spending-track"><span style={{width:`${share}%`}} /></div>
+                  <small>{share.toFixed(1)}% of expenses</small>
+                </div>;
+              })}
+              {total === 0 && <p className="dashboard-empty-state">Add your monthly costs in the planner to see your spending breakdown here.</p>}
+            </div>
+          </article>
 
-        <div className="dashboard" id="planner">
-          <div className="maincol">
-            <section className="panel">
+          <article className="dashboard-card dashboard-emergency-card">
+            <div className="dashboard-card-heading">
+              <div><span className="dashboard-eyebrow">SAFETY NET</span><h2>Emergency fund</h2><p>Your essential-expense coverage.</p></div>
+              <span className="dashboard-shield-icon">⌂</span>
+            </div>
+            <div className="dashboard-emergency-value"><strong>{monthlyCushion.toFixed(1)}</strong><span>months covered</span></div>
+            <div className="dashboard-emergency-track"><span style={{width:`${Math.min(100,(monthlyCushion/6)*100)}%`}} /></div>
+            <div className="dashboard-emergency-scale"><span>0 months</span><span>3 months</span><span>6 months</span></div>
+            <div className="dashboard-emergency-detail"><span>Emergency savings</span><strong>{money(nums.emergencyFund)}</strong></div>
+            <div className="dashboard-emergency-detail"><span>Monthly essential costs</span><strong>{money(essentials)}</strong></div>
+            <p className="dashboard-card-footnote">A common long-term target is three to six months of essential expenses.</p>
+          </article>
+        </section>
+
+        <section className="panel" id="planner">
               <div
                 style={{
                   display: "flex",
@@ -1536,6 +1255,10 @@ export default function BudgetApp() {
                 </div>
               </div>
             </section>
+
+        <div className="dashboard">
+          <div className="maincol">
+            
 
             <section className="panel">
               <h2>Where your money goes</h2>
@@ -1873,15 +1596,6 @@ export default function BudgetApp() {
             </section>
           </div>
 
-          <DailyBoost />
-
-          <FinancialToolkit
-            currency={currency}
-            locale={locale}
-          />
-
-          <MoneyFaq />
-
           <aside className="sidecol">
             <section className="panel">
               <h2>Safety cushion</h2>
@@ -2029,6 +1743,304 @@ export default function BudgetApp() {
             </section>
           </aside>
         </div>
+
+          <div className="all-tools-suite">
+            <AllToolsPanel currency={currency} locale={locale} />
+            <FinancialToolkit
+              currency={currency}
+              locale={locale}
+            />
+          </div>
+
+
+
+        {authOpen && (
+          <div
+            className="auth-modal-backdrop"
+            role="presentation"
+            onMouseDown={(event) => {
+              if (event.target === event.currentTarget) setAuthOpen(false);
+            }}
+          >
+            <section
+              id="account"
+              className="panel account-panel auth-modal"
+              role="dialog"
+              aria-modal="true"
+              aria-labelledby="account-modal-title"
+              aria-label="Account access"
+            >
+              <button type="button" className="auth-modal-close" onClick={() => setAuthOpen(false)} aria-label="Close account window">×</button>
+            <div className="account-layout">
+              <div>
+                <div className="eyebrow">
+                  MY MONEY FLOW · SECURE ACCESS
+                </div>
+
+                <h2 id="account-modal-title" style={{ fontSize: 25, marginTop: 12 }}>
+                  {session
+                    ? "Your account is connected."
+                    : "Your personal money workspace."}
+                </h2>
+
+                <p className="sub" style={{ marginTop: 10 }}>
+                  {session
+                    ? "Your account is active. Your saved budget can sync with your account."
+                    : "Sign in to access your saved budget across devices and keep your money planning organized."}
+                </p>
+
+                {session ? (
+                  <div className="account-status">
+                    <div className="eyebrow">
+                      CONNECTION STATUS
+                    </div>
+
+                    <h3
+                      style={{
+                        margin: "10px 0",
+                        color: "#aaffdf",
+                      }}
+                    >
+                      ● Account online
+                    </h3>
+
+                    <p
+                      className="notice"
+                      style={{
+                        margin: 0,
+                        overflowWrap: "anywhere",
+                      }}
+                    >
+                      Signed in as: {session.user.email}
+                    </p>
+
+                    <button
+                      className="btn ghost"
+                      style={{ marginTop: 18 }}
+                      onClick={signOut}
+                      disabled={authBusy}
+                    >
+                      Sign out
+                    </button>
+                  </div>
+                ) : (
+                  <>
+                    <div className="formgrid">
+                      <div className="field">
+                        <label htmlFor="account-email">
+                          Email
+                        </label>
+                        <input
+                          id="account-email"
+                          type="email"
+                          autoComplete="email"
+                          value={email}
+                          onChange={(e) =>
+                            setEmail(e.target.value)
+                          }
+                          placeholder="you@example.com"
+                        />
+                      </div>
+
+                      <div className="field">
+                        <label htmlFor="account-password">
+                          Password
+                        </label>
+                        <input
+                          id="account-password"
+                          type="password"
+                          autoComplete="current-password"
+                          value={password}
+                          onChange={(e) =>
+                            setPassword(e.target.value)
+                          }
+                          placeholder="At least 8 characters"
+                        />
+                      </div>
+                    </div>
+
+                    <div
+                      style={{
+                        display: "flex",
+                        gap: 9,
+                        marginTop: 15,
+                        flexWrap: "wrap",
+                      }}
+                    >
+                      <button
+                        className="btn"
+                        disabled={authBusy}
+                        onClick={() => void signIn("in")}
+                      >
+                        {authBusy ? "Please wait…" : "Sign in"}
+                      </button>
+
+                      <button
+                        className="btn secondary"
+                        disabled={authBusy}
+                        onClick={() => void signIn("up")}
+                      >
+                        Create account
+                      </button>
+
+                      <button
+                        className="btn ghost"
+                        disabled={authBusy}
+                        onClick={() => void signInWithGoogle()}
+                      >
+                        Continue with Google
+                      </button>
+                    </div>
+
+                    <p
+                      className="notice"
+                      style={{ marginTop: 16 }}
+                    >
+                      By continuing, you agree to our{" "}
+                      <a href="/terms">Terms</a> and{" "}
+                      <a href="/privacy">Privacy Policy</a>. Never
+                      enter bank passwords or full card numbers
+                      here.
+                    </p>
+                  </>
+                )}
+
+                <div
+                  className="toast"
+                  role="status"
+                  aria-live="polite"
+                >
+                  {toast}
+                </div>
+              </div>
+
+              <div
+                className="account-visual"
+                aria-hidden="true"
+              >
+                <div className="account-orbit" />
+                <div className="account-orbit second" />
+                <div className="account-orb">↗</div>
+              </div>
+            </div>
+            </section>
+          </div>
+        )}
+
+
+
+        {/* SEO CONTENT SECTION */}
+        <section
+          className="panel"
+          aria-labelledby="budget-planner-guide"
+        >
+          <div className="eyebrow">
+            SMARTER MONEY MANAGEMENT
+          </div>
+
+          <h2 id="budget-planner-guide">
+            A Simple Monthly Budget Planner for Everyday Life
+          </h2>
+
+          <p className="sub">
+            A good budget helps you understand your income,
+            manage regular expenses and make informed decisions
+            about your money. MY MONEY FLOW brings your monthly
+            financial picture together in one simple workspace.
+          </p>
+
+          <h3>Plan Your Monthly Income and Expenses</h3>
+          <p>
+            Start by entering your monthly take-home income.
+            Add housing, utilities, groceries, transportation,
+            healthcare, debt payments and other regular costs.
+            Your budget updates automatically to show how much
+            money remains after planned expenses and savings.
+          </p>
+
+          <h3>Build Savings and an Emergency Fund</h3>
+          <p>
+            Set a monthly savings contribution and track your
+            current emergency savings balance. The planner
+            estimates a starter emergency fund target based on
+            your essential monthly expenses, helping you monitor
+            your progress over time.
+          </p>
+
+          <h3>Understand Your Spending and Cash Flow</h3>
+          <p>
+            Review your income, expenses and remaining balance
+            in one place. Use the Money Flow Score as a simple
+            planning guide to understand monthly flexibility,
+            savings habits and your emergency financial cushion.
+          </p>
+
+          <h3>Free Personal Finance Tools in One Place</h3>
+          <p>
+            Explore budgeting, savings, debt and bill management
+            resources with MY MONEY FLOW. Save your budget,
+            download your figures as a CSV file and keep a backup
+            of your planning data. Your entries are manually
+            provided; the planner does not connect to bank
+            accounts or initiate payments.
+          </p>
+
+          <p>
+            Ready to get started?{" "}
+            <a href="#planner">
+              Create your monthly budget
+            </a>{" "}
+            and take your first step toward better money
+            management.
+          </p>
+        </section>
+
+                  <section className="marketing-features" id="features" aria-labelledby="features-title">
+                    <div className="marketing-section-head">
+                      <span className="eyebrow">One workspace. More financial clarity.</span>
+                      <h2 id="features-title">Everything you need to manage your money</h2>
+                      <p>Bring your monthly plan, everyday spending, savings goals and financial progress together in one organized place.</p>
+                    </div>
+                    <div className="marketing-feature-grid">
+                      <article className="marketing-feature-card"><span className="marketing-feature-icon" aria-hidden="true">↗</span><h3>Plan your monthly budget</h3><p>Map income, essential costs and flexible spending, then see what remains available.</p></article>
+                      <article className="marketing-feature-card"><span className="marketing-feature-icon" aria-hidden="true">▤</span><h3>Track everyday spending</h3><p>Record expenses, organize categories and understand where your money goes.</p></article>
+                      <article className="marketing-feature-card"><span className="marketing-feature-icon" aria-hidden="true">◎</span><h3>Build savings goals</h3><p>Set targets, follow your progress and plan a realistic contribution.</p></article>
+                      <article className="marketing-feature-card"><span className="marketing-feature-icon" aria-hidden="true">▣</span><h3>Stay ahead of bills</h3><p>Keep bill dates and recurring subscriptions visible so fewer details get missed.</p></article>
+                      <article className="marketing-feature-card"><span className="marketing-feature-icon" aria-hidden="true">⌁</span><h3>Understand your debt</h3><p>Organize balances and payments, and explore a clearer payoff plan.</p></article>
+                      <article className="marketing-feature-card"><span className="marketing-feature-icon" aria-hidden="true">▥</span><h3>Review your progress</h3><p>Use your financial overview and reports to make more informed money decisions.</p></article>
+                    </div>
+                  </section>
+          
+                  <section className="marketing-features" aria-labelledby="how-it-works-title">
+                    <div className="marketing-section-head">
+                      <span className="eyebrow">A simple place to start</span>
+                      <h2 id="how-it-works-title">Make your money plan in three steps</h2>
+                      <p>No complicated setup. Start with the information you know and improve your plan over time.</p>
+                    </div>
+                    <div className="marketing-steps">
+                      <article className="marketing-step"><strong>1</strong><h3>Add your income</h3><p>Enter your take-home income and choose the currency you want to display.</p></article>
+                      <article className="marketing-step"><strong>2</strong><h3>Organize your money</h3><p>Add monthly costs, savings and the other financial details you want to track.</p></article>
+                      <article className="marketing-step"><strong>3</strong><h3>Review and adjust</h3><p>See your available balance, check your plan and make changes as life changes.</p></article>
+                    </div>
+                  </section>
+          
+                  <section className="marketing-features" aria-labelledby="privacy-title">
+                    <div className="marketing-section-head">
+                      <span className="eyebrow">Your information matters</span>
+                      <h2 id="privacy-title">A clearer view, with control over your data</h2>
+                      <p>Start without connecting a bank. Enter your figures yourself, keep a local copy in your browser, and use the account features available when you choose to sign in. Review the privacy page to understand current data handling.</p>
+                    </div>
+                    <a className="btn secondary" href="/privacy">Read our privacy approach</a>
+                  </section>
+          
+                  <div className="ad-slot" aria-label="Reserved advertising placement" data-ad-ready="false">
+                    Advertisement placement reserved for a future approved ad setup.
+                  </div>
+
+          <DailyBoost />
+
+          <MoneyFaq />
+
       </main>
 
       <footer className="footer">
@@ -2038,7 +2050,7 @@ export default function BudgetApp() {
               className="brand"
               style={{ fontSize: 16 }}
             >
-              <span className="brandmark">↗</span> MY MONEY FLOW
+              <span className="brandmark" aria-hidden="true"><svg viewBox="0 0 52 52" role="img" focusable="false"><defs><linearGradient id="mffFlowMark" x1="5" y1="4" x2="47" y2="48" gradientUnits="userSpaceOnUse"><stop stopColor="#E0FF91"/><stop offset=".52" stopColor="#42DDAF"/><stop offset="1" stopColor="#58C9E4"/></linearGradient><linearGradient id="mffFlowCore" x1="12" y1="13" x2="42" y2="39" gradientUnits="userSpaceOnUse"><stop stopColor="#173E42"/><stop offset="1" stopColor="#0D293A"/></linearGradient></defs><rect x="1.5" y="1.5" width="49" height="49" rx="16" fill="url(#mffFlowMark)"/><path d="M9 14.5a5.5 5.5 0 0 1 5.5-5.5h23A5.5 5.5 0 0 1 43 14.5v23a5.5 5.5 0 0 1-5.5 5.5h-23A5.5 5.5 0 0 1 9 37.5v-23Z" fill="url(#mffFlowCore)"/><path d="M14 34.5V20.2c0-2.2 2.7-3.1 4-1.3l7.7 10.2 7.8-10.2c1.3-1.8 4-0.9 4 1.3v14.3" fill="none" stroke="url(#mffFlowMark)" strokeWidth="4.1" strokeLinecap="round" strokeLinejoin="round"/><path d="M33.5 12.7h6.2v6.2" fill="none" stroke="#DFFF91" strokeWidth="2.3" strokeLinecap="round" strokeLinejoin="round"/><path d="m39.5 13-7.1 7.1" fill="none" stroke="#DFFF91" strokeWidth="2.3" strokeLinecap="round"/></svg></span> MY MONEY FLOW
             </div>
             <p>
               Plan better. Save smarter. Take control of your money.
@@ -2075,6 +2087,6 @@ export default function BudgetApp() {
         </div>
       </footer>
       </div>
-    </>
+    </div>
   );
 }
