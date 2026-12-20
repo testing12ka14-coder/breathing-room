@@ -6,26 +6,42 @@ const faqSchema = {
   mainEntity: [
     {
       "@type": "Question",
-      name: "How do I create a monthly budget?",
+      name: "How do I make a monthly budget?",
       acceptedAnswer: {
         "@type": "Answer",
-        text: "Add your monthly income, enter your expenses and spending categories, and compare your planned budget with your available money.",
+        text: "Start with take-home income. List essential bills and everyday costs, add a realistic savings amount, then compare the total with your income. Adjust flexible spending until the plan is workable. Review it when your circumstances change.",
       },
     },
     {
       "@type": "Question",
-      name: "How much should I save for an emergency fund?",
+      name: "How much should I keep in an emergency fund?",
       acceptedAnswer: {
         "@type": "Answer",
-        text: "A common goal is to build an emergency fund covering three to six months of essential expenses. Start with an amount that fits your situation.",
+        text: "There is no single right number for every household. A common planning milestone is to build toward several months of essential expenses, starting with an amount that feels achievable. The right target depends on income stability, dependants, health needs and access to support.",
       },
     },
     {
       "@type": "Question",
-      name: "Can I create a budget with variable income?",
+      name: "How can I track where my money goes?",
       acceptedAnswer: {
         "@type": "Answer",
-        text: "Yes. Estimate your income conservatively, prioritize essential expenses, and adjust your budget when your actual income changes.",
+        text: "Record purchases as they happen, use consistent categories and review totals at the end of each week or month. MY MONEY FLOW's spending log groups entries by category for the current month.",
+      },
+    },
+    {
+      "@type": "Question",
+      name: "How can I pay off debt faster?",
+      acceptedAnswer: {
+        "@type": "Answer",
+        text: "List each balance, interest rate and required payment. Keep required payments current, then compare strategies such as paying extra toward the highest-rate balance or the smallest balance. Check fees and terms with each lender before changing payments.",
+      },
+    },
+    {
+      "@type": "Question",
+      name: "Can I use a budget when my income changes every month?",
+      acceptedAnswer: {
+        "@type": "Answer",
+        text: "Yes. Build your plan around a conservative estimate of income you can reasonably rely on. Prioritize essentials and minimum payments first, then assign extra income to a buffer, upcoming irregular bills or goals when it arrives.",
       },
     },
     {
@@ -33,7 +49,7 @@ const faqSchema = {
       name: "Does MY MONEY FLOW connect to my bank?",
       acceptedAnswer: {
         "@type": "Answer",
-        text: "No. MY MONEY FLOW uses information you enter manually and does not automatically connect to bank accounts or import transactions.",
+        text: "No. The current planner uses figures you enter manually and does not access bank accounts or initiate payments. Your planner and toolkit data are stored in your browser unless you choose the optional account feature for the main budget.",
       },
     },
   ],

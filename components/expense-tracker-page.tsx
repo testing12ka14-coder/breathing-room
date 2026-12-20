@@ -87,6 +87,26 @@ export default function ExpenseTrackerPage() {
         />
       </div>
 
+      <section className="panel" aria-labelledby="related-spending-tools">
+        <h2 id="related-spending-tools">Build a Complete Monthly Budget</h2>
+        <p className="sub">
+          Expense tracking shows where your money goes. Combine your spending
+          records with a monthly plan and a simple budgeting framework to decide
+          what to adjust next.
+        </p>
+        <ul>
+          <li>
+            <a href="/budget-planner">Free monthly budget planner</a> — compare
+            your income with bills, everyday costs, savings, and debt payments.
+          </li>
+          <li>
+            <a href="/50-30-20-budget-calculator">50/30/20 budget calculator</a>
+            {" "}— estimate a starting split for needs, wants, and savings or
+            extra debt payments.
+          </li>
+        </ul>
+      </section>
+
       <section className="panel">
         <h2>Frequently asked questions</h2>
 
@@ -118,6 +138,16 @@ export default function ExpenseTrackerPage() {
         <p className="sub">
           Yes. The tracker uses the currency and locale saved in your
           MY MONEY FLOW budget settings.
+        </p>
+      </section>
+
+      <section className="panel">
+        <h2>Plan What to Do With Your Savings</h2>
+        <p className="sub">
+          Once you understand your spending, set a clear target for the money
+          you want to put aside. Use the{" "}
+          <a href="/savings-goal-calculator">free savings goal calculator</a>
+          {" "}to estimate how much to save each month and track your progress.
         </p>
       </section>
 

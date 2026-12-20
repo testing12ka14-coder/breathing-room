@@ -112,6 +112,12 @@ export default function BudgetRuleCalculatorPage() {
             retirement contributions, or payments above required debt
             minimums. Choose priorities that match your circumstances.
           </p>
+          <p>
+            To turn a savings target into a monthly plan, try the{" "}
+            <a href="/savings-goal-calculator">free savings goal calculator</a>.
+            It can help estimate the regular contribution needed to reach a
+            target by your chosen date.
+          </p>
         </section>
 
         <section className="panel">
@@ -139,6 +145,29 @@ export default function BudgetRuleCalculatorPage() {
             <a href="/">MY MONEY FLOW monthly budget planner</a> to enter
             income, expenses, savings, and emergency funds in one place.
           </p>
+        </section>
+
+        <section className="panel" aria-labelledby="related-budget-tools">
+          <h2 id="related-budget-tools">Explore More Free Budgeting Tools</h2>
+          <p>
+            Turn your percentage-based budget into a practical monthly plan.
+            These free tools can help you organize expenses, track spending,
+            and plan debt repayments.
+          </p>
+          <ul>
+            <li>
+              <a href="/budget-planner">Monthly budget planner</a> — organize
+              income, bills, savings, and regular expenses in one place.
+            </li>
+            <li>
+              <a href="/expense-tracker">Expense tracker</a> — record purchases
+              and review spending by category.
+            </li>
+            <li>
+              <a href="/debt-payoff-calculator">Debt payoff calculator</a> —
+              estimate a repayment timeline using your balance, APR, and payment.
+            </li>
+          </ul>
         </section>
 
         <section className="panel">
