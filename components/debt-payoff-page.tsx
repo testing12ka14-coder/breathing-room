@@ -113,6 +113,30 @@ export default function DebtPayoffPage() {
         </p>
       </section>
 
+      <section className="panel" aria-labelledby="related-debt-tools">
+        <h2 id="related-debt-tools">Connect Debt Payments With Your Budget</h2>
+        <p className="sub">
+          A repayment estimate is most useful when it fits your full monthly
+          cash flow. Review your income and spending before choosing a payment
+          amount you can maintain.
+        </p>
+        <ul>
+          <li>
+            <a href="/budget-planner">Monthly budget planner</a> — include
+            required debt payments alongside bills, expenses, and savings.
+          </li>
+          <li>
+            <a href="/50-30-20-budget-calculator">50/30/20 budget calculator</a>
+            {" "}— review how needs, wants, and savings or extra debt payments
+            fit into your take-home income.
+          </li>
+          <li>
+            <a href="/expense-tracker">Expense tracker</a> — review spending
+            categories and identify costs you may be able to adjust.
+          </li>
+        </ul>
+      </section>
+
       <section className="panel">
         <h2>Frequently Asked Questions</h2>
 
