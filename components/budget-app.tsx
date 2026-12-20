@@ -977,157 +977,96 @@ export default function BudgetApp() {
       </header>
 
       <main className="shell" id="top">
-        <section className="hero hero-editorial">
-          <div className="hero-copy">
-            <div className="eyebrow">MY MONEY FLOW · YOUR FINANCIAL WORKSPACE</div>
-            <h1>
-              Good Evening! 👋
-              <span> Take control of your money, build a secure future.</span>
-            </h1>
-            <p>
-              Your complete financial picture, in one place. Track your income,
-              understand your spending, grow your savings and stay ahead of bills.
-            </p>
-            <div className="hero-actions">
-              <a className="btn" href="#planner" style={{ textDecoration: "none" }}>
-                Build my monthly plan <span aria-hidden="true">→</span>
-              </a>
-              <a className="hero-text-link" href="#all-tools">Explore all tools <span aria-hidden="true">↗</span></a>
-            </div>
-            <div className="hero-trust-line">
-              <span>● Free to use</span>
-              <span>● No bank connection required</span>
-              <span>● Your numbers, your control</span>
-            </div>
+        <section className="command-header" aria-label="Dashboard introduction">
+          <div>
+            <span className="eyebrow">YOUR FINANCIAL OVERVIEW</span>
+            <h1>Your money, clearly.</h1>
+            <p>A focused view of your monthly plan, spending and savings progress.</p>
           </div>
-
-          <MoneyGrowthScene income={money(nums.income)} savings={money(nums.savings)} balance={money(left)} />
+          <div className="command-actions">
+            <a className="btn" href="#planner" style={{ textDecoration: "none" }}>Edit monthly plan <span aria-hidden="true">→</span></a>
+            <a className="command-secondary" href="#all-tools">Open financial tools <span aria-hidden="true">↗</span></a>
+          </div>
         </section>
 
-        <section className="overview-section" id="money-flow" aria-label="Live financial overview">
-          <div className="overview-heading">
-            <div>
-              <div className="eyebrow">YOUR MONEY AT A GLANCE</div>
-              <h2>Financial overview</h2>
-              <p>Live totals update as you edit your monthly plan.</p>
-            </div>
-            <a href="#planner" className="overview-edit-link">Edit monthly plan <span aria-hidden="true">↗</span></a>
+        <section className="executive-overview" id="money-flow" aria-label="Live financial overview">
+          <div className="executive-section-heading">
+            <div><span className="eyebrow">THIS MONTH</span><h2>At a glance</h2></div>
+            <span className="live-data-label"><i /> Updates with your plan</span>
           </div>
-
-          <div className="overview-grid">
-            <article className="overview-card overview-income">
-              <div className="overview-card-top"><span className="overview-icon">↗</span><span>MONTHLY INCOME</span></div>
-              <strong>{money(nums.income)}</strong>
-              <div className="overview-track"><span style={{ width: "100%" }} /></div>
-              <small>Your take-home income</small>
+          <div className="executive-kpis">
+            <article className="executive-kpi kpi-primary">
+              <span className="kpi-label">Available after plan</span>
+              <strong>{money(left)}</strong>
+              <small>{left >= 0 ? "Remaining after expenses and savings" : "Your plan is above income"}</small>
             </article>
-
-            <article className="overview-card overview-expenses">
-              <div className="overview-card-top"><span className="overview-icon">⌁</span><span>TOTAL EXPENSES</span></div>
+            <article className="executive-kpi">
+              <span className="kpi-label">Monthly income</span>
+              <strong>{money(nums.income)}</strong>
+              <small>Take-home income</small>
+            </article>
+            <article className="executive-kpi">
+              <span className="kpi-label">Total expenses</span>
               <strong>{money(total)}</strong>
-              <div className="overview-track"><span style={{ width: `${expenseWidth}%` }} /></div>
               <small>{expenseWidth.toFixed(1)}% of income planned</small>
             </article>
-
-            <article className="overview-card overview-savings">
-              <div className="overview-card-top"><span className="overview-icon">✳</span><span>MONTHLY SAVINGS</span></div>
+            <article className="executive-kpi">
+              <span className="kpi-label">Monthly savings</span>
               <strong>{money(nums.savings)}</strong>
-              <div className="overview-track"><span style={{ width: `${Math.min(100, savingsRate * 100)}%` }} /></div>
               <small>{(savingsRate * 100).toFixed(1)}% savings rate</small>
-            </article>
-
-            <article className={`overview-card ${left >= 0 ? "overview-available" : "overview-negative"}`}>
-              <div className="overview-card-top"><span className="overview-icon">◎</span><span>AVAILABLE BALANCE</span></div>
-              <strong>{money(left)}</strong>
-              <div className="overview-track"><span style={{ width: `${remainingWidth}%` }} /></div>
-              <small>{left >= 0 ? "Remaining after expenses & savings" : "Your plan is above income"}</small>
-            </article>
-
-            <article className="overview-card overview-savings">
-              <div className="overview-card-top"><span className="overview-icon">%</span><span>SAVINGS RATE</span></div>
-              <strong>{(savingsRate * 100).toFixed(1)}%</strong>
-              <div className="overview-track"><span style={{ width: `${Math.min(100, savingsRate * 100 / 20)}%` }} /></div>
-              <small>Compared with a 20% planning benchmark</small>
-            </article>
-
-            <article className="overview-card">
-              <div className="overview-card-top"><span className="overview-icon">◉</span><span>EMERGENCY FUND</span></div>
-              <strong>{monthlyCushion.toFixed(1)} mo</strong>
-              <div className="overview-track"><span style={{ width: `${Math.min(100, monthlyCushion / 3 * 100)}%` }} /></div>
-              <small>Of essential costs covered · 3-month starter target</small>
-            </article>
-
-            <article className="overview-card">
-              <div className="overview-card-top"><span className="overview-icon">✦</span><span>MONEY FLOW SCORE</span></div>
-              <strong>{scoreReady ? `${moneyFlowScore}/100` : "—"}</strong>
-              <div className="overview-track"><span style={{ width: `${scoreReady ? moneyFlowScore : 0}%` }} /></div>
-              <small>{scoreReady ? scoreLabel : "Add income and essentials to calculate"}</small>
-            </article>
-
-            <article className="overview-card">
-              <div className="overview-card-top"><span className="overview-icon">▦</span><span>BUDGET UTILIZATION</span></div>
-              <strong>{expenseWidth.toFixed(1)}%</strong>
-              <div className="overview-track"><span style={{ width: `${expenseWidth}%` }} /></div>
-              <small>Income allocated to planned expenses</small>
             </article>
           </div>
 
-          <div className="overview-insights">
-            <article className="overview-insight-panel allocation-panel">
-              <div className="overview-insight-heading">
-                <div>
-                  <span className="eyebrow">MONTHLY CASH FLOW</span>
-                  <h3>How your income is allocated</h3>
-                </div>
+          <div className="executive-secondary-kpis">
+            <div><span>Savings rate</span><strong>{(savingsRate * 100).toFixed(1)}%</strong><small>20% planning benchmark</small></div>
+            <div><span>Emergency fund</span><strong>{monthlyCushion.toFixed(1)} mo</strong><small>Of essential costs covered</small></div>
+            <div><span>Money Flow Score</span><strong>{scoreReady ? `${moneyFlowScore}/100` : "—"}</strong><small>{scoreReady ? scoreLabel : "Add income and essentials"}</small></div>
+            <div><span>Budget utilization</span><strong>{expenseWidth.toFixed(1)}%</strong><small>Income allocated to expenses</small></div>
+          </div>
+
+          <div className="executive-analytics-grid">
+            <article className="executive-panel executive-cashflow">
+              <div className="executive-panel-heading">
+                <div><span className="eyebrow">CASH FLOW</span><h3>Where your money stands</h3><p>How your income is divided across your plan.</p></div>
                 <strong>{money(nums.income)}</strong>
               </div>
-              <div className="allocation-summary">
-                <div className="allocation-total">
-                  <span>Monthly income</span>
-                  <strong>{money(nums.income)}</strong>
-                  <small>Based on your current monthly plan</small>
-                </div>
-                <div className="allocation-bars" aria-label={`Monthly cash flow: expenses ${expenseWidth.toFixed(1)} percent, savings ${savingsWidth.toFixed(1)} percent, available ${remainingWidth.toFixed(1)} percent`}>
-                  <div className="allocation-bar-row">
-                    <div><span><i className="allocation-dot expense-dot" /> Expenses</span><b>{money(total)}</b></div>
-                    <div className="allocation-track"><span className="allocation-fill expense-fill" style={{ width: `${Math.min(100, expenseWidth)}%` }} /></div>
-                    <small>{expenseWidth.toFixed(1)}% of income</small>
-                  </div>
-                  <div className="allocation-bar-row">
-                    <div><span><i className="allocation-dot savings-dot" /> Savings</span><b>{money(nums.savings)}</b></div>
-                    <div className="allocation-track"><span className="allocation-fill savings-fill" style={{ width: `${Math.min(100, savingsWidth)}%` }} /></div>
-                    <small>{savingsWidth.toFixed(1)}% of income</small>
-                  </div>
-                  <div className="allocation-bar-row">
-                    <div><span><i className="allocation-dot available-dot" /> Available</span><b className={left >= 0 ? "positive" : "negative"}>{money(left)}</b></div>
-                    <div className="allocation-track"><span className="allocation-fill available-fill" style={{ width: `${Math.min(100, remainingWidth)}%` }} /></div>
-                    <small>{remainingWidth.toFixed(1)}% of income</small>
-                  </div>
-                </div>
+              <div className="executive-cashflow-total">
+                <div><span>Income</span><b>{money(nums.income)}</b></div>
+                <div><span>Planned outflow</span><b>{money(total + nums.savings)}</b></div>
+                <div><span>Available</span><b className={left >= 0 ? "positive" : "negative"}>{money(left)}</b></div>
               </div>
-              <p className="overview-insight-note">Your allocation updates as you change the figures in your monthly planner.</p>
+              <div className="executive-stacked-track" aria-label={`Expenses ${expenseWidth.toFixed(1)} percent, savings ${savingsWidth.toFixed(1)} percent, available ${remainingWidth.toFixed(1)} percent`}>
+                <span className="exec-expense" style={{ width: `${Math.min(100, expenseWidth)}%` }} />
+                <span className="exec-savings" style={{ width: `${Math.min(100 - Math.min(100, expenseWidth), savingsWidth)}%` }} />
+                <span className="exec-available" style={{ width: `${Math.max(0, 100 - Math.min(100, expenseWidth) - Math.min(100 - Math.min(100, expenseWidth), savingsWidth))}%` }} />
+              </div>
+              <div className="executive-legend">
+                <span><i className="exec-expense" /> Expenses <b>{money(total)}</b></span>
+                <span><i className="exec-savings" /> Savings <b>{money(nums.savings)}</b></span>
+                <span><i className="exec-available" /> Available <b>{money(left)}</b></span>
+              </div>
+              <p className="executive-note">Figures are calculated from the amounts you enter in your monthly planner.</p>
             </article>
 
-            <article className="overview-insight-panel breakdown-panel">
-              <div className="overview-insight-heading">
-                <div>
-                  <span className="eyebrow">SPENDING BREAKDOWN</span>
-                  <h3>Where your money goes</h3>
-                </div>
+            <article className="executive-panel executive-spending">
+              <div className="executive-panel-heading">
+                <div><span className="eyebrow">SPENDING MIX</span><h3>Where it goes</h3><p>Your largest planned expense categories.</p></div>
                 <strong>{money(total)}</strong>
               </div>
-              <div className="category-breakdown">
-                {fields.slice(0, 5).map(([label, key]) => (
-                  <div className="category-breakdown-row" key={key}>
+              <div className="executive-category-list">
+                {fields.slice(0, 6).map(([label, key]) => (
+                  <div className="executive-category-row" key={key}>
                     <div><span>{label}</span><b>{money(nums[key])}</b></div>
-                    <div className="category-breakdown-track">
-                      <span style={{ width: `${total > 0 ? Math.min(100, (nums[key] / total) * 100) : 0}%` }} />
-                    </div>
+                    <div className="executive-category-track"><span style={{ width: `${total > 0 ? Math.min(100, (nums[key] / total) * 100) : 0}%` }} /></div>
                   </div>
                 ))}
               </div>
-              <p className="overview-insight-note">Enter your own amounts to see a personalized breakdown. No sample transactions are used.</p>
+              <p className="executive-note">No sample transactions or estimated figures are included.</p>
             </article>
+          </div>
+          <div className="executive-visual-panel">
+            <div className="executive-visual-copy"><span className="eyebrow">YOUR FINANCIAL MOMENTUM</span><h3>See the bigger picture</h3><p>A visual snapshot of the income, savings and available balance in your current plan.</p></div>
+            <MoneyGrowthScene income={money(nums.income)} savings={money(nums.savings)} balance={money(left)} />
           </div>
         </section>
 
