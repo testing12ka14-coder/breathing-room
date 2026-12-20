@@ -123,6 +123,34 @@ export default function SavingsGoalPage() {
           The tool does not automatically access bank accounts.
         </p>
       </section>
+
+      <section className="panel" aria-labelledby="related-money-tools">
+        <h2 id="related-money-tools">Explore More Free Money Management Tools</h2>
+        <p>
+          A savings goal is easier to manage when it is part of a complete
+          monthly money plan. Use these free MY MONEY FLOW tools to organize
+          your budget, understand your spending, and plan your next steps.
+        </p>
+        <ul>
+          <li>
+            <a href="/budget-planner">Monthly budget planner</a> — organize income,
+            essential bills, everyday expenses, and savings in one monthly plan.
+          </li>
+          <li>
+            <a href="/50-30-20-budget-calculator">50/30/20 budget calculator</a> —
+            estimate how much of your take-home income may go to needs, wants,
+            and savings or extra debt payments.
+          </li>
+          <li>
+            <a href="/expense-tracker">Daily expense tracker</a> — record purchases
+            and review spending by category so you can find room for your goals.
+          </li>
+          <li>
+            <a href="/debt-payoff-calculator">Debt payoff calculator</a> — estimate
+            a repayment timeline and balance debt payments with your savings plan.
+          </li>
+        </ul>
+      </section>
     </main>
   );
 }
