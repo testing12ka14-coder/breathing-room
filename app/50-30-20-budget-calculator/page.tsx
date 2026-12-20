@@ -167,6 +167,9 @@ export default function BudgetRuleCalculatorPage() {
               <a href="/debt-payoff-calculator">Debt payoff calculator</a> —
               estimate a repayment timeline using your balance, APR, and payment.
             </li>
+            <li>
+              <a href="/emergency-fund-calculator">Emergency fund calculator</a> — estimate a cash reserve based on essential expenses.
+            </li>
           </ul>
         </section>
 
