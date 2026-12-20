@@ -88,10 +88,10 @@ function SceneObjects() {
           <meshStandardMaterial color="#c5f7e8" emissive="#2ac69a" emissiveIntensity={0.8} metalness={0.7} roughness={0.2} />
         </mesh>
       </Float>
-      <gridHelper args={[10, 22, "#7fb7b0", "#c5d9dc"]} position={[0, -0.92, 0]} />
+      <gridHelper args={[10, 22, "#176a93", "#12345b"]} position={[0, -0.92, 0]} />
       <mesh rotation={[-Math.PI / 2, 0, 0]} position={[0, -0.94, 0]}>
         <planeGeometry args={[11, 5]} />
-        <meshStandardMaterial color="#eaf4f3" transparent opacity={0.34} metalness={0.15} roughness={0.8} />
+        <meshStandardMaterial color="#0b2444" transparent opacity={0.34} metalness={0.15} roughness={0.8} />
       </mesh>
     </group>
   );
@@ -100,10 +100,10 @@ function SceneObjects() {
 export default function Cashflow3DScene() {
   return (
     <div className="cashflow-3d-canvas" role="img" aria-label="Interactive animated three-dimensional cashflow chart showing income and expense streams, data bars and moving forecast particles">
-      <div className="cashflow-3d-hud"><span>LIVE 3D DATA FIELD</span><b>● RENDERING</b></div>
+      <div className="cashflow-3d-hud"><span>INTERACTIVE 3D CASHFLOW</span><b>● ANIMATED</b></div>
       <Canvas dpr={[1, 1.7]} camera={{ position: [0, 3.2, 8.6], fov: 39 }} gl={{ alpha: true, antialias: true }}>
-        <color attach="background" args={["#edf5f4"]} />
-        <fog attach="fog" args={["#edf5f4", 9, 17]} />
+        <color attach="background" args={["#06132b"]} />
+        <fog attach="fog" args={["#06132b", 9, 17]} />
         <ambientLight intensity={1.45} />
         <directionalLight position={[4, 7, 5]} intensity={2.3} color="#ffffff" />
         <pointLight position={[-3, 3, 3]} intensity={24} color="#42dcb2" distance={9} />
