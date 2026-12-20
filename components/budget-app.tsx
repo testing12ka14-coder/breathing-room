@@ -925,12 +925,11 @@ export default function BudgetApp() {
 
         <div className="sidebar-section-label">WORKSPACE</div>
         <nav className="sidebar-nav" aria-label="Workspace">
-          <a className="sidebar-link active" href="#top"><span aria-hidden="true">⌂</span> Overview</a>
-          <a className="sidebar-link" href="#money-flow"><span aria-hidden="true">↗</span> Financial overview</a>
-          <a className="sidebar-link" href="#planner"><span aria-hidden="true">▤</span> Monthly planner</a>
-          <a className="sidebar-link" href="#all-tools"><span aria-hidden="true">▦</span> All tools</a>
-          <a className="sidebar-link" href="#daily-boost"><span aria-hidden="true">✦</span> Daily boost</a>
-          <a className="sidebar-link" href="#help"><span aria-hidden="true">♡</span> Free help</a>
+          <a className="sidebar-link active" href="#top"><span aria-hidden="true">⌂</span> Dashboard</a>
+          <a className="sidebar-link" href="#planner"><span aria-hidden="true">▤</span> Planner</a>
+          <a className="sidebar-link" href="#all-tools"><span aria-hidden="true">▦</span> Tools</a>
+          <a className="sidebar-link" href="#daily-boost"><span aria-hidden="true">✦</span> Daily Boost</a>
+          <a className="sidebar-link" href="#help"><span aria-hidden="true">♡</span> Free Help</a>
         </nav>
 
         <div className="sidebar-bottom">
@@ -955,9 +954,9 @@ export default function BudgetApp() {
       <header className="topbar">
         <div className="topbar-inner">
           <div className="topbar-heading">
-            <span className="topbar-kicker">PERSONAL FINANCE WORKSPACE</span>
-            <h2>Overview</h2>
-            <p>Your complete financial picture, in one place.</p>
+            <span className="topbar-kicker">MY MONEY FLOW · FINANCIAL COMMAND CENTER</span>
+            <h2>Dashboard</h2>
+            <p>Your money, goals and progress at a glance.</p>
           </div>
           <div className="topbar-actions">
             <span className="topbar-date">Your personal dashboard</span>
@@ -982,13 +981,12 @@ export default function BudgetApp() {
           <div className="hero-copy">
             <div className="eyebrow">MY MONEY FLOW · YOUR FINANCIAL WORKSPACE</div>
             <h1>
-              Make your money
-              <span> work with a clearer plan.</span>
+              Good Evening! 👋
+              <span> Take control of your money, build a secure future.</span>
             </h1>
             <p>
-              One organized place to plan your monthly budget, understand
-              everyday spending, build savings and stay ahead of bills.
-              Start with the numbers you know and shape your next move.
+              Your complete financial picture, in one place. Track your income,
+              understand your spending, grow your savings and stay ahead of bills.
             </p>
             <div className="hero-actions">
               <a className="btn" href="#planner" style={{ textDecoration: "none" }}>
