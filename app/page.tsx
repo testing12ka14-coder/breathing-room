@@ -103,6 +103,16 @@ export default function Home() {
       </section>
 
       <section className="shell panel">
+        <h2>Build an Emergency Fund</h2>
+        <p className="sub">
+          Estimate an emergency savings target from essential monthly expenses, current savings, and a timeline that fits your circumstances.
+        </p>
+        <a className="btn" href="/emergency-fund-calculator">
+          Open Emergency Fund Calculator
+        </a>
+      </section>
+
+      <section className="shell panel">
         <h2>Plan and Track Your Savings Goals</h2>
         <p className="sub">
           Set savings targets, track how much you have saved, and organize
