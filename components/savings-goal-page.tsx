@@ -149,6 +149,10 @@ export default function SavingsGoalPage() {
             <a href="/debt-payoff-calculator">Debt payoff calculator</a> — estimate
             a repayment timeline and balance debt payments with your savings plan.
           </li>
+          <li>
+            <a href="/emergency-fund-calculator">Emergency fund calculator</a> — estimate
+            a savings buffer based on essential monthly expenses.
+          </li>
         </ul>
       </section>
     </main>
