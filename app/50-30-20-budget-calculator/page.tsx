@@ -112,6 +112,12 @@ export default function BudgetRuleCalculatorPage() {
             retirement contributions, or payments above required debt
             minimums. Choose priorities that match your circumstances.
           </p>
+          <p>
+            To turn a savings target into a monthly plan, try the{" "}
+            <a href="/savings-goal-calculator">free savings goal calculator</a>.
+            It can help estimate the regular contribution needed to reach a
+            target by your chosen date.
+          </p>
         </section>
 
         <section className="panel">
