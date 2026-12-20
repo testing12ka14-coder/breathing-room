@@ -8,7 +8,6 @@ import FinancialToolkit from "./financial-toolkit";
 import AllToolsPanel from "./all-tools-panel";
 import DailyBoost from "./daily-boost";
 import MoneyFaq from "./money-faq";
-import MoneyGrowthScene from "./money-growth-scene";
 import {
   LOCALES,
   currencyForLocale,
