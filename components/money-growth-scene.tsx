@@ -18,6 +18,18 @@ export default function MoneyGrowthScene({ income, savings, balance }: MoneyGrow
         <span className="money-universe-status"><i /> YOUR OVERVIEW</span>
       </div>
 
+      <div className="money-orbit-stage" aria-hidden="true">
+        <div className="money-orbit-ring money-orbit-ring-one" />
+        <div className="money-orbit-ring money-orbit-ring-two" />
+        <div className="money-orbit-ring money-orbit-ring-three" />
+        <div className="money-core-coin">
+          <span className="money-core-symbol">$</span>
+          <span className="money-core-shine" />
+        </div>
+        <span className="money-orbit-node money-orbit-node-one">↗</span>
+        <span className="money-orbit-node money-orbit-node-two">+</span>
+      </div>
+
       <div className="money-universe-metrics">
         <article className="universe-metric universe-metric-income">
           <span className="universe-metric-label"><i /> MONTHLY INCOME</span>
