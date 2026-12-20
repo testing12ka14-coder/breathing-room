@@ -135,6 +135,16 @@ export default function FinancialToolkit({
 
   const [data, setData] = useState<Store>(empty);
   const [tab, setTab] = useState<ToolkitTab>(initialTab);
+
+  useEffect(() => {
+    const syncTabFromHash = () => {
+      const match = window.location.hash.match(/^#financial-toolkit-(goals|bills|debts|spending|subscriptions|backup)$/);
+      if (match) setTab(match[1] as ToolkitTab);
+    };
+    syncTabFromHash();
+    window.addEventListener("hashchange", syncTabFromHash);
+    return () => window.removeEventListener("hashchange", syncTabFromHash);
+  }, []);
   const [loadedScope, setLoadedScope] = useState("");
   const [notice, setNotice] = useState("");
   const [syncStatus, setSyncStatus] = useState("Connecting...");
@@ -495,7 +505,7 @@ export default function FinancialToolkit({
         <span className="pill">{userId ? syncStatus : "Saved on this device"}</span>
       </div>
 
-      <div className="toolkit-stats">
+      <div className="toolkit-stats" id="financial-toolkit-reports">
         <div><span>Unpaid bills</span><strong>{amount(totals.bills, currency, locale)}</strong></div>
         <div><span>Debt tracked</span><strong>{amount(totals.debt, currency, locale)}</strong></div>
         <div><span>Spending this month</span><strong>{amount(totals.spending, currency, locale)}</strong></div>
@@ -504,7 +514,7 @@ export default function FinancialToolkit({
 
       <div className="tool-tabs" role="tablist" aria-label="Financial tools">
         {tabs.map(t => (
-          <button key={t.id} type="button" role="tab" aria-selected={tab === t.id} className={tab === t.id ? "active" : ""} onClick={() => setTab(t.id)}>
+          <button id={`financial-toolkit-${t.id}`} key={t.id} type="button" role="tab" aria-selected={tab === t.id} className={tab === t.id ? "active" : ""} onClick={() => setTab(t.id)}>
             {t.label}
           </button>
         ))}

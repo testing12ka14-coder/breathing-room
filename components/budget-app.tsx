@@ -946,7 +946,7 @@ export default function BudgetApp() {
   };
 
   return (
-    <>
+    <div className="workspace-layout">
       <aside className="app-sidebar" aria-label="Workspace navigation">
         <a className="sidebar-brand" href="#top" aria-label="MY MONEY FLOW dashboard home">
           <span className="brandmark">↗</span>
@@ -956,8 +956,14 @@ export default function BudgetApp() {
         <div className="sidebar-section-label">WORKSPACE</div>
         <nav className="sidebar-nav" aria-label="Workspace">
           <a className="sidebar-link active" href="#top"><span aria-hidden="true">⌂</span> Overview</a>
-          <a className="sidebar-link" href="#planner"><span aria-hidden="true">▤</span> Monthly planner</a>
-          <a className="sidebar-link" href="#financial-toolkit"><span aria-hidden="true">◫</span> Financial tools</a>
+          <a className="sidebar-link" href="#money-flow"><span aria-hidden="true">↗</span> Money flow</a>
+          <a className="sidebar-link" href="#financial-toolkit-spending"><span aria-hidden="true">◫</span> Daily expenses</a>
+          <a className="sidebar-link" href="#planner"><span aria-hidden="true">▤</span> Budget planner</a>
+          <a className="sidebar-link" href="#financial-toolkit-goals"><span aria-hidden="true">◎</span> Savings goals</a>
+          <a className="sidebar-link" href="#financial-toolkit-bills"><span aria-hidden="true">▣</span> Bills</a>
+          <a className="sidebar-link" href="#financial-toolkit-debts"><span aria-hidden="true">↘</span> Debt planner</a>
+          <a className="sidebar-link" href="#financial-toolkit-subscriptions"><span aria-hidden="true">↻</span> Subscriptions</a>
+          <a className="sidebar-link" href="#financial-toolkit-reports"><span aria-hidden="true">▥</span> Reports</a>
           <a className="sidebar-link" href="#daily-boost"><span aria-hidden="true">✦</span> Daily boost</a>
           <a className="sidebar-link" href="#help"><span aria-hidden="true">♡</span> Free help</a>
         </nav>
@@ -965,10 +971,13 @@ export default function BudgetApp() {
         <div className="sidebar-bottom">
           <div className="sidebar-section-label">YOUR ACCOUNT</div>
           {session ? (
-            <div className="sidebar-account-state">
-              <span className="sidebar-online-dot" />
-              <span>Account connected</span>
-            </div>
+            <>
+              <div className="sidebar-account-state">
+                <span className="sidebar-online-dot" />
+                <span>Account connected</span>
+              </div>
+              <button className="sidebar-signin" onClick={signOut}>Sign out</button>
+            </>
           ) : (
             <button className="sidebar-signin" onClick={() => setAuthOpen(true)}>
               Sign in / Create account <span aria-hidden="true">↗</span>
@@ -979,51 +988,27 @@ export default function BudgetApp() {
       </aside>
       <div className="app-main">
       <header className="topbar">
-        <div className="shell nav">
-          <a
-            className="brand"
-            href="#top"
-            aria-label="MY MONEY FLOW home"
-          >
-            <span className="brandmark">↗</span> MY MONEY FLOW
-          </a>
-
-          <nav
-            className="navlinks"
-            aria-label="Main navigation"
-          >
-            <a href="#planner">Planner</a>
-            <a href="#financial-toolkit">Tools</a>
-            <a href="#daily-boost">Daily boost</a>
-            <a href="#help">Free help</a>
-
-            <div className="authrow">
-              {!ready && supabase ? (
-                <span className="pill">Loading account…</span>
-              ) : session ? (
-                <>
-                  <span className="pill">Account active</span>
-                  <button
-                    className="btn ghost"
-                    onClick={signOut}
-                  >
-                    Sign out
-                  </button>
-                </>
-              ) : supabase ? (
-                <button
-                  className="btn secondary"
-                  onClick={() => setAuthOpen(true)}
-                >
-                  Sign in
-                </button>
-              ) : (
-                <span className="pill">
-                  Private · On this device
-                </span>
-              )}
-            </div>
-          </nav>
+        <div className="topbar-inner">
+          <div className="topbar-heading">
+            <span className="topbar-kicker">PERSONAL FINANCE WORKSPACE</span>
+            <h2>Overview</h2>
+            <p>Your complete financial picture, in one place.</p>
+          </div>
+          <div className="topbar-actions">
+            <span className="topbar-date">Your personal dashboard</span>
+            {!ready && supabase ? (
+              <span className="pill">Loading account…</span>
+            ) : session ? (
+              <>
+                <span className="topbar-account"><i /> Account synced</span>
+                <button className="btn ghost" onClick={signOut}>Sign out</button>
+              </>
+            ) : supabase ? (
+              <button className="btn" onClick={() => setAuthOpen(true)}>Sign in</button>
+            ) : (
+              <span className="topbar-account"><i /> Private workspace</span>
+            )}
+          </div>
         </div>
       </header>
 
@@ -1035,27 +1020,25 @@ export default function BudgetApp() {
             </div>
 
             <h1>
-              Free Budget Planner to Take Control of Your{" "}
+              One clear view of your money.{" "}
               <span style={{ color: "var(--green)" }}>
-                Money Flow.
+                More confident next moves.
               </span>
             </h1>
 
             <p>
-              Take control of your finances with a free monthly
-              budget planner. Track income and expenses, organize
-              bills, plan savings goals, manage debt and understand
-              where your money goes — all in one easy-to-use
-              personal money management workspace.
+              Plan your budget, track everyday spending, build savings,
+              manage bills and understand your financial progress — all
+              in one connected money workspace.
             </p>
 
             <div className="tabs">
               <a
                 className="btn"
-                href="#planner"
+                href="#money-flow"
                 style={{ textDecoration: "none" }}
               >
-                Build my budget ↓
+                Explore the workspace ↓
               </a>
               <span className="pill">Free to use</span>
             </div>
@@ -1116,7 +1099,49 @@ export default function BudgetApp() {
           </div>
         </section>
 
-        <section className="overview-section" aria-label="Live financial overview">
+        <section className="marketing-features" id="features" aria-labelledby="features-title">
+          <div className="marketing-section-head">
+            <span className="eyebrow">One workspace. More financial clarity.</span>
+            <h2 id="features-title">Everything you need to manage your money</h2>
+            <p>Bring your monthly plan, everyday spending, savings goals and financial progress together in one organized place.</p>
+          </div>
+          <div className="marketing-feature-grid">
+            <article className="marketing-feature-card"><span className="marketing-feature-icon" aria-hidden="true">↗</span><h3>Plan your monthly budget</h3><p>Map income, essential costs and flexible spending, then see what remains available.</p></article>
+            <article className="marketing-feature-card"><span className="marketing-feature-icon" aria-hidden="true">▤</span><h3>Track everyday spending</h3><p>Record expenses, organize categories and understand where your money goes.</p></article>
+            <article className="marketing-feature-card"><span className="marketing-feature-icon" aria-hidden="true">◎</span><h3>Build savings goals</h3><p>Set targets, follow your progress and plan a realistic contribution.</p></article>
+            <article className="marketing-feature-card"><span className="marketing-feature-icon" aria-hidden="true">▣</span><h3>Stay ahead of bills</h3><p>Keep bill dates and recurring subscriptions visible so fewer details get missed.</p></article>
+            <article className="marketing-feature-card"><span className="marketing-feature-icon" aria-hidden="true">⌁</span><h3>Understand your debt</h3><p>Organize balances and payments, and explore a clearer payoff plan.</p></article>
+            <article className="marketing-feature-card"><span className="marketing-feature-icon" aria-hidden="true">▥</span><h3>Review your progress</h3><p>Use your financial overview and reports to make more informed money decisions.</p></article>
+          </div>
+        </section>
+
+        <section className="marketing-features" aria-labelledby="how-it-works-title">
+          <div className="marketing-section-head">
+            <span className="eyebrow">A simple place to start</span>
+            <h2 id="how-it-works-title">Make your money plan in three steps</h2>
+            <p>No complicated setup. Start with the information you know and improve your plan over time.</p>
+          </div>
+          <div className="marketing-steps">
+            <article className="marketing-step"><strong>1</strong><h3>Add your income</h3><p>Enter your take-home income and choose the currency you want to display.</p></article>
+            <article className="marketing-step"><strong>2</strong><h3>Organize your money</h3><p>Add monthly costs, savings and the other financial details you want to track.</p></article>
+            <article className="marketing-step"><strong>3</strong><h3>Review and adjust</h3><p>See your available balance, check your plan and make changes as life changes.</p></article>
+          </div>
+        </section>
+
+        <section className="marketing-features" aria-labelledby="privacy-title">
+          <div className="marketing-section-head">
+            <span className="eyebrow">Your information matters</span>
+            <h2 id="privacy-title">A clearer view, with control over your data</h2>
+            <p>Start without connecting a bank. Enter your figures yourself, keep a local copy in your browser, and use the account features available when you choose to sign in. Review the privacy page to understand current data handling.</p>
+          </div>
+          <a className="btn secondary" href="/privacy">Read our privacy approach</a>
+        </section>
+
+        <div className="ad-slot" aria-label="Reserved advertising placement" data-ad-ready="false">
+          Advertisement placement reserved for a future approved ad setup.
+        </div>
+
+        <section className="overview-section" id="money-flow" aria-label="Live financial overview">
           <div className="overview-heading">
             <div>
               <div className="eyebrow">YOUR MONEY AT A GLANCE</div>
@@ -1153,6 +1178,78 @@ export default function BudgetApp() {
               <strong>{money(left)}</strong>
               <div className="overview-track"><span style={{ width: `${remainingWidth}%` }} /></div>
               <small>{left >= 0 ? "Remaining after expenses & savings" : "Your plan is above income"}</small>
+            </article>
+
+            <article className="overview-card overview-savings">
+              <div className="overview-card-top"><span className="overview-icon">%</span><span>SAVINGS RATE</span></div>
+              <strong>{(savingsRate * 100).toFixed(1)}%</strong>
+              <div className="overview-track"><span style={{ width: `${Math.min(100, savingsRate * 100 / 20)}%` }} /></div>
+              <small>Compared with a 20% planning benchmark</small>
+            </article>
+
+            <article className="overview-card">
+              <div className="overview-card-top"><span className="overview-icon">◉</span><span>EMERGENCY FUND</span></div>
+              <strong>{monthlyCushion.toFixed(1)} mo</strong>
+              <div className="overview-track"><span style={{ width: `${Math.min(100, monthlyCushion / 3 * 100)}%` }} /></div>
+              <small>Of essential costs covered · 3-month starter target</small>
+            </article>
+
+            <article className="overview-card">
+              <div className="overview-card-top"><span className="overview-icon">✦</span><span>MONEY FLOW SCORE</span></div>
+              <strong>{scoreReady ? `${moneyFlowScore}/100` : "—"}</strong>
+              <div className="overview-track"><span style={{ width: `${scoreReady ? moneyFlowScore : 0}%` }} /></div>
+              <small>{scoreReady ? scoreLabel : "Add income and essentials to calculate"}</small>
+            </article>
+
+            <article className="overview-card">
+              <div className="overview-card-top"><span className="overview-icon">▦</span><span>BUDGET UTILIZATION</span></div>
+              <strong>{expenseWidth.toFixed(1)}%</strong>
+              <div className="overview-track"><span style={{ width: `${expenseWidth}%` }} /></div>
+              <small>Income allocated to planned expenses</small>
+            </article>
+          </div>
+
+          <div className="overview-insights">
+            <article className="overview-insight-panel allocation-panel">
+              <div className="overview-insight-heading">
+                <div>
+                  <span className="eyebrow">MONTHLY CASH FLOW</span>
+                  <h3>How your income is allocated</h3>
+                </div>
+                <strong>{money(nums.income)}</strong>
+              </div>
+              <div className="allocation-track" role="img" aria-label={`Expenses ${expenseWidth.toFixed(1)} percent, savings ${(savingsWidth).toFixed(1)} percent, remaining ${remainingWidth.toFixed(1)} percent`}>
+                <span className="allocation-expenses" style={{ width: `${expenseWidth}%` }} />
+                <span className="allocation-savings" style={{ width: `${savingsWidth}%` }} />
+                <span className="allocation-remaining" style={{ width: `${remainingWidth}%` }} />
+              </div>
+              <div className="allocation-legend">
+                <span><i className="legend-expenses" /> Expenses <b>{money(total)}</b></span>
+                <span><i className="legend-savings" /> Savings <b>{money(nums.savings)}</b></span>
+                <span><i className="legend-remaining" /> Available <b>{money(left)}</b></span>
+              </div>
+              <p className="overview-insight-note">Your allocation updates as you change the figures in your monthly planner.</p>
+            </article>
+
+            <article className="overview-insight-panel breakdown-panel">
+              <div className="overview-insight-heading">
+                <div>
+                  <span className="eyebrow">SPENDING BREAKDOWN</span>
+                  <h3>Where your money goes</h3>
+                </div>
+                <strong>{money(total)}</strong>
+              </div>
+              <div className="category-breakdown">
+                {fields.slice(0, 5).map(([label, key]) => (
+                  <div className="category-breakdown-row" key={key}>
+                    <div><span>{label}</span><b>{money(nums[key])}</b></div>
+                    <div className="category-breakdown-track">
+                      <span style={{ width: `${total > 0 ? Math.min(100, (nums[key] / total) * 100) : 0}%` }} />
+                    </div>
+                  </div>
+                ))}
+              </div>
+              <p className="overview-insight-note">Enter your own amounts to see a personalized breakdown. No sample transactions are used.</p>
             </article>
           </div>
         </section>
@@ -1873,15 +1970,6 @@ export default function BudgetApp() {
             </section>
           </div>
 
-          <DailyBoost />
-
-          <FinancialToolkit
-            currency={currency}
-            locale={locale}
-          />
-
-          <MoneyFaq />
-
           <aside className="sidecol">
             <section className="panel">
               <h2>Safety cushion</h2>
@@ -2029,6 +2117,16 @@ export default function BudgetApp() {
             </section>
           </aside>
         </div>
+
+          <DailyBoost />
+
+          <FinancialToolkit
+            currency={currency}
+            locale={locale}
+          />
+
+          <MoneyFaq />
+
       </main>
 
       <footer className="footer">
@@ -2075,6 +2173,6 @@ export default function BudgetApp() {
         </div>
       </footer>
       </div>
-    </>
+    </div>
   );
 }
