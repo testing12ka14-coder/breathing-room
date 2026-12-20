@@ -3738,77 +3738,105 @@ body {
 
 
 /* ACCESSIBILITY + FINANCIAL DATA CONTRAST PASS
-   Improve text legibility without changing layout, values, or chart data. */
+   Target the real dashboard selectors rendered by the current workspace. */
 .app-main {
   color: #172b43 !important;
 }
-.app-main .hero h1,
-.app-main .overview-heading h2,
-.app-main .overview-insight-heading h3,
-.app-main .money-chart-top h3,
-.app-main .money-universe-head h2 {
-  color: #14263d !important;
-  text-shadow: none !important;
-}
-.app-main .hero p,
-.app-main .overview-heading p,
-.app-main .overview-insight-note,
-.app-main .topbar-heading p,
-.app-main .topbar-date,
-.app-main .dimension-chart-head small,
-.app-main .dimension-chart-legend,
-.app-main .money-chart-legend {
-  color: #53657b !important;
-}
-.app-main .overview-card {
-  background: #ffffff !important;
-  border-color: #d7e0eb !important;
-}
-.app-main .overview-card-top {
-  color: #43566e !important;
-  font-weight: 800 !important;
-}
-.app-main .overview-card strong,
-.app-main .overview-insight-heading strong,
-.app-main .allocation-total strong,
-.app-main .allocation-bar-row b,
-.app-main .dimension-chart-head strong {
+.app-main .dashboard-welcome h1,
+.app-main .dashboard-card-heading h2 {
   color: #10243d !important;
   font-weight: 800 !important;
   text-shadow: none !important;
 }
-.app-main .overview-card small,
-.app-main .overview-insight-panel small {
-  color: #52647a !important;
-}
-.app-main .overview-insight-panel,
-.app-main .dimension-chart-head {
-  background-color: #ffffff !important;
-  border-color: #d8e1eb !important;
-}
-.app-main .money-chart-future .money-chart-period,
-.app-main .dimension-chart-status {
-  color: #40566e !important;
-}
-.app-main .money-chart-future .money-chart-foot b,
-.app-main .dimension-chart-foot b {
+.app-main .dashboard-welcome p,
+.app-main .dashboard-card-heading p,
+.app-main .dashboard-kpi-top,
+.app-main .dashboard-kpi > p,
+.app-main .dashboard-kpi-foot,
+.app-main .dashboard-card-footnote,
+.app-main .dashboard-balance-line > div > span,
+.app-main .dashboard-balance-caption,
+.app-main .dashboard-allocation-legend span,
+.app-main .dashboard-allocation-legend small,
+.app-main .dashboard-score-copy p,
+.app-main .dashboard-score-ring span,
+.app-main .dashboard-health-metrics span,
+.app-main .dashboard-spending-row > div:first-child span,
+.app-main .dashboard-spending-row > small,
+.app-main .dashboard-emergency-value span,
+.app-main .dashboard-emergency-scale,
+.app-main .dashboard-emergency-detail span {
   color: #53657b !important;
 }
-.app-main .money-chart-future .future-chart-summary > div:first-child > span,
-.app-main .money-chart-future .future-chart-summary small,
-.app-main .money-chart-future .future-chart-signal {
-  color: #c1d3e5 !important;
+.app-main .dashboard-kpi {
+  background: #ffffff !important;
+  border-color: #d3deea !important;
 }
-.app-main .money-chart-future .future-chart-summary strong {
-  color: #ffffff !important;
+.app-main .dashboard-kpi-featured {
+  background: linear-gradient(145deg, #eaf1ff 0%, #ffffff 82%) !important;
+  border-color: #b9cce6 !important;
 }
-.app-main .sidebar-section-label {
-  color: #d0dceb !important;
+.app-main .dashboard-kpi-top {
+  font-weight: 800 !important;
+  letter-spacing: .075em !important;
+}
+.app-main .dashboard-kpi > strong {
+  color: #10243d !important;
+  font-weight: 850 !important;
+  text-shadow: none !important;
+}
+.app-main .dashboard-kpi-featured > strong {
+  color: #174a85 !important;
+}
+.app-main .dashboard-kpi-foot b,
+.app-main .dashboard-allocation-legend strong,
+.app-main .dashboard-spending-row > div:first-child strong,
+.app-main .dashboard-emergency-detail strong {
+  color: #203650 !important;
+  font-weight: 800 !important;
+}
+.app-main .dashboard-card {
+  background: #ffffff !important;
+  border-color: #d3deea !important;
+}
+.app-main .dashboard-balance-line > div > strong,
+.app-main .dashboard-score-ring strong,
+.app-main .dashboard-health-metrics strong,
+.app-main .dashboard-emergency-value strong,
+.app-main .dashboard-card-total {
+  color: #10243d !important;
+  font-weight: 850 !important;
+  text-shadow: none !important;
+}
+.app-main .dashboard-positive,
+.app-main .dashboard-status-positive {
+  color: #087a55 !important;
+  font-weight: 800 !important;
+}
+.app-main .dashboard-negative,
+.app-main .dashboard-status-negative {
+  color: #b42318 !important;
+  font-weight: 850 !important;
+}
+.app-main .dashboard-score-copy > strong {
+  color: #173451 !important;
+  font-weight: 800 !important;
+}
+.app-main .dashboard-score-ring span {
+  font-weight: 700 !important;
+}
+.app-main .dashboard-allocation-legend > div,
+.app-main .dashboard-health-metrics {
+  border-color: #e0e7ef !important;
+}
+.app-main .dashboard-card-heading > a {
+  color: #174f91 !important;
+  font-weight: 800 !important;
 }
 .app-main button:focus-visible,
 .app-main a:focus-visible,
 .app-sidebar button:focus-visible,
 .app-sidebar a:focus-visible {
-  outline: 3px solid #168a75 !important;
+  outline: 3px solid #087a70 !important;
   outline-offset: 3px !important;
 }
