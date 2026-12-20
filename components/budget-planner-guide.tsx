@@ -115,6 +115,21 @@ export default function BudgetPlannerGuide() {
       </section>
 
       <section className="panel">
+        <h2>How to budget when you are paid weekly or every two weeks</h2>
+        <p>
+          Your pay schedule does not have to match your monthly bills. Start by listing each bill and its due date,
+          then map the income dates you can reasonably expect. If you are paid weekly or every two weeks, set aside
+          part of each payment for upcoming monthly costs instead of treating every payday as extra spending money.
+        </p>
+        <p>
+          A simple approach is to total essential monthly costs, divide that amount across the pay periods in your
+          month, and keep the bill money separate from day-to-day spending. Some months have an extra payday;
+          plan that money in advance for a buffer, irregular bills, savings, or debt payments. Use the
+          <a href="/"> MY MONEY FLOW planner</a> to see income, expenses, and savings together.
+        </p>
+      </section>
+
+      <section className="panel">
         <h2>Plan for irregular and unexpected costs</h2>
         <p>
           Some expenses do not arrive every month. Car maintenance, annual insurance, school costs, home repairs, and seasonal bills can make a monthly plan feel unpredictable. Estimate the yearly amount for each cost, divide it by twelve, and set aside that amount each month when possible. Keep emergency savings separate from money already assigned to predictable bills.
