@@ -3499,3 +3499,87 @@ body {
 .executive-visual-panel .money-universe{margin:0!important}
 @media(max-width:1100px){.executive-kpis{grid-template-columns:repeat(2,minmax(0,1fr))!important}.executive-visual-panel{grid-template-columns:1fr!important}}
 @media(max-width:760px){.command-header{align-items:flex-start!important;flex-direction:column!important;padding:24px 0 18px!important}.command-actions{flex-wrap:wrap!important}.executive-overview{padding:14px!important}.executive-kpis{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:8px!important}.executive-kpi{padding:12px!important;min-height:110px!important}.executive-secondary-kpis{grid-template-columns:repeat(2,minmax(0,1fr))!important;row-gap:14px!important}.executive-secondary-kpis>div{padding:3px 10px!important}.executive-secondary-kpis>div:nth-child(2){border-right:0!important}.executive-secondary-kpis>div:nth-child(3){padding-left:2px!important}.executive-analytics-grid{grid-template-columns:1fr!important}.executive-panel{padding:14px!important}}
+
+/* MY MONEY FLOW — coherent command-center dashboard */
+.dashboard-welcome{display:flex;align-items:flex-end;justify-content:space-between;gap:28px;padding:36px 0 24px}
+.dashboard-welcome-copy{min-width:0}
+.dashboard-eyebrow{display:block;color:#168b70;font-size:9px;font-weight:850;letter-spacing:.15em;text-transform:uppercase}
+.dashboard-welcome h1{margin:10px 0 7px;color:#172b45;font-size:clamp(28px,3vw,40px);font-weight:760;letter-spacing:-.055em;line-height:1.12}
+.dashboard-welcome p{margin:0;color:#748399;font-size:12px;line-height:1.7}
+.dashboard-welcome-actions{display:flex;align-items:center;gap:17px;padding-bottom:3px}
+.dashboard-primary-action{display:inline-flex;align-items:center;gap:16px;padding:12px 16px;border-radius:9px;background:#1b4268;color:#fff!important;text-decoration:none;font-size:11px;font-weight:750;box-shadow:0 5px 14px rgba(27,66,104,.13);transition:transform .2s ease,background .2s ease}
+.dashboard-primary-action:hover{transform:translateY(-2px);background:#245783}
+.dashboard-privacy{display:inline-flex;align-items:center;gap:7px;color:#7c8a9d;font-size:9px;white-space:nowrap}
+.dashboard-privacy i{width:7px;height:7px;border-radius:50%;background:#1caa7a;box-shadow:0 0 0 3px #e6f5ef}
+.dashboard-kpi-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:13px;margin:0 0 15px}
+.dashboard-kpi{min-width:0;padding:18px 18px 15px;border:1px solid #e4eaf1;border-radius:12px;background:#fff;box-shadow:0 4px 15px rgba(25,42,70,.025);transition:transform .2s ease,border-color .2s ease,box-shadow .2s ease}
+.dashboard-kpi:hover{transform:translateY(-2px);border-color:#cbd9e7;box-shadow:0 10px 24px rgba(25,42,70,.055)}
+.dashboard-kpi-featured{background:linear-gradient(145deg,#f0f5ff,#fff 78%);border-color:#dce6f5}
+.dashboard-kpi-top{display:flex;align-items:center;justify-content:space-between;gap:8px;color:#8190a3;font-size:9px;font-weight:800;letter-spacing:.07em}
+.dashboard-kpi-icon{display:grid;place-items:center;width:28px;height:28px;border-radius:8px;background:#e9f0fc;color:#315f9c;font-size:14px}
+.dashboard-kpi-icon.income-icon{background:#eaf5f0;color:#21815f}.dashboard-kpi-icon.expense-icon{background:#fff3e9;color:#c47a42}.dashboard-kpi-icon.savings-icon{background:#edf1ff;color:#536dc1}
+.dashboard-kpi>strong{display:block;margin:17px 0 6px;color:#1b2e48;font-size:clamp(20px,1.8vw,27px);font-weight:760;letter-spacing:-.045em;overflow-wrap:anywhere}
+.dashboard-kpi-featured>strong{color:#214d83}
+.dashboard-kpi>p{min-height:15px;margin:0;color:#8a97a8;font-size:9px}
+.dashboard-kpi-foot{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:16px;padding-top:11px;border-top:1px solid #edf1f5;color:#8a97a8;font-size:9px}
+.dashboard-kpi-foot b{color:#40536c;font-size:10px}
+.dashboard-status-positive{color:#168b70;font-weight:750}.dashboard-status-negative{color:#c45c62;font-weight:750}
+.dashboard-main-grid{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(290px,.85fr);gap:14px;margin-bottom:14px}
+.dashboard-lower-grid{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(290px,.85fr);gap:14px;margin-bottom:24px}
+.dashboard-card{min-width:0;padding:21px;border:1px solid #e3e9f0;border-radius:13px;background:#fff;box-shadow:0 5px 18px rgba(25,42,70,.03)}
+.dashboard-card-heading{display:flex;align-items:flex-start;justify-content:space-between;gap:16px}
+.dashboard-card-heading h2{margin:5px 0 4px;color:#1c304b;font-size:17px;font-weight:760;letter-spacing:-.035em}
+.dashboard-card-heading p{margin:0;color:#8a97a8;font-size:10px;line-height:1.6}
+.dashboard-card-heading>a{padding-top:5px;color:#315f9c;font-size:10px;font-weight:750;text-decoration:none;white-space:nowrap}
+.dashboard-card-heading>a:hover{text-decoration:underline}
+.dashboard-balance-line{display:flex;align-items:flex-end;justify-content:space-between;gap:15px;margin:24px 0 14px}
+.dashboard-balance-line>div{display:flex;flex-direction:column;gap:6px}
+.dashboard-balance-line>div>span{color:#8391a4;font-size:10px}
+.dashboard-balance-line>div>strong{color:#1b304b;font-size:clamp(25px,2.5vw,34px);letter-spacing:-.05em}
+.dashboard-balance-caption{padding-bottom:4px;color:#97a2b0;font-size:9px}
+.dashboard-positive{color:#168b70!important}.dashboard-negative{color:#c45c62!important}
+.dashboard-allocation-track{display:flex;height:13px;overflow:hidden;border-radius:20px;background:#edf1f5}
+.dashboard-allocation-track>span{display:block;height:100%;min-width:0}
+.allocation-expenses{background:#e4a16b}.allocation-savings{background:#28a47d}.allocation-available{background:#608bd2}
+.dashboard-allocation-legend{display:grid;gap:0;margin-top:16px}
+.dashboard-allocation-legend>div{display:grid;grid-template-columns:9px minmax(65px,.8fr) minmax(0,1fr) 42px;align-items:center;gap:9px;padding:10px 0;border-bottom:1px solid #f0f2f5}
+.dashboard-allocation-legend>div:last-child{border-bottom:0}
+.dashboard-allocation-legend i{width:8px;height:8px;border-radius:50%}
+.dashboard-allocation-legend span{color:#75849a;font-size:10px}
+.dashboard-allocation-legend strong{color:#2b3e58;font-size:11px;text-align:right;overflow-wrap:anywhere}
+.dashboard-allocation-legend small{color:#98a3b0;font-size:9px;text-align:right}
+.dashboard-card-footnote{margin-top:12px;padding-top:11px;border-top:1px solid #eff2f5;color:#98a3b0;font-size:9px;line-height:1.6}
+.dashboard-score-layout{display:flex;align-items:center;gap:17px;margin:25px 0 22px}
+.dashboard-score-ring{display:grid;place-items:center;flex:0 0 112px;width:112px;height:112px;border-radius:50%;position:relative}
+.dashboard-score-ring:before{content:"";position:absolute;inset:8px;border-radius:50%;background:#fff}
+.dashboard-score-ring>div{position:relative;display:flex;flex-direction:column;align-items:center;gap:2px}
+.dashboard-score-ring strong{color:#1d3652;font-size:30px;letter-spacing:-.06em}
+.dashboard-score-ring span{color:#8b98a8;font-size:9px}
+.dashboard-score-copy{min-width:0}
+.dashboard-score-copy>strong{color:#263c57;font-size:13px}
+.dashboard-score-copy p{margin:7px 0 0;color:#8a97a8;font-size:10px;line-height:1.7}
+.dashboard-health-metrics{display:grid;grid-template-columns:1fr 1fr;gap:10px;padding-top:15px;border-top:1px solid #edf1f5}
+.dashboard-health-metrics>div{display:flex;flex-direction:column;gap:6px}
+.dashboard-health-metrics span{color:#8b98a8;font-size:9px}
+.dashboard-health-metrics strong{color:#2a405b;font-size:16px;letter-spacing:-.025em}
+.dashboard-card-total{padding-top:5px;color:#263c57;font-size:13px;white-space:nowrap}
+.dashboard-spending-list{display:grid;gap:14px;margin-top:22px}
+.dashboard-spending-row>div:first-child{display:flex;justify-content:space-between;gap:12px;margin-bottom:6px}
+.dashboard-spending-row>div:first-child span{color:#718197;font-size:10px}
+.dashboard-spending-row>div:first-child strong{color:#2b3e58;font-size:10px}
+.dashboard-spending-track{height:6px;overflow:hidden;border-radius:8px;background:#edf1f5}
+.dashboard-spending-track span{display:block;height:100%;border-radius:8px;background:linear-gradient(90deg,#315f9c,#6c9bd0)}
+.dashboard-spending-row>small{display:block;margin-top:4px;color:#a0aab6;font-size:8px;text-align:right}
+.dashboard-empty-state{padding:22px 14px;border:1px dashed #dce4ed;border-radius:9px;color:#8a97a8;font-size:10px;line-height:1.7;text-align:center}
+.dashboard-shield-icon{display:grid;place-items:center;width:34px;height:34px;border-radius:10px;background:#eaf5f0;color:#21815f;font-size:18px}
+.dashboard-emergency-value{display:flex;align-items:baseline;gap:8px;margin:27px 0 12px}
+.dashboard-emergency-value strong{color:#1d3652;font-size:37px;letter-spacing:-.06em}
+.dashboard-emergency-value span{color:#8492a4;font-size:10px}
+.dashboard-emergency-track{height:8px;overflow:hidden;border-radius:10px;background:#edf1f5}
+.dashboard-emergency-track span{display:block;height:100%;border-radius:10px;background:linear-gradient(90deg,#168b70,#55b99a)}
+.dashboard-emergency-scale{display:flex;justify-content:space-between;margin-top:7px;color:#a0aab6;font-size:8px}
+.dashboard-emergency-detail{display:flex;justify-content:space-between;gap:12px;margin-top:17px;padding-bottom:11px;border-bottom:1px solid #eff2f5}
+.dashboard-emergency-detail span{color:#8190a3;font-size:9px}.dashboard-emergency-detail strong{color:#2b3e58;font-size:10px;text-align:right}
+@media(max-width:1180px){.dashboard-kpi-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.dashboard-main-grid,.dashboard-lower-grid{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:760px){.dashboard-welcome{align-items:flex-start;flex-direction:column;padding:25px 0 18px;gap:16px}.dashboard-welcome-actions{flex-wrap:wrap}.dashboard-kpi-grid{gap:9px}.dashboard-kpi{padding:14px}.dashboard-kpi>strong{font-size:20px}.dashboard-card{padding:16px}.dashboard-score-layout{gap:13px}.dashboard-score-ring{flex-basis:96px;width:96px;height:96px}.dashboard-score-ring strong{font-size:26px}}
+@media(max-width:420px){.dashboard-kpi-grid{grid-template-columns:1fr 1fr}.dashboard-kpi-top{font-size:8px}.dashboard-kpi>strong{font-size:18px}.dashboard-kpi>p{font-size:8px}.dashboard-health-metrics{grid-template-columns:1fr}.dashboard-balance-caption{display:none}}
