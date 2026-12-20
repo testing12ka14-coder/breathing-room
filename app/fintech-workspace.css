@@ -3583,3 +3583,48 @@ body {
 @media(max-width:1180px){.dashboard-kpi-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.dashboard-main-grid,.dashboard-lower-grid{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:760px){.dashboard-welcome{align-items:flex-start;flex-direction:column;padding:25px 0 18px;gap:16px}.dashboard-welcome-actions{flex-wrap:wrap}.dashboard-kpi-grid{gap:9px}.dashboard-kpi{padding:14px}.dashboard-kpi>strong{font-size:20px}.dashboard-card{padding:16px}.dashboard-score-layout{gap:13px}.dashboard-score-ring{flex-basis:96px;width:96px;height:96px}.dashboard-score-ring strong{font-size:26px}}
 @media(max-width:420px){.dashboard-kpi-grid{grid-template-columns:1fr 1fr}.dashboard-kpi-top{font-size:8px}.dashboard-kpi>strong{font-size:18px}.dashboard-kpi>p{font-size:8px}.dashboard-health-metrics{grid-template-columns:1fr}.dashboard-balance-caption{display:none}}
+
+/* FINAL DESKTOP SIDEBAR / CONTENT SEPARATION FIX */
+.workspace-layout{
+  display:grid!important;
+  grid-template-columns:252px minmax(0,1fr)!important;
+  grid-template-rows:minmax(100vh,auto)!important;
+  align-items:stretch!important;
+  width:100%!important;
+  min-width:0!important;
+}
+.workspace-layout>.app-sidebar{
+  grid-column:1!important;
+  grid-row:1!important;
+  position:sticky!important;
+  inset-block-start:0!important;
+  align-self:start!important;
+  box-sizing:border-box!important;
+  width:252px!important;
+  max-width:252px!important;
+  min-width:0!important;
+  height:100vh!important;
+  z-index:5!important;
+}
+.workspace-layout>.app-main{
+  grid-column:2!important;
+  grid-row:1!important;
+  width:auto!important;
+  min-width:0!important;
+  max-width:100%!important;
+  overflow-x:clip!important;
+}
+.workspace-layout>.app-main>.topbar,
+.workspace-layout>.app-main>main.shell{
+  min-width:0!important;
+  max-width:100%!important;
+}
+@media(min-width:761px) and (max-width:1100px){
+  .workspace-layout{grid-template-columns:220px minmax(0,1fr)!important}
+  .workspace-layout>.app-sidebar{width:220px!important;max-width:220px!important}
+}
+@media(max-width:760px){
+  .workspace-layout{display:flex!important;flex-direction:column!important;min-height:100vh!important}
+  .workspace-layout>.app-sidebar{position:relative!important;inset:auto!important;width:100%!important;max-width:none!important;height:auto!important;min-height:0!important;z-index:5!important}
+  .workspace-layout>.app-main{width:100%!important;max-width:100%!important;min-width:0!important}
+}
