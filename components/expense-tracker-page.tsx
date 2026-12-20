@@ -121,6 +121,16 @@ export default function ExpenseTrackerPage() {
         </p>
       </section>
 
+      <section className="panel">
+        <h2>Plan What to Do With Your Savings</h2>
+        <p className="sub">
+          Once you understand your spending, set a clear target for the money
+          you want to put aside. Use the{" "}
+          <a href="/savings-goal-calculator">free savings goal calculator</a>
+          {" "}to estimate how much to save each month and track your progress.
+        </p>
+      </section>
+
       <p className="sub">
         <a href="/">Back to MY MONEY FLOW Budget Planner</a>
       </p>
