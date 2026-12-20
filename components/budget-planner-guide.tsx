@@ -110,7 +110,18 @@ export default function BudgetPlannerGuide() {
           <li><a href="/50-30-20-budget-calculator">50/30/20 budget calculator</a> — compare needs, wants, and savings against your income.</li>
           <li><a href="/savings-goal-calculator">Savings goal calculator</a> — set targets and track progress.</li>
           <li><a href="/debt-payoff-calculator">Debt payoff calculator</a> — estimate a repayment timeline from your balance, APR, and payment.</li>
+          <li><a href="/emergency-fund-calculator">Emergency fund calculator</a> — estimate a savings buffer from essential monthly costs.</li>
         </ul>
+      </section>
+
+      <section className="panel">
+        <h2>Plan for irregular and unexpected costs</h2>
+        <p>
+          Some expenses do not arrive every month. Car maintenance, annual insurance, school costs, home repairs, and seasonal bills can make a monthly plan feel unpredictable. Estimate the yearly amount for each cost, divide it by twelve, and set aside that amount each month when possible. Keep emergency savings separate from money already assigned to predictable bills.
+        </p>
+        <p>
+          If you are building a cash buffer, use the <a href="/emergency-fund-calculator">emergency fund calculator</a> to estimate a target based on essential expenses. Start with a manageable milestone and adjust it as your income and responsibilities change.
+        </p>
       </section>
 
       <section className="panel">
