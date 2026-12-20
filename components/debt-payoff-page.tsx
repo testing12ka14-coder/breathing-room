@@ -106,6 +106,11 @@ export default function DebtPayoffPage() {
           <a href="/">MY MONEY FLOW budget planner</a> to organize income,
           expenses, savings, and debt payments.
         </p>
+        <p className="sub">
+          If you are also building savings while repaying debt, use the{" "}
+          <a href="/savings-goal-calculator">savings goal calculator</a>
+          {" "}to estimate a realistic monthly savings contribution.
+        </p>
       </section>
 
       <section className="panel">
