@@ -49,6 +49,16 @@ export default function AllToolsPanel({ currency, locale }: { currency: string; 
   const current = tools.find((tool) => tool.id === active);
 
   useEffect(() => {
+    const openToolFromHash = () => {
+      const match = window.location.hash.match(/^#mff-tool-(fifty-twenty|emergency-fund|net-worth|yearly-overview|income-tracker|goal-forecast)$/);
+      if (match) setActive(match[1]);
+    };
+    openToolFromHash();
+    window.addEventListener("hashchange", openToolFromHash);
+    return () => window.removeEventListener("hashchange", openToolFromHash);
+  }, []);
+
+  useEffect(() => {
     if (!active) return;
     const frame = window.requestAnimationFrame(() => {
       document.getElementById("tool-workbench")?.scrollIntoView({
