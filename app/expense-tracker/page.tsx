@@ -7,7 +7,7 @@ const siteUrl = (
 ).replace(/\/$/, "");
 
 export const metadata: Metadata = {
-  title: "Free Expense Tracker | Track Spending by Category | MY MONEY FLOW",
+  title: "Free Expense Tracker | MY MONEY FLOW",
   description:
     "Track daily expenses with a free expense tracker. Record purchases manually, organize spending by category, and review monthly totals with MY MONEY FLOW.",
   alternates: {
