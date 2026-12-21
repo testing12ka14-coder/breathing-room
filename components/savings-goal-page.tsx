@@ -21,7 +21,10 @@ function SavingsQuickCalculator({ currency, locale }: { currency: string; locale
   const months = Math.min(1200, Math.floor(readAmount(monthsInput)));
   const hasTarget = target > 0;
   const remaining = Math.max(0, target - saved);
-  // Round up to the next cent so repeated monthly deposits do not undershoot the target.\n  const monthlyRequired = remaining > 0 && months > 0\n    ? Math.ceil((remaining / months) * 100) / 100\n    : null;
+  // Round up to the next cent so repeated monthly deposits do not undershoot the target.
+  const monthlyRequired = remaining > 0 && months > 0
+    ? Math.ceil((remaining / months) * 100) / 100
+    : null;
   const monthsToGoal = remaining === 0 ? 0 : monthly > 0 ? Math.ceil(remaining / monthly) : null;
 
   return (
@@ -91,15 +94,19 @@ export default function SavingsGoalPage() {
   const [locale, setLocale] = useState("en-US");
 
   useEffect(() => {
-    const savedCurrency = localStorage.getItem("br-currency");
-    const savedLocale = localStorage.getItem("br-locale");
+    try {
+      const savedCurrency = localStorage.getItem("br-currency");
+      const savedLocale = localStorage.getItem("br-locale");
 
-    if (savedCurrency && isSupportedCurrency(savedCurrency)) {
-      setCurrency(savedCurrency);
-    }
+      if (savedCurrency && isSupportedCurrency(savedCurrency)) {
+        setCurrency(savedCurrency);
+      }
 
-    if (savedLocale) {
-      setLocale(savedLocale);
+      if (savedLocale) {
+        setLocale(savedLocale);
+      }
+    } catch {
+      // Keep default display settings when browser storage is unavailable.
     }
   }, []);
 
