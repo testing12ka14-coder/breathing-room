@@ -62,10 +62,12 @@ export default function Privacy() {
       <h2>3. Optional account and cloud storage</h2>
       <p>
         If account features are enabled and you choose to sign
-        in, your email address and budget information that you
-        choose to save may be processed through Supabase for
-        authentication and cloud storage. Access is intended to
-        be restricted to the account that owns the saved budget.
+        in, your email address and supported budget and financial
+        toolkit information may be processed through Supabase for
+        authentication and cloud storage. This can include toolkit
+        records such as savings goals, bills, debts, spending entries,
+        and subscriptions that you choose to save or sync. Access is
+        intended to be restricted to the account that owns the data.
       </p>
 
       <h2>4. Currency and financial information</h2>
