@@ -6,25 +6,35 @@ const siteUrl = (
 ).replace(/\/$/, "");
 
 export const metadata: Metadata = {
-  title: "Free Monthly Budget Planner & Guide | MY MONEY FLOW",
+  title: "Free Budget Planner & Monthly Budget Calculator | MY MONEY FLOW",
   description:
-    "Plan monthly income, bills, expenses, debt payments and savings with this free budget planner guide from MY MONEY FLOW.",
+    "Use this free monthly budget planner and calculator to plan take-home income, expenses, bills, debt payments and savings. Estimate your cash flow with MY MONEY FLOW.",
+  keywords: [
+    "budget planner",
+    "monthly budget planner",
+    "budget calculator",
+    "monthly budget calculator",
+    "free budget planner",
+    "personal budget planner",
+    "how to make a monthly budget",
+    "budget planning tool",
+  ],
   alternates: {
     canonical: `${siteUrl}/budget-planner`,
   },
   openGraph: {
-    title: "Free Monthly Budget Planner | MY MONEY FLOW",
+    title: "Free Budget Planner & Monthly Budget Calculator | MY MONEY FLOW",
     description:
-      "Plan monthly income, expenses, bills, debt payments, and savings with practical budgeting guidance and free money tools.",
+      "Plan monthly income, expenses, bills, debt payments, and savings. Calculate your remaining cash flow with the free MY MONEY FLOW budget planner.",
     url: `${siteUrl}/budget-planner`,
     siteName: "MY MONEY FLOW",
     type: "website",
   },
   twitter: {
     card: "summary",
-    title: "Free Budget Planner | MY MONEY FLOW",
+    title: "Free Monthly Budget Planner & Calculator | MY MONEY FLOW",
     description:
-      "Build a practical monthly budget and organize your money with free planning tools.",
+      "Plan your monthly income, expenses, and savings with a free budget planner and monthly budget calculator.",
   },
 };
 
@@ -62,6 +72,14 @@ const faqSchema = {
       acceptedAnswer: {
         "@type": "Answer",
         text: "Review essential costs first, check for expenses you can reduce or pause, and make sure required payments are included. If you cannot meet essential bills or debt payments, consider contacting a reputable local support or debt-advice service.",
+      },
+    },
+    {
+      "@type": "Question",
+      name: "How do I calculate my monthly budget?",
+      acceptedAnswer: {
+        "@type": "Answer",
+        text: "Start with monthly take-home income, subtract planned expenses and savings, and review the amount left. Include regular bills, everyday spending, debt minimums, and monthly portions of irregular costs.",
       },
     },
     {
