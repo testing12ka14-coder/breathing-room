@@ -6,25 +6,25 @@ const siteUrl = (
 ).replace(/\/$/, "");
 
 export const metadata: Metadata = {
-  title: "Free Monthly Budget Planner & Guide | MY MONEY FLOW",
+  title: "Free Budget Planner & Monthly Budget Calculator | MY MONEY FLOW",
   description:
-    "Plan monthly income, bills, expenses, debt payments and savings with this free budget planner guide from MY MONEY FLOW.",
-  alternates: {
+    "Use this free monthly budget planner and calculator to plan take-home income, expenses, bills, debt payments and savings. Estimate your cash flow with MY MONEY FLOW.",
+  keywords: [\n    "budget planner",\n    "monthly budget planner",\n    "budget calculator",\n    "monthly budget calculator",\n    "free budget planner",\n    "personal budget planner",\n    "how to make a monthly budget",\n    "budget planning tool",\n  ],\n  alternates: {
     canonical: `${siteUrl}/budget-planner`,
   },
   openGraph: {
-    title: "Free Monthly Budget Planner | MY MONEY FLOW",
+    title: "Free Budget Planner & Monthly Budget Calculator | MY MONEY FLOW",
     description:
-      "Plan monthly income, expenses, bills, debt payments, and savings with practical budgeting guidance and free money tools.",
+      "Plan monthly income, expenses, bills, debt payments, and savings. Calculate your remaining cash flow with the free MY MONEY FLOW budget planner.",
     url: `${siteUrl}/budget-planner`,
     siteName: "MY MONEY FLOW",
     type: "website",
   },
   twitter: {
     card: "summary",
-    title: "Free Budget Planner | MY MONEY FLOW",
+    title: "Free Monthly Budget Planner & Calculator | MY MONEY FLOW",
     description:
-      "Build a practical monthly budget and organize your money with free planning tools.",
+      "Plan your monthly income, expenses, and savings with a free budget planner and monthly budget calculator.",
   },
 };
 
