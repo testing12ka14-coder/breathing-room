@@ -4,7 +4,7 @@
 import { useCallback, useEffect, useMemo, useState } from "react";
 import { supabase } from "./supabase";
 import { useAuth } from "./auth-provider";
-import FinancialToolkit from "./financial-toolkit";
+import FinancialToolkit, { sanitizeToolkitBackup } from "./financial-toolkit";
 import AllToolsPanel from "./all-tools-panel";
 import DailyBoost from "./daily-boost";
 import MoneyFaq from "./money-faq";
@@ -589,6 +589,10 @@ export default function BudgetApp() {
       } else if (rawToolkit !== null && rawToolkit !== undefined) {
         throw new Error("Invalid toolkit data");
       }
+      // Validate every restored toolkit record before writing it to local storage
+      // or Supabase; malformed entries are discarded using the same rules as
+      // normal toolkit backup restore.
+      restoredToolkit = sanitizeToolkitBackup(restoredToolkit);
 
       const allowed = [
         "br-budget",
