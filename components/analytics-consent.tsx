@@ -29,6 +29,12 @@ export function AnalyticsConsent() {
     setReady(true);
   }, []);
 
+  useEffect(() => {
+    if (choice === "denied" && typeof window.gtag === "function") {
+      window.gtag("consent", "update", { analytics_storage: "denied" });
+    }
+  }, [choice]);
+
   function choose(next: "granted" | "denied") {
     try {
       window.localStorage.setItem(consentKey, next);
@@ -43,6 +49,7 @@ export function AnalyticsConsent() {
     window.gtag = function (...args: unknown[]) {
       window.dataLayer.push(args);
     };
+    window.gtag("consent", "update", { analytics_storage: "granted" });
     window.gtag("js", new Date());
     window.gtag("config", measurementId);
   }
