@@ -4,7 +4,7 @@
 import { useCallback, useEffect, useMemo, useState } from "react";
 import { supabase } from "./supabase";
 import { useAuth } from "./auth-provider";
-import FinancialToolkit from "./financial-toolkit";
+import FinancialToolkit, { sanitizeToolkitBackup } from "./financial-toolkit";
 import AllToolsPanel from "./all-tools-panel";
 import DailyBoost from "./daily-boost";
 import MoneyFaq from "./money-faq";
@@ -477,7 +477,7 @@ export default function BudgetApp() {
       document.body.appendChild(link);
       link.click();
       link.remove();
-      URL.revokeObjectURL(url);
+      window.setTimeout(() => URL.revokeObjectURL(url), 1000);
 
       setToast(
         "Your full browser-data backup has been downloaded. Keep it private."
@@ -491,6 +491,10 @@ export default function BudgetApp() {
 
   const restoreFullBackup = async (file?: File) => {
     if (!file) return;
+    if (file.size > 10 * 1024 * 1024) {
+      setToast("This backup is larger than 10 MB. Choose a smaller MY MONEY FLOW backup.");
+      return;
+    }
 
     let previousLocal: Record<string, string | null> = {};
     let localWritten = false;
@@ -554,10 +558,16 @@ export default function BudgetApp() {
         .filter((item): item is HistoryItem =>
           !!item &&
           typeof item === "object" &&
+          !Array.isArray(item) &&
           typeof item.label === "string" &&
+          item.label.trim().length > 0 &&
+          item.label.length <= 80 &&
           typeof item.date === "string" &&
+          item.date.length <= 40 &&
           typeof item.left === "number" &&
-          Number.isFinite(item.left)
+          Number.isFinite(item.left) &&
+          item.left >= 0 &&
+          item.left <= 999999999
         )
         .slice(0, 8);
 
@@ -585,6 +595,10 @@ export default function BudgetApp() {
       } else if (rawToolkit !== null && rawToolkit !== undefined) {
         throw new Error("Invalid toolkit data");
       }
+      // Validate every restored toolkit record before writing it to local storage
+      // or Supabase; malformed entries are discarded using the same rules as
+      // normal toolkit backup restore.
+      restoredToolkit = sanitizeToolkitBackup(restoredToolkit);
 
       const allowed = [
         "br-budget",
@@ -621,7 +635,8 @@ export default function BudgetApp() {
         "br-history": JSON.stringify(restoredHistory),
         "br-toolkit-v1": JSON.stringify(restoredToolkit),
         "br-daily-boost-favorite-v1":
-          typeof data["br-daily-boost-favorite-v1"] === "string"
+          typeof data["br-daily-boost-favorite-v1"] === "string" &&
+          data["br-daily-boost-favorite-v1"].length <= 300
             ? data["br-daily-boost-favorite-v1"]
             : null,
         "br-currency": restoredCurrency,

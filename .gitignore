@@ -1,7 +1,10 @@
 node_modules
 .next
-.env.local
-.env
 .vercel
+
+# Environment files can contain private credentials. Keep the documented
+# example template tracked, but ignore every real local environment file.
+.env*
+!.env.example
 
 *.tsbuildinfo
