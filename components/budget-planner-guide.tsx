@@ -156,6 +156,44 @@ export default function BudgetPlannerGuide() {
         </p>
       </section>
 
+      <section className="panel" aria-labelledby="regional-budget-resources">
+        <h2 id="regional-budget-resources">Budgeting Resources for the United States and United Kingdom</h2>
+        <p>
+          Budget categories and support options vary by country. If you live in the
+          United States, the Consumer Financial Protection Bureau (CFPB) provides
+          free worksheets for building a cash-flow budget and keeping track of bill
+          due dates. These can help you plan around the timing of paydays and bills.
+        </p>
+        <ul>
+          <li>
+            <a href="https://www.consumerfinance.gov/consumer-tools/budgeting/" target="_blank" rel="noopener noreferrer">
+              CFPB budgeting tools and worksheets (United States)
+            </a>
+            — official resources for tracking income, expenses, cash flow, and bills.
+          </li>
+        </ul>
+        <p>
+          If you live in the United Kingdom, MoneyHelper provides a free budget
+          planner and guidance that can help you list income and outgoings. UK
+          household budgets may include costs such as Council Tax, energy bills,
+          and public transport, depending on where you live.
+        </p>
+        <ul>
+          <li>
+            <a href="https://www.moneyhelper.org.uk/en/everyday-money/budgeting/budget-planner" target="_blank" rel="noopener noreferrer">
+              MoneyHelper Budget Planner (United Kingdom)
+            </a>
+            — a free official guidance service backed by the Money and Pensions Service.
+          </li>
+        </ul>
+        <p>
+          MY MONEY FLOW is an independent manual-entry planning tool, not a
+          government service and not a replacement for country-specific tax,
+          benefits, debt, or financial advice. Use the currency selector for
+          display; it does not convert exchange rates or calculate local taxes.
+        </p>
+      </section>
+
       <section className="panel">
         <h2>Frequently Asked Questions</h2>
         <h3>Is this budget planner free?</h3>
