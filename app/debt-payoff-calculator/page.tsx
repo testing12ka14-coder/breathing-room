@@ -8,7 +8,7 @@ const siteUrl = (
 export const metadata: Metadata = {
   title: "Free Debt Payoff Calculator & Debt Planner | MY MONEY FLOW",
   description:
-    "Use this free debt payoff calculator to estimate your debt-free date from your balance, APR, and monthly payment. Track debts and build a practical repayment plan with MY MONEY FLOW.",
+    "Estimate your debt-free date with this free debt payoff calculator. Enter your balance, APR and monthly payment to plan repayments.",
   keywords: [
     "debt payoff calculator",
     "debt repayment calculator",
