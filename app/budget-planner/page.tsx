@@ -8,7 +8,7 @@ const siteUrl = (
 export const metadata: Metadata = {
   title: "Free Monthly Budget Planner & Guide | MY MONEY FLOW",
   description:
-    "Use this free monthly budget planner guide to organize take-home income, bills, everyday expenses, debt payments, and savings. Build a practical budget with MY MONEY FLOW.",
+    "Plan monthly income, bills, expenses, debt payments and savings with this free budget planner guide from MY MONEY FLOW.",
   alternates: {
     canonical: `${siteUrl}/budget-planner`,
   },

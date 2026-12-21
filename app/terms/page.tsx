@@ -1,3 +1,14 @@
+import type { Metadata } from "next";
+
+const siteUrl = (process.env.NEXT_PUBLIC_SITE_URL || "https://m-money-flow.vercel.app").replace(/\/$/, "");
+
+export const metadata: Metadata = {
+  title: "Terms of Use | MY MONEY FLOW",
+  description: "Review the terms for using MY MONEY FLOW budgeting calculators, financial organization tools, and educational information.",
+  alternates: { canonical: `${siteUrl}/terms` },
+  robots: { index: true, follow: true },
+};
+
 
 const contact = process.env.NEXT_PUBLIC_CONTACT_EMAIL;
 

@@ -6,7 +6,7 @@ const siteUrl = (
 ).replace(/\/$/, "");
 
 export const metadata: Metadata = {
-  title: "Free Debt Payoff Calculator | Estimate Your Debt-Free Date | MY MONEY FLOW",
+  title: "Free Debt Payoff Calculator | MY MONEY FLOW",
   description:
     "Use the free debt payoff calculator from MY MONEY FLOW to estimate how many months it may take to repay a debt using your balance, APR, and monthly payment.",
   alternates: {
