@@ -69,8 +69,10 @@ function SavingsQuickCalculator({ currency, locale }: { currency: string; locale
               : "Enter a target timeframe to estimate the monthly amount needed."}
         </p>
         <p className="notice">
-          {remaining === 0
-            ? "Choose another target to plan your next milestone."
+          {!hasTarget
+            ? "Enter a savings target to estimate your timeline."
+            : remaining === 0
+              ? "Choose another target to plan your next milestone."
             : monthsToGoal !== null
               ? `At ${formatCurrency(monthly, currency, locale)} per month, your goal may take about ${monthsToGoal} month${monthsToGoal === 1 ? "" : "s"}.`
               : "Enter a planned monthly savings amount to estimate your timeline."}
