@@ -10,10 +10,6 @@ on:
 permissions:
   contents: read
 
-concurrency:
-  group: quality-${{ github.workflow }}-${{ github.ref }}
-  cancel-in-progress: true
-
 jobs:
   validate:
     name: TypeScript and production build
@@ -29,7 +25,6 @@ jobs:
           node-version: 20
           cache: npm
 
-      # The committed lockfile does not fully match package.json yet.
       - name: Install dependencies
         run: npm install --no-audit --no-fund
 
