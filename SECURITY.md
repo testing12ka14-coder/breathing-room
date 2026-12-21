@@ -23,8 +23,10 @@ session tokens, API keys, or other secrets.
   vulnerability auditing (moderate and above), a production response/header
   smoke test, and CodeQL analysis.
 - Dependabot checks npm and GitHub Actions dependencies weekly.
-- Imported backup files are size-limited and toolkit records are validated
-  before they are written to browser storage or synced.
+- Imported backup files are size-limited; toolkit records are validated and
+  rebuilt from explicit field allowlists before browser storage or cloud sync.
+- Full-backup history and saved-quote fields have length and numeric bounds; only
+  the app's expected storage keys are restored.
 
 ## Required Supabase production checklist
 
