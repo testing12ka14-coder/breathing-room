@@ -6,7 +6,7 @@ const siteUrl = (
 ).replace(/\/$/, "");
 
 export const metadata: Metadata = {
-  title: "50/30/20 Budget Calculator | Free Monthly Budget Rule | MY MONEY FLOW",
+  title: "50/30/20 Budget Calculator | MY MONEY FLOW",
   description:
     "Use this free 50/30/20 budget calculator to divide monthly take-home income into needs, wants, and savings or extra debt payments.",
   alternates: {
