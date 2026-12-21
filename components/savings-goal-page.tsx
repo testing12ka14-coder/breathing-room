@@ -19,6 +19,7 @@ function SavingsQuickCalculator({ currency, locale }: { currency: string; locale
   const saved = Math.min(readAmount(savedInput), target);
   const monthly = readAmount(monthlyInput);
   const months = Math.min(1200, Math.floor(readAmount(monthsInput)));
+  const hasTarget = target > 0;
   const remaining = Math.max(0, target - saved);
   const monthlyRequired = remaining > 0 && months > 0 ? remaining / months : null;
   const monthsToGoal = remaining === 0 ? 0 : monthly > 0 ? Math.ceil(remaining / monthly) : null;
@@ -59,8 +60,10 @@ function SavingsQuickCalculator({ currency, locale }: { currency: string; locale
           Remaining to save: {formatCurrency(remaining, currency, locale)}
         </p>
         <p className="notice">
-          {remaining === 0
-            ? "You have reached this savings target."
+          {!hasTarget
+            ? "Enter a savings target to calculate your plan."
+            : remaining === 0
+              ? "You have reached this savings target."
             : monthlyRequired !== null
               ? `To reach your target in ${months} month${months === 1 ? "" : "s"}, aim to save about ${formatCurrency(monthlyRequired, currency, locale)} per month.`
               : "Enter a target timeframe to estimate the monthly amount needed."}
