@@ -21,7 +21,7 @@ function SavingsQuickCalculator({ currency, locale }: { currency: string; locale
   const months = Math.min(1200, Math.floor(readAmount(monthsInput)));
   const hasTarget = target > 0;
   const remaining = Math.max(0, target - saved);
-  const monthlyRequired = remaining > 0 && months > 0 ? remaining / months : null;
+  // Round up to the next cent so repeated monthly deposits do not undershoot the target.\n  const monthlyRequired = remaining > 0 && months > 0\n    ? Math.ceil((remaining / months) * 100) / 100\n    : null;
   const monthsToGoal = remaining === 0 ? 0 : monthly > 0 ? Math.ceil(remaining / monthly) : null;
 
   return (
