@@ -1,3 +1,14 @@
+import type { Metadata } from "next";
+
+const siteUrl = (process.env.NEXT_PUBLIC_SITE_URL || "https://m-money-flow.vercel.app").replace(/\/$/, "");
+
+export const metadata: Metadata = {
+  title: "Privacy Policy | MY MONEY FLOW",
+  description: "Read how MY MONEY FLOW handles browser-stored budget data, optional accounts, backups, and privacy choices.",
+  alternates: { canonical: `${siteUrl}/privacy` },
+  robots: { index: true, follow: true },
+};
+
 
 const contact = process.env.NEXT_PUBLIC_CONTACT_EMAIL;
 
