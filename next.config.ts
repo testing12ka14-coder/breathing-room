@@ -21,9 +21,10 @@ const securityHeaders = [
       "form-action 'self'",
       // Next.js requires inline bootstrap/style output; unsafe-eval is intentionally absent.
       "script-src 'self' 'unsafe-inline'",
-      "style-src 'self' 'unsafe-inline'",
+      // The stylesheet imports DM Sans and Manrope from Google Fonts.
+      "style-src 'self' 'unsafe-inline' https://fonts.googleapis.com",
       "img-src 'self' data: blob: https:",
-      "font-src 'self' data:",
+      "font-src 'self' data: https://fonts.gstatic.com",
       "connect-src 'self' https://*.supabase.co wss://*.supabase.co",
       "media-src 'self' blob:",
       "worker-src 'self' blob:",
