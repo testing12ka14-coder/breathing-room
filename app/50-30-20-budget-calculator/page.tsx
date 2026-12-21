@@ -9,7 +9,16 @@ export const metadata: Metadata = {
   title: "Free 50/30/20 Budget Calculator & Budget Planner | MY MONEY FLOW",
   description:
     "Use this free 50/30/20 budget calculator to plan a monthly budget. Divide take-home income into needs, wants, and savings or extra debt payments.",
-  keywords: [\n    "50/30/20 budget calculator",\n    "50 30 20 calculator",\n    "budget calculator",\n    "monthly budget calculator",\n    "50/30/20 budget rule",\n    "budget planner",\n    "needs wants savings calculator",\n  ],\n  alternates: {
+  keywords: [
+    "50/30/20 budget calculator",
+    "50 30 20 calculator",
+    "budget calculator",
+    "monthly budget calculator",
+    "50/30/20 budget rule",
+    "budget planner",
+    "needs wants savings calculator",
+  ],
+  alternates: {
     canonical: `${siteUrl}/50-30-20-budget-calculator`,
   },
   openGraph: {
