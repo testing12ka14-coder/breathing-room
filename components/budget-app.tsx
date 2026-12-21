@@ -933,8 +933,7 @@ export default function BudgetApp() {
     <div className="workspace-layout">
       <aside className="app-sidebar" aria-label="Workspace navigation">
         <a className="sidebar-brand" href="#top" aria-label="MY MONEY FLOW dashboard home">
-          <span className="brandmark" aria-hidden="true"><svg viewBox="0 0 52 52" role="img" focusable="false"><defs><linearGradient id="mffFlowMark" x1="5" y1="4" x2="47" y2="48" gradientUnits="userSpaceOnUse"><stop stopColor="#E0FF91"/><stop offset=".52" stopColor="#42DDAF"/><stop offset="1" stopColor="#58C9E4"/></linearGradient><linearGradient id="mffFlowCore" x1="12" y1="13" x2="42" y2="39" gradientUnits="userSpaceOnUse"><stop stopColor="#173E42"/><stop offset="1" stopColor="#0D293A"/></linearGradient></defs><rect x="1.5" y="1.5" width="49" height="49" rx="16" fill="url(#mffFlowMark)"/><path d="M9 14.5a5.5 5.5 0 0 1 5.5-5.5h23A5.5 5.5 0 0 1 43 14.5v23a5.5 5.5 0 0 1-5.5 5.5h-23A5.5 5.5 0 0 1 9 37.5v-23Z" fill="url(#mffFlowCore)"/><path d="M14 34.5V20.2c0-2.2 2.7-3.1 4-1.3l7.7 10.2 7.8-10.2c1.3-1.8 4-0.9 4 1.3v14.3" fill="none" stroke="url(#mffFlowMark)" strokeWidth="4.1" strokeLinecap="round" strokeLinejoin="round"/><path d="M33.5 12.7h6.2v6.2" fill="none" stroke="#DFFF91" strokeWidth="2.3" strokeLinecap="round" strokeLinejoin="round"/><path d="m39.5 13-7.1 7.1" fill="none" stroke="#DFFF91" strokeWidth="2.3" strokeLinecap="round"/></svg></span>
-          <span>MY MONEY FLOW</span>
+          <img src="https://mymoneyflowblog.wordpress.com/wp-content/uploads/2026/12/my-money-flow-brand.webp" alt="MY MONEY FLOW — Plan, Save, Grow" style={{ display: "block", width: "100%", maxWidth: 210, height: "auto", borderRadius: 8 }} />
         </a>
 
         <div className="sidebar-section-label">WORKSPACE</div>
