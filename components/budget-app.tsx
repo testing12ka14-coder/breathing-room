@@ -558,10 +558,16 @@ export default function BudgetApp() {
         .filter((item): item is HistoryItem =>
           !!item &&
           typeof item === "object" &&
+          !Array.isArray(item) &&
           typeof item.label === "string" &&
+          item.label.trim().length > 0 &&
+          item.label.length <= 80 &&
           typeof item.date === "string" &&
+          item.date.length <= 40 &&
           typeof item.left === "number" &&
-          Number.isFinite(item.left)
+          Number.isFinite(item.left) &&
+          item.left >= 0 &&
+          item.left <= 999999999
         )
         .slice(0, 8);
 
@@ -629,7 +635,8 @@ export default function BudgetApp() {
         "br-history": JSON.stringify(restoredHistory),
         "br-toolkit-v1": JSON.stringify(restoredToolkit),
         "br-daily-boost-favorite-v1":
-          typeof data["br-daily-boost-favorite-v1"] === "string"
+          typeof data["br-daily-boost-favorite-v1"] === "string" &&
+          data["br-daily-boost-favorite-v1"].length <= 300
             ? data["br-daily-boost-favorite-v1"]
             : null,
         "br-currency": restoredCurrency,
