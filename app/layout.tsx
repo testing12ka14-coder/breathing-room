@@ -73,9 +73,11 @@ export const metadata: Metadata = {
     description:
       "Plan monthly income and expenses, track spending, and set savings goals with free MY MONEY FLOW tools.",
     type: "website",
+    images: [{ url: "https://mymoneyflowblog.wordpress.com/wp-content/uploads/2026/12/my-money-flow-logo-lockup.jpg", alt: "MY MONEY FLOW logo" }],
   },
   twitter: {
-    card: "summary",
+    card: "summary_large_image",
+    images: ["https://mymoneyflowblog.wordpress.com/wp-content/uploads/2026/12/my-money-flow-logo-lockup.jpg"],
     title: "MY MONEY FLOW | Free Money Management Tools",
     description:
       "Plan better, save smarter and manage your money with free tools from MY MONEY FLOW.",
