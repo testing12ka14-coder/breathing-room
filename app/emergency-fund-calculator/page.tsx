@@ -6,7 +6,7 @@ const siteUrl = (
 ).replace(/\/$/, "");
 
 export const metadata: Metadata = {
-  title: "Emergency Fund Calculator | Estimate Your Savings Target | MY MONEY FLOW",
+  title: "Emergency Fund Calculator | MY MONEY FLOW",
   description:
     "Use this free emergency fund calculator to estimate a savings target based on essential monthly expenses, current savings, and your preferred timeline.",
   alternates: { canonical: `${siteUrl}/emergency-fund-calculator` },
