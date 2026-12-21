@@ -9,7 +9,7 @@ const siteUrl =
   );
 
 export const metadata: Metadata = {
-  title: "Free Savings Goal Calculator | Plan and Track Savings | MY MONEY FLOW",
+  title: "Savings Goal Calculator | MY MONEY FLOW",
   description:
     "Plan your savings with the free MY MONEY FLOW savings goal calculator. Set financial targets, track your progress, and organize multiple savings goals.",
   alternates: {
