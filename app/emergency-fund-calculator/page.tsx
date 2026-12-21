@@ -6,9 +6,9 @@ const siteUrl = (
 ).replace(/\/$/, "");
 
 export const metadata: Metadata = {
-  title: "Emergency Fund Calculator: How Much Should I Save? | MY MONEY FLOW",
+  title: "Emergency Fund Calculator | MY MONEY FLOW",
   description:
-    "Use this free emergency fund calculator to estimate how much to save for 1, 3, 6 or more months of essential expenses, subtract current savings and plan monthly contributions.",
+    "Estimate an emergency savings target from essential expenses, current savings and your timeline with this free emergency fund calculator.",
   keywords: [
     "emergency fund calculator",
     "emergency savings calculator",
