@@ -6,9 +6,9 @@ const siteUrl = (
 ).replace(/\/$/, "");
 
 export const metadata: Metadata = {
-  title: "Free Budget Planner & Monthly Budget Calculator | MY MONEY FLOW",
+  title: "Free Monthly Budget Planner & Calculator | MY MONEY FLOW",
   description:
-    "Use this free monthly budget planner and calculator to plan take-home income, expenses, bills, debt payments and savings. Estimate your cash flow with MY MONEY FLOW.",
+    "Plan monthly income, bills, expenses, debt and savings with this free budget planner. Estimate your cash flow and see what remains each month.",
   keywords: [
     "budget planner",
     "monthly budget planner",
