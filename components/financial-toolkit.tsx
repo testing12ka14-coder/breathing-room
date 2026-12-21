@@ -40,6 +40,13 @@ const validName = (value: unknown): value is string =>
 const validAmount = (value: unknown): value is number =>
   typeof value === "number" && Number.isFinite(value) && value >= 0 && value <= 999999999;
 
+export function sanitizeToolkitBackup(value: unknown): Store {
+  const source = value && typeof value === "object" && !Array.isArray(value)
+    ? value as Partial<Store>
+    : {};
+  return sanitizeStore(source);
+}
+
 function sanitizeStore(value: Partial<Store> | null | undefined): Store {
   const list = (input: unknown): unknown[] => Array.isArray(input) ? input.slice(0, 1000) : [];
 
