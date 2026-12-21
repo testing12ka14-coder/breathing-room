@@ -933,7 +933,7 @@ export default function BudgetApp() {
     <div className="workspace-layout">
       <aside className="app-sidebar" aria-label="Workspace navigation">
         <a className="sidebar-brand" href="#top" aria-label="MY MONEY FLOW dashboard home">
-          <img src="https://mymoneyflowblog.wordpress.com/wp-content/uploads/2026/12/my-money-flow-brand.webp" alt="MY MONEY FLOW — Plan, Save, Grow" style={{ display: "block", width: "100%", maxWidth: 210, height: "auto", borderRadius: 8 }} />
+          <img src="https://mymoneyflowblog.wordpress.com/wp-content/uploads/2026/12/my-money-flow-logo-lockup.jpg" alt="MY MONEY FLOW — Plan, Save, Grow" style={{ display: "block", width: "100%", maxWidth: 210, height: "auto", borderRadius: 8 }} />
         </a>
 
         <div className="sidebar-section-label">WORKSPACE</div>
