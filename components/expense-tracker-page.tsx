@@ -104,6 +104,10 @@ export default function ExpenseTrackerPage() {
             {" "}— estimate a starting split for needs, wants, and savings or
             extra debt payments.
           </li>
+          <li>
+            <a href="/emergency-fund-calculator">Emergency fund calculator</a> —
+            estimate a savings buffer for unexpected costs.
+          </li>
         </ul>
       </section>
 

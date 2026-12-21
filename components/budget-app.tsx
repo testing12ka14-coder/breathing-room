@@ -997,8 +997,8 @@ export default function BudgetApp() {
         <section className="dashboard-welcome" aria-label="Dashboard introduction">
           <div className="dashboard-welcome-copy">
             <span className="dashboard-eyebrow">MY MONEY FLOW / OVERVIEW</span>
-            <h1>Your financial command center</h1>
-            <p>One clear view of your monthly plan, cash flow and financial progress.</p>
+            <h1>Free Monthly Budget Planner</h1>
+            <p>Plan your income, organize monthly expenses, track savings, and see your available balance in one place.</p>
           </div>
           <div className="dashboard-welcome-actions">
             <a className="dashboard-primary-action" href="#planner">Edit monthly plan <span aria-hidden="true">↗</span></a>

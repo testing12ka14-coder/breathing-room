@@ -36,9 +36,9 @@ const siteStructuredData = {
 };
 
 export const metadata: Metadata = {
-  title: "MY MONEY FLOW | Free Budget Planner, Expense Tracker & Savings Tools",
+  title: "Free Monthly Budget Planner & Expense Tracker | MY MONEY FLOW",
   description:
-    "Take control of your money with MY MONEY FLOW. Plan monthly budgets, track expenses and bills, set savings goals, and manage debt with free financial planning tools.",
+    "Create a monthly budget, track everyday expenses, plan savings, and estimate debt payments with MY MONEY FLOW’s free online money management tools.",
   metadataBase: new URL(
     process.env.NEXT_PUBLIC_SITE_URL || "https://m-money-flow.vercel.app"
   ),
@@ -54,15 +54,18 @@ export const metadata: Metadata = {
     "bill tracker",
     "debt payoff calculator",
     "personal finance planner",
+    "monthly budget calculator",
+    "emergency fund calculator",
+    "free online budget planner",
   ],
   robots: {
     index: true,
     follow: true,
   },
   openGraph: {
-    title: "MY MONEY FLOW | Take Control of Your Money",
+    title: "Free Monthly Budget Planner | MY MONEY FLOW",
     description:
-      "Plan your budget, track expenses, manage bills, build savings and take control of your finances with MY MONEY FLOW.",
+      "Plan monthly income and expenses, track spending, and set savings goals with free MY MONEY FLOW tools.",
     type: "website",
   },
   twitter: {
