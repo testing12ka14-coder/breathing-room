@@ -4,6 +4,7 @@ import "./light-premium.css";
 import "./fintech-workspace.css";
 import "./tools-panel.css";
 import { AuthProvider } from "@/components/auth-provider";
+import { AnalyticsConsent } from "@/components/analytics-consent";
 
 const siteUrl = (
   process.env.NEXT_PUBLIC_SITE_URL || "https://m-money-flow.vercel.app"
@@ -91,6 +92,7 @@ export default function RootLayout({
           }}
         />
         <AuthProvider>{children}</AuthProvider>
+        <AnalyticsConsent />
 
       </body>
     </html>
