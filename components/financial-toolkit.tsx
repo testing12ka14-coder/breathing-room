@@ -37,6 +37,9 @@ const validDate = (value: unknown): value is string =>
 const validName = (value: unknown): value is string =>
   typeof value === "string" && value.trim().length > 0 && value.length <= 120;
 
+const validId = (value: unknown): value is string =>
+  typeof value === "string" && value.trim().length > 0 && value.length <= 80;
+
 const validAmount = (value: unknown): value is number =>
   typeof value === "number" && Number.isFinite(value) && value >= 0 && value <= 999999999;
 
@@ -52,7 +55,7 @@ function sanitizeStore(value: Partial<Store> | null | undefined): Store {
 
   const goals = list(value?.goals).filter((x): x is Goal =>
     !!x && typeof x === "object" &&
-    typeof (x as Goal).id === "string" &&
+    validId((x as Goal).id) &&
     validName((x as Goal).name) &&
     validAmount((x as Goal).target) &&
     (x as Goal).target > 0 &&
@@ -64,7 +67,7 @@ function sanitizeStore(value: Partial<Store> | null | undefined): Store {
 
   const bills = list(value?.bills).filter((x): x is Bill =>
     !!x && typeof x === "object" &&
-    typeof (x as Bill).id === "string" &&
+    validId((x as Bill).id) &&
     validName((x as Bill).name) &&
     validAmount((x as Bill).amount) &&
     (x as Bill).amount > 0 &&
@@ -74,7 +77,7 @@ function sanitizeStore(value: Partial<Store> | null | undefined): Store {
 
   const debts = list(value?.debts).filter((x): x is Debt =>
     !!x && typeof x === "object" &&
-    typeof (x as Debt).id === "string" &&
+    validId((x as Debt).id) &&
     validName((x as Debt).name) &&
     validAmount((x as Debt).balance) &&
     (x as Debt).balance > 0 &&
@@ -88,7 +91,7 @@ function sanitizeStore(value: Partial<Store> | null | undefined): Store {
 
   const transactions = list(value?.transactions).filter((x): x is Transaction =>
     !!x && typeof x === "object" &&
-    typeof (x as Transaction).id === "string" &&
+    validId((x as Transaction).id) &&
     validName((x as Transaction).name) &&
     validName((x as Transaction).category) &&
     validAmount((x as Transaction).amount) &&
@@ -98,7 +101,7 @@ function sanitizeStore(value: Partial<Store> | null | undefined): Store {
 
   const subscriptions = list(value?.subscriptions).filter((x): x is Subscription =>
     !!x && typeof x === "object" &&
-    typeof (x as Subscription).id === "string" &&
+    validId((x as Subscription).id) &&
     validName((x as Subscription).name) &&
     validAmount((x as Subscription).amount) &&
     (x as Subscription).amount > 0 &&
