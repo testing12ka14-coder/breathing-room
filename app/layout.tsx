@@ -59,6 +59,11 @@ export const metadata: Metadata = {
     "emergency fund calculator",
     "free online budget planner",
   ],
+  icons: {
+    icon: "https://mymoneyflowblog.wordpress.com/wp-content/uploads/2026/12/my-money-flow-icon.png",
+    shortcut: "https://mymoneyflowblog.wordpress.com/wp-content/uploads/2026/12/my-money-flow-icon.png",
+    apple: "https://mymoneyflowblog.wordpress.com/wp-content/uploads/2026/12/my-money-flow-icon.png",
+  },
   robots: {
     index: true,
     follow: true,
