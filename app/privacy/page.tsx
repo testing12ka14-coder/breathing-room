@@ -78,38 +78,56 @@ export default function Privacy() {
         accurate financial information.
       </p>
 
-      <h2>5. Advertising and cookies</h2>
+      <h2>5. Analytics and privacy choices</h2>
       <p>
-        MY MONEY FLOW does not currently display advertising.
-        If advertising or third-party services are introduced
-        in the future, this policy will be updated to explain
-        any relevant cookies, data use and consent choices
-        before those features are enabled.
+        If you accept analytics in the website privacy prompt, MY MONEY FLOW
+        loads Google Analytics 4 to measure website visits and interactions.
+        Google may use cookies or similar technologies and process technical
+        and usage information to provide these reports. Analytics is not
+        loaded when you reject it. You can change your choice at any time
+        using the Privacy settings control on the website. Your choice is
+        stored in this browser.
+      </p>
+      <p>
+        For more information about Google's data practices, review Google's
+        Privacy Policy at{" "}
+        <a href="https://policies.google.com/privacy" rel="noreferrer" target="_blank">
+          policies.google.com/privacy
+        </a>.
       </p>
 
-      <h2>6. Payments</h2>
+      <h2>6. Advertising and cookies</h2>
+      <p>
+        MY MONEY FLOW does not currently display advertising. If advertising
+        or additional third-party services are introduced, this policy will
+        be updated to explain relevant data use and any required privacy
+        choices before those features are enabled.
+      </p>
+
+      <h2>7. Payments</h2>
       <p>
         The current version does not collect subscription
         payments or store payment-card details. This policy
         will be updated if payment features are introduced.
       </p>
 
-      <h2>7. Your choices and data security</h2>
+      <h2>8. Your choices and data security</h2>
       <p>
         You can clear locally stored information through your
-        browser settings. Keep your device and backup files
-        secure. Do not enter bank passwords, full card numbers,
-        or other highly sensitive information into the planner.
+        browser settings. You can reject analytics or change your
+        analytics choice through Privacy settings. Keep your device
+        and backup files secure. Do not enter bank passwords, full
+        card numbers, or other highly sensitive information into the planner.
       </p>
 
-      <h2>8. Financial disclaimer</h2>
+      <h2>9. Financial disclaimer</h2>
       <p>
         MY MONEY FLOW is an organizational and budgeting tool.
         It does not provide professional financial, tax, legal,
         or investment advice.
       </p>
 
-      <h2>9. Contact</h2>
+      <h2>10. Contact</h2>
       <p>
         {contact ? (
           <a href={`mailto:${contact}`}>{contact}</a>
@@ -118,13 +136,13 @@ export default function Privacy() {
         )}
       </p>
 
-      <h2>10. Policy updates</h2>
+      <h2>11. Policy updates</h2>
       <p>
         This policy may be updated when website features,
         services, or applicable requirements change.
       </p>
 
-      <p>Last updated: December 16, 2026</p>
+      <p>Last updated: December 21, 2026</p>
     </main>
   );
 }
