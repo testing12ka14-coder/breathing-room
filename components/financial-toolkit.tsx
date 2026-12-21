@@ -31,74 +31,105 @@ const monthKey = (date: string) => date.slice(0, 7);
 const displayDate = (date: string, locale: string) =>
   validDate(date) ? new Date(`${date}T12:00:00`).toLocaleDateString(locale) : date;
 
-const validDate = (value: unknown): value is string =>
-  typeof value === "string" && /^\d{4}-\d{2}-\d{2}$/.test(value) && !Number.isNaN(Date.parse(`${value}T00:00:00`));
+const validDate = (value: unknown): value is string => {
+  if (typeof value !== "string" || !/^\d{4}-\d{2}-\d{2}$/.test(value)) return false;
+  const parsed = new Date(`${value}T00:00:00.000Z`);
+  return !Number.isNaN(parsed.getTime()) && parsed.toISOString().slice(0, 10) === value;
+};
 
 const validName = (value: unknown): value is string =>
   typeof value === "string" && value.trim().length > 0 && value.length <= 120;
 
+const validId = (value: unknown): value is string =>
+  typeof value === "string" && value.trim().length > 0 && value.length <= 80;
+
 const validAmount = (value: unknown): value is number =>
   typeof value === "number" && Number.isFinite(value) && value >= 0 && value <= 999999999;
+
+export function sanitizeToolkitBackup(value: unknown): Store {
+  const source = value && typeof value === "object" && !Array.isArray(value)
+    ? value as Partial<Store>
+    : {};
+  return sanitizeStore(source);
+}
 
 function sanitizeStore(value: Partial<Store> | null | undefined): Store {
   const list = (input: unknown): unknown[] => Array.isArray(input) ? input.slice(0, 1000) : [];
 
-  const goals = list(value?.goals).filter((x): x is Goal =>
-    !!x && typeof x === "object" &&
-    typeof (x as Goal).id === "string" &&
-    validName((x as Goal).name) &&
-    validAmount((x as Goal).target) &&
-    (x as Goal).target > 0 &&
-    validAmount((x as Goal).saved) &&
-    validAmount((x as Goal).monthly) &&
-    (x as Goal).saved <= (x as Goal).target &&
-    (!((x as Goal).deadline) || validDate((x as Goal).deadline))
-  );
+  // Rebuild every accepted record from an explicit field allowlist. This drops
+  // unexpected properties from untrusted backup/cloud JSON before it is stored.
+  const goals = list(value?.goals)
+    .filter((item): item is Goal => {
+      if (!item || typeof item !== "object" || Array.isArray(item)) return false;
+      const x = item as Goal;
+      return validId(x.id) && validName(x.name) &&
+        validAmount(x.target) && x.target > 0 &&
+        validAmount(x.saved) && validAmount(x.monthly) && x.saved <= x.target &&
+        (!x.deadline || validDate(x.deadline));
+    })
+    .map(x => ({
+      id: x.id,
+      name: x.name.trim(),
+      target: x.target,
+      saved: x.saved,
+      monthly: x.monthly,
+      deadline: validDate(x.deadline) ? x.deadline : "",
+    }));
 
-  const bills = list(value?.bills).filter((x): x is Bill =>
-    !!x && typeof x === "object" &&
-    typeof (x as Bill).id === "string" &&
-    validName((x as Bill).name) &&
-    validAmount((x as Bill).amount) &&
-    (x as Bill).amount > 0 &&
-    validDate((x as Bill).due) &&
-    typeof (x as Bill).paid === "boolean"
-  );
+  const bills = list(value?.bills)
+    .filter((item): item is Bill => {
+      if (!item || typeof item !== "object" || Array.isArray(item)) return false;
+      const x = item as Bill;
+      return validId(x.id) && validName(x.name) &&
+        validAmount(x.amount) && x.amount > 0 &&
+        validDate(x.due) && typeof x.paid === "boolean";
+    })
+    .map(x => ({ id: x.id, name: x.name.trim(), amount: x.amount, due: x.due, paid: x.paid }));
 
-  const debts = list(value?.debts).filter((x): x is Debt =>
-    !!x && typeof x === "object" &&
-    typeof (x as Debt).id === "string" &&
-    validName((x as Debt).name) &&
-    validAmount((x as Debt).balance) &&
-    (x as Debt).balance > 0 &&
-    typeof (x as Debt).apr === "number" &&
-    Number.isFinite((x as Debt).apr) &&
-    (x as Debt).apr >= 0 &&
-    (x as Debt).apr <= 100 &&
-    validAmount((x as Debt).payment) &&
-    (x as Debt).payment > 0
-  );
+  const debts = list(value?.debts)
+    .filter((item): item is Debt => {
+      if (!item || typeof item !== "object" || Array.isArray(item)) return false;
+      const x = item as Debt;
+      return validId(x.id) && validName(x.name) &&
+        validAmount(x.balance) && x.balance > 0 &&
+        typeof x.apr === "number" && Number.isFinite(x.apr) &&
+        x.apr >= 0 && x.apr <= 100 &&
+        validAmount(x.payment) && x.payment > 0;
+    })
+    .map(x => ({ id: x.id, name: x.name.trim(), balance: x.balance, apr: x.apr, payment: x.payment }));
 
-  const transactions = list(value?.transactions).filter((x): x is Transaction =>
-    !!x && typeof x === "object" &&
-    typeof (x as Transaction).id === "string" &&
-    validName((x as Transaction).name) &&
-    validName((x as Transaction).category) &&
-    validAmount((x as Transaction).amount) &&
-    (x as Transaction).amount > 0 &&
-    validDate((x as Transaction).date)
-  );
+  const transactions = list(value?.transactions)
+    .filter((item): item is Transaction => {
+      if (!item || typeof item !== "object" || Array.isArray(item)) return false;
+      const x = item as Transaction;
+      return validId(x.id) && validName(x.name) && validName(x.category) &&
+        validAmount(x.amount) && x.amount > 0 && validDate(x.date);
+    })
+    .map(x => ({
+      id: x.id,
+      name: x.name.trim(),
+      category: x.category.trim(),
+      amount: x.amount,
+      date: x.date,
+    }));
 
-  const subscriptions = list(value?.subscriptions).filter((x): x is Subscription =>
-    !!x && typeof x === "object" &&
-    typeof (x as Subscription).id === "string" &&
-    validName((x as Subscription).name) &&
-    validAmount((x as Subscription).amount) &&
-    (x as Subscription).amount > 0 &&
-    ((x as Subscription).frequency === "monthly" || (x as Subscription).frequency === "yearly") &&
-    validDate((x as Subscription).nextDate) &&
-    typeof (x as Subscription).active === "boolean"
-  );
+  const subscriptions = list(value?.subscriptions)
+    .filter((item): item is Subscription => {
+      if (!item || typeof item !== "object" || Array.isArray(item)) return false;
+      const x = item as Subscription;
+      return validId(x.id) && validName(x.name) &&
+        validAmount(x.amount) && x.amount > 0 &&
+        (x.frequency === "monthly" || x.frequency === "yearly") &&
+        validDate(x.nextDate) && typeof x.active === "boolean";
+    })
+    .map(x => ({
+      id: x.id,
+      name: x.name.trim(),
+      amount: x.amount,
+      frequency: x.frequency,
+      nextDate: x.nextDate,
+      active: x.active,
+    }));
 
   return { goals, bills, debts, transactions, subscriptions };
 }
@@ -444,6 +475,10 @@ export default function FinancialToolkit({
 
   const restore = async (file?: File) => {
     if (!file) return;
+    if (file.size > 5 * 1024 * 1024) {
+      setNotice("This toolkit backup is larger than 5 MB. Choose a smaller backup file.");
+      return;
+    }
 
     try {
       const parsed = JSON.parse(await file.text()) as Partial<Store> & {

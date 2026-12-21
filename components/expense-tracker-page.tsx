@@ -111,6 +111,54 @@ export default function ExpenseTrackerPage() {
         </ul>
       </section>
 
+      <section className="panel" aria-labelledby="expense-categories">
+        <h2 id="expense-categories">Choose Useful Expense Categories</h2>
+        <p className="sub">
+          Categories make a spending record easier to understand. Use a
+          consistent label for similar purchases so your monthly totals are
+          useful rather than scattered across duplicate categories.
+        </p>
+        <ul>
+          <li><strong>Housing:</strong> rent, mortgage, and household charges.</li>
+          <li><strong>Food:</strong> groceries, takeaway, and restaurants.</li>
+          <li><strong>Transport:</strong> fuel, public transit, parking, and repairs.</li>
+          <li><strong>Health:</strong> medicines, appointments, and health-related costs.</li>
+          <li><strong>Personal and family:</strong> clothing, education, childcare, and family support.</li>
+          <li><strong>Subscriptions and leisure:</strong> recurring digital services and entertainment.</li>
+        </ul>
+        <p className="sub">
+          The best categories are the ones you can apply consistently. Avoid
+          making a new category for every small purchase.
+        </p>
+      </section>
+
+      <section className="panel" aria-labelledby="expense-review">
+        <h2 id="expense-review">A Simple Weekly and Monthly Expense Review</h2>
+        <ol>
+          <li>Record purchases soon after they happen so small expenses are not forgotten.</li>
+          <li>Check entries for duplicate records, incorrect dates, or misplaced categories.</li>
+          <li>At the end of the week, look for unusual spending or costs that are increasing.</li>
+          <li>At month-end, compare category totals with your budget and choose one realistic adjustment.</li>
+          <li>Keep predictable annual costs separate from unexpected emergencies when planning ahead.</li>
+        </ol>
+        <p className="sub">
+          An expense tracker is a record-keeping tool, not a bank feed or
+          financial recommendation. Review the entries yourself and use them
+          alongside bills and account statements when planning.
+        </p>
+      </section>
+
+      <section className="panel" aria-labelledby="expense-privacy">
+        <h2 id="expense-privacy">How Your Expense Information Is Stored</h2>
+        <p className="sub">
+          You can start without connecting a bank account. Guest information is
+          kept in your browser. If you sign in, supported toolkit information
+          can sync to your account. Avoid entering card numbers, bank passwords,
+          or other highly sensitive credentials into expense descriptions.
+          Review the <a href="/privacy">privacy information</a> for more detail.
+        </p>
+      </section>
+
       <section className="panel">
         <h2>Frequently asked questions</h2>
 

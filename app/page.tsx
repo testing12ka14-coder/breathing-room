@@ -49,7 +49,7 @@ const faqSchema = {
       name: "Does MY MONEY FLOW connect to my bank?",
       acceptedAnswer: {
         "@type": "Answer",
-        text: "No. The current planner uses figures you enter manually and does not access bank accounts or initiate payments. Your planner and toolkit data are stored in your browser unless you choose the optional account feature for the main budget.",
+        text: "No. MY MONEY FLOW uses figures and transactions you enter manually. It does not access bank accounts or initiate payments. Guest budget and toolkit information is stored in your browser. When you sign in, supported budget and financial toolkit information can sync to your account.",
       },
     },
   ],

@@ -1,3 +1,5 @@
+import MonthlyBudgetQuickCalculator from "@/components/monthly-budget-quick-calculator";
+
 export default function BudgetPlannerGuide() {
   return (
     <main className="shell budget-guide">
@@ -16,6 +18,21 @@ export default function BudgetPlannerGuide() {
           </a>
         </div>
       </header>
+
+      <MonthlyBudgetQuickCalculator />
+
+      <section className="panel">
+        <h2>How to Calculate Your Monthly Budget</h2>
+        <p>
+          Start with take-home income: the amount available after tax and payroll deductions. Add up your expected monthly expenses, including housing, utilities, food, transport, healthcare, minimum debt payments, family costs, and flexible spending. Then subtract planned savings. The amount left is your unassigned cash flow; a negative result means the current plan is higher than income.
+        </p>
+        <p>
+          For bills that arrive yearly or quarterly, estimate the total cost over a year and divide by twelve. Add that monthly amount to your plan so an occasional bill does not catch you by surprise. If your income varies, use a cautious estimate rather than relying on your highest earning month.
+        </p>
+        <p>
+          The quick calculator above gives an initial estimate. For a complete category-by-category plan, open the <a href="/#planner">MY MONEY FLOW budget planner</a>.
+        </p>
+      </section>
 
       <section className="panel">
         <h2>What Is a Monthly Budget Planner?</h2>

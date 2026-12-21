@@ -6,16 +6,26 @@ const siteUrl = (
 ).replace(/\/$/, "");
 
 export const metadata: Metadata = {
-  title: "Free Debt Payoff Calculator | MY MONEY FLOW",
+  title: "Free Debt Payoff Calculator & Debt Planner | MY MONEY FLOW",
   description:
-    "Use the free debt payoff calculator from MY MONEY FLOW to estimate how many months it may take to repay a debt using your balance, APR, and monthly payment.",
+    "Use this free debt payoff calculator to estimate your debt-free date from your balance, APR, and monthly payment. Track debts and build a practical repayment plan with MY MONEY FLOW.",
+  keywords: [
+    "debt payoff calculator",
+    "debt repayment calculator",
+    "debt payoff planner",
+    "credit card payoff calculator",
+    "loan payoff calculator",
+    "how long to pay off debt",
+    "debt repayment plan",
+    "debt snowball vs avalanche",
+  ],
   alternates: {
     canonical: `${siteUrl}/debt-payoff-calculator`,
   },
   openGraph: {
-    title: "Free Debt Payoff Calculator | MY MONEY FLOW",
+    title: "Free Debt Payoff Calculator & Debt Planner | MY MONEY FLOW",
     description:
-      "Estimate your debt payoff timeline using your current balance, annual interest rate, and planned monthly payment.",
+      "Estimate a debt repayment timeline using your balance, annual interest rate, and planned monthly payment. Track multiple debts with MY MONEY FLOW.",
     url: `${siteUrl}/debt-payoff-calculator`,
     siteName: "MY MONEY FLOW",
     type: "website",
@@ -24,7 +34,7 @@ export const metadata: Metadata = {
     card: "summary",
     title: "Free Debt Payoff Calculator | MY MONEY FLOW",
     description:
-      "Estimate how long it may take to pay off a debt with a free debt payoff planner.",
+      "Estimate how long debt repayment may take with a free debt payoff calculator and planner.",
   },
 };
 
@@ -54,6 +64,14 @@ const faqSchema = {
       acceptedAnswer: {
         "@type": "Answer",
         text: "The calculator will indicate that the payment may not cover monthly interest. Consider reviewing the payment amount and checking the exact figures with your lender.",
+      },
+    },
+    {
+      "@type": "Question",
+      name: "What is the difference between the debt snowball and debt avalanche methods?",
+      acceptedAnswer: {
+        "@type": "Answer",
+        text: "The debt snowball method prioritizes the smallest balance first, while the debt avalanche method prioritizes the highest interest rate first. Both approaches generally keep required minimum payments current on other debts; the preferred approach depends on your priorities and circumstances.",
       },
     },
     {
