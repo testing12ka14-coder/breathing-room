@@ -1,3 +1,5 @@
+import MonthlyBudgetQuickCalculator from "@/components/monthly-budget-quick-calculator";
+
 export default function BudgetPlannerGuide() {
   return (
     <main className="shell budget-guide">
