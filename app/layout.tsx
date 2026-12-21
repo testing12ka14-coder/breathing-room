@@ -36,7 +36,7 @@ const siteStructuredData = {
 };
 
 export const metadata: Metadata = {
-  title: "Free Monthly Budget Planner & Expense Tracker | MY MONEY FLOW",
+  title: "Free Budget Planner & Expense Tracker | MY MONEY FLOW",
   description:
     "Create a monthly budget, track everyday expenses, plan savings, and estimate debt payments with MY MONEY FLOW’s free online money management tools.",
   metadataBase: new URL(
