@@ -477,7 +477,7 @@ export default function BudgetApp() {
       document.body.appendChild(link);
       link.click();
       link.remove();
-      URL.revokeObjectURL(url);
+      window.setTimeout(() => URL.revokeObjectURL(url), 1000);
 
       setToast(
         "Your full browser-data backup has been downloaded. Keep it private."
@@ -491,6 +491,10 @@ export default function BudgetApp() {
 
   const restoreFullBackup = async (file?: File) => {
     if (!file) return;
+    if (file.size > 10 * 1024 * 1024) {
+      setToast("This backup is larger than 10 MB. Choose a smaller MY MONEY FLOW backup.");
+      return;
+    }
 
     let previousLocal: Record<string, string | null> = {};
     let localWritten = false;
