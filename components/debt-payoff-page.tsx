@@ -93,6 +93,24 @@ export default function DebtPayoffPage() {
       </section>
 
       <section className="panel">
+        <h2>Debt Snowball vs. Debt Avalanche</h2>
+        <p>
+          If you have several balances, two commonly discussed repayment approaches are the debt snowball and debt avalanche. Both involve keeping required minimum payments current on all debts, then directing any available extra repayment toward one priority balance. The order is what differs.
+        </p>
+        <h3>Debt snowball: smallest balance first</h3>
+        <p>
+          List debts from the smallest balance to the largest. After covering required minimums, put extra repayment toward the smallest balance. When it is paid off, you can redirect the amount you were paying toward the next balance. Some people prefer this approach because clearing a balance can provide a visible milestone and motivation.
+        </p>
+        <h3>Debt avalanche: highest interest rate first</h3>
+        <p>
+          List debts from the highest APR to the lowest. After covering required minimums, direct extra repayment toward the highest-rate balance. This approach can reduce interest costs when rates and payments stay as assumed, although the first balance may take longer to clear.
+        </p>
+        <p>
+          The best fit depends on your interest rates, balances, cash flow, and what helps you stay consistent. Keep enough money available for essential bills and avoid missing required payments. If you are unsure about repayment terms or facing hardship, contact your lender or a reputable nonprofit debt-advice service.
+        </p>
+      </section>
+
+      <section className="panel">
         <h2>Ways to Build a Practical Debt Repayment Plan</h2>
         <ul>
           <li>List each debt with its balance, APR, and required payment.</li>
@@ -103,8 +121,10 @@ export default function DebtPayoffPage() {
         </ul>
         <p className="sub">
           For a broader monthly plan, use the{" "}
-          <a href="/">MY MONEY FLOW budget planner</a> to organize income,
-          expenses, savings, and debt payments.
+          <a href="/budget-planner">MY MONEY FLOW budget planner</a> to organize income,
+          expenses, savings, and debt payments. You can also use the{" "}
+          <a href="/50-30-20-budget-calculator">50/30/20 budget calculator</a>
+          {" "}as a flexible starting point for dividing take-home income.
         </p>
         <p className="sub">
           If you are also building savings while repaying debt, use the{" "}
@@ -142,6 +162,16 @@ export default function DebtPayoffPage() {
       </section>
 
       <section className="panel">
+        <h2>What This Debt Payoff Estimate Includes</h2>
+        <p>
+          The estimate uses the balance, APR, and fixed monthly payment you enter. It converts APR to an approximate monthly rate and estimates a payoff period using monthly interest. It does not model daily interest, changing rates, late fees, annual fees, extra payments that change over time, or lender-specific payment rules. Your actual payoff amount and date may differ; check your current statement or ask your lender for an exact figure.
+        </p>
+        <p>
+          If a payment is too low to cover estimated monthly interest, the tool warns that the balance may not be paid down under those assumptions. Review the APR and payment amount before relying on the estimate.
+        </p>
+      </section>
+
+      <section className="panel">
         <h2>Frequently Asked Questions</h2>
 
         <h3>How does a debt payoff calculator work?</h3>
@@ -161,6 +191,11 @@ export default function DebtPayoffPage() {
           The calculator will show a warning that the payment may not cover
           monthly interest. Check your loan terms and contact your lender for
           exact figures.
+        </p>
+
+        <h3>What is the difference between debt snowball and debt avalanche?</h3>
+        <p>
+          Snowball prioritizes the smallest balance first; avalanche prioritizes the highest APR first. Both approaches generally keep required minimum payments current on the other debts. The right approach depends on your circumstances and priorities.
         </p>
 
         <h3>Is the payoff estimate exact?</h3>
