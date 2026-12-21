@@ -99,9 +99,34 @@ export default function Privacy() {
       <h2>6. Advertising and cookies</h2>
       <p>
         MY MONEY FLOW does not currently display advertising. If advertising
-        or additional third-party services are introduced, this policy will
-        be updated to explain relevant data use and any required privacy
-        choices before those features are enabled.
+        is introduced, third-party advertising providers, including Google,
+        may use cookies or similar technologies to serve, measure, and limit
+        ads, detect fraud, and understand ad performance. These technologies
+        may involve collecting or receiving information such as your browser
+        or device information, IP address, and interactions with ads. Third
+        parties may place and read cookies in your browser or use web beacons
+        and similar identifiers as part of ad serving.
+      </p>
+      <p>
+        Where Google advertising is used, Google may use information under its
+        own privacy terms. Learn how Google uses data when you use partner
+        sites at{" "}
+        <a href="https://policies.google.com/technologies/partner-sites" target="_blank" rel="noopener noreferrer">
+          Google's partner-sites data notice
+        </a>
+        . You can review or change Google's ad-personalization settings at{" "}
+        <a href="https://myadcenter.google.com/" target="_blank" rel="noopener noreferrer">
+          My Ad Center
+        </a>
+        . Your browser settings may also let you control cookies.
+      </p>
+      <p>
+        If ads are enabled for visitors in the European Economic Area, the
+        United Kingdom, or Switzerland, we will use a consent solution that
+        meets Google's applicable certified CMP and TCF requirements for
+        personalized advertising in those regions. Advertising will not be
+        enabled until the relevant privacy notices and consent controls are
+        in place.
       </p>
 
       <h2>7. Payments</h2>
