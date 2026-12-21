@@ -2077,10 +2077,6 @@ export default function BudgetApp() {
               About & Methods
             </a>{" "}
             ·{" "}
-            <a href="/about" style={{ color: "inherit" }}>
-              About & Methods
-            </a>{" "}
-            ·{" "}
             <a href="/privacy" style={{ color: "inherit" }}>
               Privacy
             </a>{" "}
