@@ -2,9 +2,9 @@ name: Quality checks
 
 on:
   pull_request:
-    branches: [main]
+    branches: [main, integration/project-complete-qa]
   push:
-    branches: [main, security/layered-hardening]
+    branches: [main, security/layered-hardening, integration/project-complete-qa]
   workflow_dispatch:
 
 permissions:
