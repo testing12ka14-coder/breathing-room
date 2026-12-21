@@ -6,16 +6,16 @@ const siteUrl = (
 ).replace(/\/$/, "");
 
 export const metadata: Metadata = {
-  title: "50/30/20 Budget Calculator | MY MONEY FLOW",
+  title: "Free 50/30/20 Budget Calculator & Budget Planner | MY MONEY FLOW",
   description:
-    "Use this free 50/30/20 budget calculator to divide monthly take-home income into needs, wants, and savings or extra debt payments.",
-  alternates: {
+    "Use this free 50/30/20 budget calculator to plan a monthly budget. Divide take-home income into needs, wants, and savings or extra debt payments.",
+  keywords: [\n    "50/30/20 budget calculator",\n    "50 30 20 calculator",\n    "budget calculator",\n    "monthly budget calculator",\n    "50/30/20 budget rule",\n    "budget planner",\n    "needs wants savings calculator",\n  ],\n  alternates: {
     canonical: `${siteUrl}/50-30-20-budget-calculator`,
   },
   openGraph: {
     title: "Free 50/30/20 Budget Calculator | MY MONEY FLOW",
     description:
-      "Estimate how much of your monthly income can go toward needs, wants, and savings with a simple 50/30/20 budget calculator.",
+      "Calculate a monthly 50/30/20 budget from take-home pay, with estimates for needs, wants, and savings or extra debt payments.",
     url: `${siteUrl}/50-30-20-budget-calculator`,
     siteName: "MY MONEY FLOW",
     type: "website",
