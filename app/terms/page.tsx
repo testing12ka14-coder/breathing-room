@@ -91,11 +91,12 @@ export default function Terms() {
 
       <h2>6. Advertising and payments</h2>
       <p>
-        MY MONEY FLOW does not currently display advertising.
-        If advertising or paid features are introduced in
-        the future, applicable terms, pricing, billing and
-        privacy information will be disclosed before those
-        features are enabled or offered for purchase.
+        MY MONEY FLOW does not currently display advertising. If advertising
+        is introduced, ads will be clearly distinguishable from the website's
+        tools and navigation. Advertising will not be presented as part of a
+        calculator result or in a way that encourages accidental clicks.
+        Applicable advertising and privacy information will be provided
+        before ads are enabled.
       </p>
       <p>
         Paid subscriptions and payment processing are not
