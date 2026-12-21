@@ -444,6 +444,10 @@ export default function FinancialToolkit({
 
   const restore = async (file?: File) => {
     if (!file) return;
+    if (file.size > 5 * 1024 * 1024) {
+      setNotice("This toolkit backup is larger than 5 MB. Choose a smaller backup file.");
+      return;
+    }
 
     try {
       const parsed = JSON.parse(await file.text()) as Partial<Store> & {
