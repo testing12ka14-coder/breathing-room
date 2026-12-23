@@ -8,6 +8,7 @@ export type BlogBlock =
 export type BlogPost = {
   slug: string;
   title: string;
+  seoTitle: string;
   description: string;
   excerpt: string;
   category: string;
@@ -26,7 +27,8 @@ export const blogPosts: BlogPost[] = [
   {
     slug: "how-to-make-a-monthly-budget",
     title: "How to Make a Monthly Budget You Can Actually Stick To",
-    description: "Build a realistic monthly budget from your take-home pay, fixed bills, everyday spending and savings goals. Includes a worked example and a simple review routine.",
+    seoTitle: "Monthly Budget: How to Make One | MY MONEY FLOW",
+    description: "Build a realistic monthly budget from take-home pay, bills, everyday spending and savings goals. Includes an example and review routine.",
     excerpt: "A budget works when it reflects the month you really live, including the awkward expenses that arrive once or twice a year. Here is a practical way to build one without making it a second job.",
     category: "Budgeting",
     readTime: "8 min read",
@@ -71,6 +73,7 @@ export const blogPosts: BlogPost[] = [
   {
     slug: "50-30-20-budget-rule-explained",
     title: "The 50/30/20 Budget Rule: How It Works and When to Adjust It",
+    seoTitle: "50/30/20 Budget Rule: Simple Guide | MY MONEY FLOW",
     description: "Learn how the 50/30/20 budget rule divides take-home income between needs, wants and savings, with a realistic example and ways to adapt it.",
     excerpt: "The 50/30/20 rule is easy to remember. The tricky part is that rent, childcare and debt payments do not cost the same in every household. Use the split as a starting point, then make it fit.",
     category: "Budgeting",
@@ -114,6 +117,7 @@ export const blogPosts: BlogPost[] = [
   {
     slug: "how-much-emergency-fund-do-you-need",
     title: "How Much Emergency Fund Do You Need? A Practical Way to Set Your Target",
+    seoTitle: "Emergency Fund: How Much to Save | MY MONEY FLOW",
     description: "Work out an emergency fund target from essential expenses, income stability and likely risks. Learn how to start small and build a cash buffer over time.",
     excerpt: "An emergency fund is personal. A renter with stable pay has different risks from a freelancer supporting a family. Start with the costs you would still need to cover if income stopped.",
     category: "Saving",
@@ -155,6 +159,7 @@ export const blogPosts: BlogPost[] = [
   {
     slug: "debt-snowball-vs-debt-avalanche",
     title: "Debt Snowball vs. Debt Avalanche: Which Payoff Method Should You Choose?",
+    seoTitle: "Debt Snowball vs. Avalanche: Compare | MY MONEY FLOW",
     description: "Compare the debt snowball and debt avalanche methods, see how interest and motivation affect repayment, and build a clear payoff plan.",
     excerpt: "The snowball method gives you quicker visible wins. The avalanche method usually directs extra money toward the highest interest rate first. The best plan is the one you can keep following while staying current on every required payment.",
     category: "Debt",
@@ -196,6 +201,7 @@ export const blogPosts: BlogPost[] = [
   {
     slug: "how-to-track-expenses-and-stop-overspending",
     title: "How to Track Your Expenses and Find Where Your Money Goes",
+    seoTitle: "Track Expenses: Simple Spending Guide | MY MONEY FLOW",
     description: "Learn a simple expense-tracking routine, useful spending categories and a weekly review that can reveal patterns without tracking every penny forever.",
     excerpt: "Most people can remember the big bills. It is the smaller, repeated purchases and irregular costs that make a monthly total hard to explain. A short tracking exercise can show where the money is actually going.",
     category: "Spending",
