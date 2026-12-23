@@ -63,7 +63,7 @@ export const blogPosts: BlogPost[] = [
     sources: [
       { label: "Making a Budget", publisher: "Consumer.gov", url: "https://consumer.gov/your-money/making-budget" },
       { label: "Budget planner", publisher: "MoneyHelper (UK)", url: "https://www.moneyhelper.org.uk/en/everyday-money/budgeting/budget-planner" },
-      { label: "Assess your spending", publisher: "Consumer Financial Protection Bureau", url: "https://www.consumerfinance.gov/owning-a-home/prepare/assess-your-spending/" }
+      { label: "Assess your spending", publisher: "Consumer Financial Protection Bureau", url: "https://www.consumerfinance.gov/owning-a-home/prepare/assess-your-spending/" },
       { label: "Budgeting: how to create a budget and stick with it", publisher: "Consumer Financial Protection Bureau", url: "https://www.consumerfinance.gov/archive/blog/budgeting-how-to-create-a-budget-and-stick-with-it/" },
     ],
     tool: { label: "Open the free monthly budget planner", url: "/budget-planner", description: "Put the steps into practice with your own income and expense figures." }
@@ -106,7 +106,7 @@ export const blogPosts: BlogPost[] = [
     ],
     sources: [
       { label: "Budget planner", publisher: "MoneyHelper (UK)", url: "https://www.moneyhelper.org.uk/en/everyday-money/budgeting/budget-planner" },
-      { label: "Making a Budget", publisher: "Consumer.gov", url: "https://consumer.gov/your-money/making-budget" }
+      { label: "Making a Budget", publisher: "Consumer.gov", url: "https://consumer.gov/your-money/making-budget" },
       { label: "Analyzing budgets: the 50/30/20 rule", publisher: "Consumer Financial Protection Bureau", url: "https://www.consumerfinance.gov/consumer-tools/educator-tools/youth-financial-education/teach/activities/analyzing-budgets/" },
     ],
     tool: { label: "Try the 50/30/20 budget calculator", url: "/50-30-20-budget-calculator", description: "Compare the guideline with your own take-home income." }
@@ -188,7 +188,7 @@ export const blogPosts: BlogPost[] = [
     ],
     sources: [
       { label: "Your Money, Your Goals toolkit", publisher: "Consumer Financial Protection Bureau", url: "https://www.consumerfinance.gov/consumer-tools/educator-tools/your-money-your-goals/toolkit/" },
-      { label: "Debt and borrowing guidance", publisher: "MoneyHelper (UK)", url: "https://www.moneyhelper.org.uk/en/money-troubles/dealing-with-debt" }
+      { label: "Debt and borrowing guidance", publisher: "MoneyHelper (UK)", url: "https://www.moneyhelper.org.uk/en/money-troubles/dealing-with-debt" },
       { label: "How to reduce your debt", publisher: "Consumer Financial Protection Bureau", url: "https://www.consumerfinance.gov/archive/blog/how-reduce-your-debt/" },
     ],
     tool: { label: "Estimate your debt payoff timeline", url: "/debt-payoff-calculator", description: "Enter a balance, APR and planned payment to estimate a repayment timeline." }
