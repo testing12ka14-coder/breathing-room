@@ -1,5 +1,4 @@
 import type { Metadata } from "next";
-import Script from "next/script";
 import "./globals.css";
 import "./light-premium.css";
 import "./fintech-workspace.css";
@@ -11,7 +10,6 @@ const siteUrl = (
   process.env.NEXT_PUBLIC_SITE_URL || "https://m-money-flow.vercel.app"
 ).replace(/\/$/, "");
 
-const adsenseClient = process.env.NEXT_PUBLIC_ADSENSE_CLIENT || "ca-pub-4666653216469778";
 const siteStructuredData = {
   "@context": "https://schema.org",
   "@graph": [
@@ -97,13 +95,6 @@ export default function RootLayout({
         <meta name="google-adsense-account" content="ca-pub-4666653216469778" />
       </head>
       <body>
-        <Script
-          id="google-adsense-verification"
-          async
-          strategy="beforeInteractive"
-          crossOrigin="anonymous"
-          src={`https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=${adsenseClient}`}
-        />
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{
