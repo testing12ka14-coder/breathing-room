@@ -12,10 +12,6 @@ const siteUrl = (
 ).replace(/\/$/, "");
 
 const adsenseClient = process.env.NEXT_PUBLIC_ADSENSE_CLIENT || "ca-pub-4666653216469778";
-const adsenseEnabled =
-  process.env.NEXT_PUBLIC_ADSENSE_ENABLED === "true" &&
-  /^ca-pub-\d{16}$/.test(adsenseClient);
-
 const siteStructuredData = {
   "@context": "https://schema.org",
   "@graph": [
