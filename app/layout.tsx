@@ -93,6 +93,9 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en">
+      <head>
+        <meta name="google-adsense-account" content="ca-pub-4666653216469778" />
+      </head>
       <body>
         <Script
           id="google-adsense-verification"
