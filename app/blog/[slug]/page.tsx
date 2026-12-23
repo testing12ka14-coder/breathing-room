@@ -83,7 +83,7 @@ export default async function BlogArticlePage({ params }: { params: Promise<{ sl
       <div className="blog-article-layout">
         <article className="blog-article-body">
           {post.blocks.map((block, index) => {
-            if (block.type === "p") return <p key={index}>{block.text}</p>;
+            if (block.type === "p") return <p key={index}>{block.text}{block.citations?.map((url) => { const sourceIndex = post.sources.findIndex((source) => source.url === url); const source = post.sources[sourceIndex]; return source ? <sup className="blog-inline-citation" key={url}><a href={url} target="_blank" rel="noopener noreferrer" aria-label={`Source: ${source.label} — ${source.publisher}`}>[{sourceIndex + 1}]</a></sup> : null; })}</p>;
             if (block.type === "h2") { sectionNumber += 1; return <h2 id={`section-${sectionNumber}`} key={index}>{block.text}</h2>; }
             if (block.type === "h3") return <h3 key={index}>{block.text}</h3>;
             if (block.type === "ul") return <ul key={index}>{block.items.map((item) => <li key={item}>{item}</li>)}</ul>;
