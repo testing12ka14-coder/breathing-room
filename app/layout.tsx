@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Script from "next/script";
 import "./globals.css";
 import "./light-premium.css";
 import "./fintech-workspace.css";
@@ -9,6 +10,11 @@ import { AnalyticsConsent } from "@/components/analytics-consent";
 const siteUrl = (
   process.env.NEXT_PUBLIC_SITE_URL || "https://m-money-flow.vercel.app"
 ).replace(/\/$/, "");
+
+const adsenseClient = process.env.NEXT_PUBLIC_ADSENSE_CLIENT || "";
+const adsenseEnabled =
+  process.env.NEXT_PUBLIC_ADSENSE_ENABLED === "true" &&
+  /^ca-pub-\d{16}$/.test(adsenseClient);
 
 const siteStructuredData = {
   "@context": "https://schema.org",
@@ -92,6 +98,15 @@ export default function RootLayout({
   return (
     <html lang="en">
       <body>
+        {adsenseEnabled && (
+          <Script
+            id="google-adsense"
+            async
+            strategy="afterInteractive"
+            crossOrigin="anonymous"
+            src={`https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=${adsenseClient}`}
+          />
+        )}
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{
@@ -100,7 +115,6 @@ export default function RootLayout({
         />
         <AuthProvider>{children}</AuthProvider>
         <AnalyticsConsent />
-
       </body>
     </html>
   );
