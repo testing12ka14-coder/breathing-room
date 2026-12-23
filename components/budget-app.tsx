@@ -8,6 +8,7 @@ import FinancialToolkit, { sanitizeToolkitBackup } from "./financial-toolkit";
 import AllToolsPanel from "./all-tools-panel";
 import DailyBoost from "./daily-boost";
 import MoneyFaq from "./money-faq";
+import AdSlot from "./ad-slot";
 import {
   LOCALES,
   currencyForLocale,
@@ -2047,9 +2048,7 @@ export default function BudgetApp() {
                     <a className="btn secondary" href="/privacy">Read our privacy approach</a>
                   </section>
           
-                  <div className="ad-slot" aria-label="Reserved advertising placement" data-ad-ready="false">
-                    Advertisement placement reserved for a future approved ad setup.
-                  </div>
+                  <AdSlot />
 
           <DailyBoost />
 
