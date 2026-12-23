@@ -60,6 +60,7 @@ export default async function BlogArticlePage({ params }: { params: Promise<{ sl
     ],
   };
   const headings = post.blocks.filter((block) => block.type === "h2");
+  let sectionNumber = 0;
 
   return (
     <main className="blog-article-wrap">
@@ -83,7 +84,7 @@ export default async function BlogArticlePage({ params }: { params: Promise<{ sl
         <article className="blog-article-body">
           {post.blocks.map((block, index) => {
             if (block.type === "p") return <p key={index}>{block.text}</p>;
-            if (block.type === "h2") return <h2 key={index}>{block.text}</h2>;
+            if (block.type === "h2") { sectionNumber += 1; return <h2 id={`section-${sectionNumber}`} key={index}>{block.text}</h2>; }
             if (block.type === "h3") return <h3 key={index}>{block.text}</h3>;
             if (block.type === "ul") return <ul key={index}>{block.items.map((item) => <li key={item}>{item}</li>)}</ul>;
             return <aside className="blog-callout" key={index}><strong>{block.title}</strong><p>{block.text}</p></aside>;
