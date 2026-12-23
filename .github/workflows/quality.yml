@@ -1,92 +1,58 @@
 name: Quality checks
-
 on:
   pull_request:
     branches: [main, integration/project-complete-qa]
   push:
     branches: [main, security/layered-hardening, integration/project-complete-qa]
   workflow_dispatch:
-
 permissions:
   contents: read
-
 jobs:
   validate:
     name: TypeScript, dependency audit, and production build
     runs-on: ubuntu-latest
     timeout-minutes: 25
     steps:
-      - name: Check out repository
-        uses: actions/checkout@v4
-
-      - name: Set up Node.js
-        uses: actions/setup-node@v4
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
         with:
           node-version: 22
           cache: npm
-
       - name: Install dependencies
-        run: npm install --no-audit --no-fund
-
+        run: npm ci --no-audit --no-fund
+      - name: Run advertising and consent safety checks
+        run: npm run test:ads-safety
       - name: Audit dependencies for moderate, high, and critical vulnerabilities
         run: npm audit --audit-level=moderate
-
       - name: Check TypeScript
         run: npm run typecheck
         env:
           NEXT_PUBLIC_SUPABASE_URL: https://example.supabase.co
           NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY: ci-placeholder-key
-
       - name: Build production app
         run: npm run build
         env:
           NEXT_PUBLIC_SITE_URL: https://m-money-flow.vercel.app
           NEXT_PUBLIC_SUPABASE_URL: https://example.supabase.co
           NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY: ci-placeholder-key
-
       - name: Smoke-test production response and security headers
         run: |
           npm run start > /tmp/my-money-flow-next.log 2>&1 &
           server_pid=$!
           trap 'kill "$server_pid" 2>/dev/null || true' EXIT
-
           ready=0
           for attempt in $(seq 1 30); do
-            if curl --fail --silent http://127.0.0.1:3000/ -o /dev/null; then
-              ready=1
-              break
-            fi
+            if curl --fail --silent http://127.0.0.1:3000/ -o /dev/null; then ready=1; break; fi
             sleep 1
           done
-
-          if [ "$ready" -ne 1 ]; then
-            cat /tmp/my-money-flow-next.log
-            echo "Production server did not become ready."
-            exit 1
-          fi
-
+          if [ "$ready" -ne 1 ]; then cat /tmp/my-money-flow-next.log; echo "Production server did not become ready."; exit 1; fi
           curl --silent --show-error --dump-header /tmp/my-money-flow-headers.txt --output /dev/null http://127.0.0.1:3000/
-
           for header in content-security-policy strict-transport-security x-content-type-options x-frame-options referrer-policy permissions-policy; do
-            if ! grep -qi "^${header}:" /tmp/my-money-flow-headers.txt; then
-              echo "Missing required security header: ${header}"
-              exit 1
-            fi
+            if ! grep -qi "^\${header}:" /tmp/my-money-flow-headers.txt; then echo "Missing required security header: \${header}"; exit 1; fi
           done
-
-          for directive in "default-src 'self'" "base-uri 'self'" "object-src 'none'" "frame-ancestors 'none'" "form-action 'self'"; do
-            if ! grep -Fqi "$directive" /tmp/my-money-flow-headers.txt; then
-              echo "Missing required CSP directive: $directive"
-              exit 1
-            fi
+          for directive in "default-src 'self'" "base-uri 'self'" "object-src 'none'" "frame-src 'none'" "frame-ancestors 'none'" "form-action 'self'"; do
+            if ! grep -Fqi "$directive" /tmp/my-money-flow-headers.txt; then echo "Missing required CSP directive: $directive"; exit 1; fi
           done
-
-          if grep -qi "unsafe-eval" /tmp/my-money-flow-headers.txt; then
-            echo "CSP must not enable unsafe-eval."
-            exit 1
-          fi
-
-          if grep -qi "^x-powered-by:" /tmp/my-money-flow-headers.txt; then
-            echo "The framework-identifying X-Powered-By header must be absent."
-            exit 1
-          fi
+          if grep -qi "unsafe-eval" /tmp/my-money-flow-headers.txt; then echo "CSP must not enable unsafe-eval."; exit 1; fi
+          if grep -qi "pagead2.googlesyndication.com\|googlesyndication.com\|doubleclick.net" /tmp/my-money-flow-headers.txt; then echo "Ad network hosts must remain absent from CSP while ads are disabled."; exit 1; fi
+          if grep -qi "^x-powered-by:" /tmp/my-money-flow-headers.txt; then echo "The framework-identifying X-Powered-By header must be absent."; exit 1; fi
