@@ -31,6 +31,9 @@ jobs:
       - name: Audit dependencies for moderate, high, and critical vulnerabilities
         run: npm audit --audit-level=moderate
 
+      - name: Verify advertising remains disabled and consent-gated
+        run: npm run test:ads-safety
+
       - name: Check TypeScript
         run: npm run typecheck
         env:
