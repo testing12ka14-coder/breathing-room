@@ -56,3 +56,24 @@ jobs:
           if grep -qi "unsafe-eval" /tmp/my-money-flow-headers.txt; then echo "CSP must not enable unsafe-eval."; exit 1; fi
           if grep -qi "pagead2.googlesyndication.com\|googlesyndication.com\|doubleclick.net" /tmp/my-money-flow-headers.txt; then echo "Ad network hosts must remain absent from CSP while ads are disabled."; exit 1; fi
           if grep -qi "^x-powered-by:" /tmp/my-money-flow-headers.txt; then echo "The framework-identifying X-Powered-By header must be absent."; exit 1; fi
+
+  browser-e2e:
+    name: Guest budget browser regression tests
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - name: Install application dependencies
+        run: npm ci --no-audit --no-fund
+      - name: Install temporary Playwright test runner
+        run: npm install --no-save --package-lock=false @playwright/test
+      - name: Install Chromium
+        run: npx playwright install --with-deps chromium
+      - name: Run guest budget browser tests
+        run: npx playwright test
+        env:
+          CI: true
