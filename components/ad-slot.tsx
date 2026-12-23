@@ -11,10 +11,8 @@ declare global {
 export default function AdSlot() {
   const client = process.env.NEXT_PUBLIC_ADSENSE_CLIENT || "";
   const slot = process.env.NEXT_PUBLIC_ADSENSE_SLOT || "";
-  const enabled =
-    process.env.NEXT_PUBLIC_ADSENSE_ENABLED === "true" &&
-    /^ca-pub-\d{16}$/.test(client) &&
-    /^\d+$/.test(slot);
+  // Fail closed until a separately reviewed CMP, consent-aware loader, and publisher approval exist.
+  const enabled = false;
 
   useEffect(() => {
     if (!enabled) return;
