@@ -1,0 +1,58 @@
+name: Daily production health
+
+on:
+  schedule:
+    - cron: "15 3 * * *" # 08:15 Asia/Karachi
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: daily-site-health
+  cancel-in-progress: true
+
+jobs:
+  smoke-check:
+    name: Check public routes and discovery files
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Check critical public URLs
+        shell: bash
+        run: |
+          set -euo pipefail
+          base="https://m-money-flow.vercel.app"
+          urls=(
+            "/"
+            "/blog"
+            "/blog/how-to-make-a-monthly-budget"
+            "/blog/50-30-20-budget-rule-explained"
+            "/blog/how-much-emergency-fund-do-you-need"
+            "/blog/debt-snowball-vs-debt-avalanche"
+            "/blog/how-to-track-expenses-and-stop-overspending"
+            "/expense-tracker"
+            "/budget-planner"
+            "/sitemap.xml"
+            "/robots.txt"
+            "/ads.txt"
+          )
+          failed=0
+          for path in "${urls[@]}"; do
+            code="$(curl --silent --show-error --location --max-time 25 --output /dev/null --write-out '%{http_code}' "$base$path" || true)"
+            printf '%-58s %s\n' "$path" "${code:-000}"
+            if [[ "$code" != "200" ]]; then failed=1; fi
+          done
+          if [[ "$failed" -ne 0 ]]; then
+            echo "::error::One or more production URLs did not return HTTP 200."
+            exit 1
+          fi
+      - name: Record run summary
+        if: always()
+        run: |
+          {
+            echo "### MY MONEY FLOW daily site health"
+            echo "- Target: https://m-money-flow.vercel.app/"
+            echo "- Checks: homepage, blog hub, five articles, key tools, sitemap, robots and ads.txt"
+            echo "- This is an HTTP availability check, not a Google indexing or AdSense approval check."
+          } >> "$GITHUB_STEP_SUMMARY"
