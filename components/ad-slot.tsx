@@ -9,8 +9,6 @@ declare global {
 }
 
 export default function AdSlot() {
-  const client = process.env.NEXT_PUBLIC_ADSENSE_CLIENT || "";
-  const slot = process.env.NEXT_PUBLIC_ADSENSE_SLOT || "";
   // Fail closed until a separately reviewed CMP, consent-aware loader, and publisher approval exist.
   const enabled = false;
 
