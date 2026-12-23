@@ -68,6 +68,12 @@ export default function Home() {
       <BudgetApp />
 
       <section className="shell panel">
+        <h2>Practical Money Guides</h2>
+        <p className="sub">Read clear, practical guides to monthly budgeting, the 50/30/20 rule, emergency savings, debt payoff methods and everyday spending. Each guide explains the trade-offs and links to a free tool you can use with your own figures.</p>
+        <a className="btn" href="/blog">Explore the MY MONEY FLOW Money Guides</a>
+      </section>
+
+      <section className="shell panel">
         <h2>Free Monthly Budget Planner Guide</h2>
         <p className="sub">
           Learn how to plan your income, organize essential and flexible
