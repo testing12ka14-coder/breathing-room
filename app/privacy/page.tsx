@@ -86,7 +86,8 @@ export default function Privacy() {
         and usage information to provide these reports. Analytics is not
         loaded when you reject it. You can change your choice at any time
         using the Privacy settings control on the website. Your choice is
-        stored in this browser.
+        stored in this browser. This control covers analytics only; it is not
+        the consent solution for advertising.
       </p>
       <p>
         For more information about Google's data practices, review Google's
