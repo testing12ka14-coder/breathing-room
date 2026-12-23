@@ -13,7 +13,7 @@ const securityHeaders = [
       "default-src 'self'", "base-uri 'self'", "object-src 'none'",
       // Advertising is disabled; keep third-party ad frames blocked.
       "frame-src 'none'", "frame-ancestors 'none'", "form-action 'self'",
-      // Next.js requires inline bootstrap/style output; unsafe-eval is intentionally absent.
+      // Keep Next.js bootstrap support without enabling dynamic code evaluation.
       // Only the consent-gated Google Analytics loader is allowlisted; AdSense is not.
       "script-src 'self' 'unsafe-inline' https://www.googletagmanager.com",
       "style-src 'self' 'unsafe-inline' https://fonts.googleapis.com",
