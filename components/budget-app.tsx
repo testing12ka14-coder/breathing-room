@@ -944,6 +944,7 @@ export default function BudgetApp() {
           <a className="sidebar-link" href="#all-tools"><span aria-hidden="true">▦</span> Tools</a>
           <a className="sidebar-link" href="#daily-boost"><span aria-hidden="true">✦</span> Daily Boost</a>
           <a className="sidebar-link" href="#help"><span aria-hidden="true">♡</span> Free Help</a>
+          <a className="sidebar-link" href="/blog"><span aria-hidden="true">✎</span> Money Guides</a>
         </nav>
 
         <div className="sidebar-section-label sidebar-tools-label">QUICK ACCESS · ALL TOOLS</div>

@@ -1,0 +1,127 @@
+import type { Metadata } from "next";
+import Link from "next/link";
+import { notFound } from "next/navigation";
+import { blogPosts, getBlogPost } from "@/lib/blog";
+
+const siteUrl = "https://m-money-flow.vercel.app";
+
+export function generateStaticParams() {
+  return blogPosts.map((post) => ({ slug: post.slug }));
+}
+
+export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
+  const { slug } = await params;
+  const post = getBlogPost(slug);
+  if (!post) return { title: "Guide not found | MY MONEY FLOW" };
+  const url = `${siteUrl}/blog/${post.slug}`;
+  return {
+    title: `${post.title} | MY MONEY FLOW`,
+    description: post.description,
+    alternates: { canonical: url },
+    keywords: [post.primaryKeyword, ...post.secondaryKeywords],
+    openGraph: {
+      title: post.title,
+      description: post.description,
+      url,
+      siteName: "MY MONEY FLOW",
+      type: "article",
+      publishedTime: `${post.publishedAt}T00:00:00.000Z`,
+      modifiedTime: `${post.updatedAt}T00:00:00.000Z`,
+    },
+    twitter: { card: "summary", title: post.title, description: post.description },
+  };
+}
+
+export default async function BlogArticlePage({ params }: { params: Promise<{ slug: string }> }) {
+  const { slug } = await params;
+  const post = getBlogPost(slug);
+  if (!post) notFound();
+
+  const articleUrl = `${siteUrl}/blog/${post.slug}`;
+  const articleSchema = {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    headline: post.title,
+    description: post.description,
+    mainEntityOfPage: articleUrl,
+    datePublished: `${post.publishedAt}T00:00:00.000Z`,
+    dateModified: `${post.updatedAt}T00:00:00.000Z`,
+    author: { "@type": "Organization", name: "MY MONEY FLOW", url: siteUrl },
+    publisher: { "@type": "Organization", name: "MY MONEY FLOW", url: siteUrl },
+    inLanguage: "en",
+  };
+  const breadcrumbSchema = {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    itemListElement: [
+      { "@type": "ListItem", position: 1, name: "Home", item: siteUrl },
+      { "@type": "ListItem", position: 2, name: "Money Guides", item: `${siteUrl}/blog` },
+      { "@type": "ListItem", position: 3, name: post.title, item: articleUrl },
+    ],
+  };
+  const headings = post.blocks.filter((block) => block.type === "h2");
+  let sectionNumber = 0;
+
+  return (
+    <main className="blog-article-wrap">
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify([articleSchema, breadcrumbSchema]).replace(/</g, "\\u003c") }} />
+      <header className="blog-topline">
+        <Link href="/" className="blog-brand">MY MONEY FLOW</Link>
+        <nav aria-label="Article navigation">
+          <Link href="/blog">All guides</Link>
+          <Link href="/budget-planner">Budget planner</Link>
+          <Link href="/expense-tracker">Expense tracker</Link>
+        </nav>
+      </header>
+      <div className="blog-breadcrumbs"><Link href="/">Home</Link> / <Link href="/blog">Money Guides</Link> / {post.category}</div>
+      <header className="blog-article-head">
+        <div className="blog-card-meta"><span>{post.category}</span><span>{post.readTime}</span></div>
+        <h1>{post.title}</h1>
+        <p className="blog-article-deck">{post.excerpt}</p>
+        <div className="blog-byline"><span>Written by MY MONEY FLOW</span><span>Published {post.publishedAt}</span><span>Updated {post.updatedAt}</span></div>
+      </header>
+      <div className="blog-article-layout">
+        <article className="blog-article-body">
+          {post.blocks.map((block, index) => {
+            if (block.type === "p") return <p key={index}>{block.text}</p>;
+            if (block.type === "h2") { sectionNumber += 1; return <h2 id={`section-${sectionNumber}`} key={index}>{block.text}</h2>; }
+            if (block.type === "h3") return <h3 key={index}>{block.text}</h3>;
+            if (block.type === "ul") return <ul key={index}>{block.items.map((item) => <li key={item}>{item}</li>)}</ul>;
+            return <aside className="blog-callout" key={index}><strong>{block.title}</strong><p>{block.text}</p></aside>;
+          })}
+          <section className="blog-faq" aria-labelledby="article-faq">
+            <h2 id="article-faq">Frequently asked questions</h2>
+            {post.faqs.map((faq) => <div key={faq.question}><h3>{faq.question}</h3><p>{faq.answer}</p></div>)}
+          </section>
+          <section className="blog-sources" aria-labelledby="article-sources">
+            <h2 id="article-sources">Further reading and sources</h2>
+            <p>These independent resources provide additional guidance. Rules and protections can vary by country, so check the source relevant to where you live.</p>
+            <ul>{post.sources.map((source) => <li key={source.url}><a href={source.url} target="_blank" rel="noopener noreferrer">{source.label}</a> — {source.publisher}</li>)}</ul>
+          </section>
+          <div className="blog-article-bottom">
+            <h2>{post.tool.label}</h2>
+            <p>{post.tool.description}</p>
+            <Link className="blog-cta" href={post.tool.url}>Open free tool</Link>
+          </div>
+          <p style={{ marginTop: 24, fontSize: 12, color: "#718287" }}>This article is general educational information. It is not individualized financial, investment, tax or legal advice. Calculator outputs are estimates and may differ from lender, bank or provider calculations.</p>
+        </article>
+        <aside className="blog-aside" aria-label="Related resources">
+          <div className="blog-aside-card">
+            <h2>In this guide</h2>
+            <ul className="blog-aside-list">{headings.map((heading, index) => <li key={index}><a href={`#section-${index + 1}`}>{heading.text}</a></li>)}</ul>
+          </div>
+          <div className="blog-aside-card">
+            <h2>Put it into practice</h2>
+            <p>{post.tool.description}</p>
+            <Link href={post.tool.url}>{post.tool.label} →</Link>
+          </div>
+          <div className="blog-aside-card">
+            <h2>More money guides</h2>
+            <Link href="/blog">Browse all articles →</Link>
+          </div>
+        </aside>
+      </div>
+      <footer className="blog-footer"><Link href="/blog">Back to all money guides</Link> · <Link href="/privacy">Privacy</Link> · <Link href="/terms">Terms</Link></footer>
+    </main>
+  );
+}
