@@ -1,5 +1,5 @@
 export type BlogBlock =
-  | { type: "p"; text: string }
+  | { type: "p"; text: string; citations?: string[] }
   | { type: "h2"; text: string }
   | { type: "h3"; text: string }
   | { type: "ul"; items: string[] }
@@ -36,9 +36,9 @@ export const blogPosts: BlogPost[] = [
     secondaryKeywords: ["monthly budget planner", "how to create a budget", "budgeting for beginners", "monthly expenses"],
     blocks: [
       { type: "p", text: "A budget usually falls apart for a boring reason: the numbers were never realistic. Someone remembers rent, groceries and the car payment, but forgets the annual insurance bill, school costs, gifts, a prescription refill or the week when three direct debits land together. Then the plan looks broken, even though the missing expenses were predictable." },
-      { type: "p", text: "A useful monthly budget is simply a written plan for the money you expect to receive and the money you need to spend. It gives every important expense a place before the month gets busy. You can build one with a spreadsheet, a notebook or a free budget planner. The method matters less than using figures that match your real life." },
+      { type: "p", text: "A useful monthly budget is simply a written plan for the money you expect to receive and the money you need to spend. It gives every important expense a place before the month gets busy. You can build one with a spreadsheet, a notebook or a free budget planner. The method matters less than using figures that match your real life.", citations: ["https://consumer.gov/your-money/making-budget","https://www.consumerfinance.gov/archive/blog/budgeting-how-to-create-a-budget-and-stick-with-it/"] },
       { type: "h2", text: "1. Start with take-home income" },
-      { type: "p", text: "Use the amount that actually reaches your account after tax and payroll deductions. If you are paid weekly or every two weeks, convert it carefully rather than treating every month as identical. For variable income, begin with a conservative estimate based on the amount you can reasonably rely on. Treat extra income as a separate decision when it arrives." },
+      { type: "p", text: "Use the amount that actually reaches your account after tax and payroll deductions. If you are paid weekly or every two weeks, convert it carefully rather than treating every month as identical. For variable income, begin with a conservative estimate based on the amount you can reasonably rely on. Treat extra income as a separate decision when it arrives.", citations: ["https://consumer.gov/your-money/making-budget"] },
       { type: "h2", text: "2. List fixed bills and essential costs" },
       { type: "p", text: "Write down rent or mortgage payments, utilities, insurance, minimum debt payments, transport, groceries, childcare and other essentials. Check recent statements and bills instead of guessing. If a bill changes through the year, use a sensible monthly average or set aside a monthly portion so the expensive month does not ambush you." },
       { type: "h2", text: "3. Give irregular expenses a monthly place" },
@@ -64,6 +64,7 @@ export const blogPosts: BlogPost[] = [
       { label: "Making a Budget", publisher: "Consumer.gov", url: "https://consumer.gov/your-money/making-budget" },
       { label: "Budget planner", publisher: "MoneyHelper (UK)", url: "https://www.moneyhelper.org.uk/en/everyday-money/budgeting/budget-planner" },
       { label: "Assess your spending", publisher: "Consumer Financial Protection Bureau", url: "https://www.consumerfinance.gov/owning-a-home/prepare/assess-your-spending/" }
+      { label: "Budgeting: how to create a budget and stick with it", publisher: "Consumer Financial Protection Bureau", url: "https://www.consumerfinance.gov/archive/blog/budgeting-how-to-create-a-budget-and-stick-with-it/" },
     ],
     tool: { label: "Open the free monthly budget planner", url: "/budget-planner", description: "Put the steps into practice with your own income and expense figures." }
   },
@@ -79,8 +80,8 @@ export const blogPosts: BlogPost[] = [
     primaryKeyword: "50/30/20 budget rule",
     secondaryKeywords: ["50 30 20 rule for budgeting", "50/30/20 budget calculator", "budget percentages", "needs wants savings"],
     blocks: [
-      { type: "p", text: "The 50/30/20 budget rule gives each part of your take-home income a job. Half is planned for needs, 30% for wants and 20% for savings and debt goals. Its appeal is obvious: three numbers are easier to remember than a budget with twenty categories." },
-      { type: "p", text: "The rule is a guideline, not a law of household finance. Someone paying high rent in a major city may spend more than half of take-home pay on essentials before buying a coffee or booking a trip. A family with childcare costs may face the same problem. The useful question is whether the split helps you make better choices, not whether you can force every expense into it." },
+      { type: "p", text: "The 50/30/20 budget rule gives each part of your take-home income a job. Half is planned for needs, 30% for wants and 20% for savings and debt goals. Its appeal is obvious: three numbers are easier to remember than a budget with twenty categories.", citations: ["https://www.consumerfinance.gov/consumer-tools/educator-tools/youth-financial-education/teach/activities/analyzing-budgets/"] },
+      { type: "p", text: "The rule is a guideline, not a law of household finance. Someone paying high rent in a major city may spend more than half of take-home pay on essentials before buying a coffee or booking a trip. A family with childcare costs may face the same problem. The useful question is whether the split helps you make better choices, not whether you can force every expense into it.", citations: ["https://www.consumerfinance.gov/consumer-tools/educator-tools/youth-financial-education/teach/activities/analyzing-budgets/"] },
       { type: "h2", text: "What counts as a need, a want and a savings goal?" },
       { type: "h3", text: "Needs: the costs you have to cover" },
       { type: "p", text: "Needs usually include housing, basic utilities, groceries, essential transport, insurance, childcare required for work and minimum debt payments. Some costs sit near the border. A phone may be essential; an expensive upgrade may be a want. Classify the expense by the basic service you need, not the most expensive version you could buy." },
@@ -106,6 +107,7 @@ export const blogPosts: BlogPost[] = [
     sources: [
       { label: "Budget planner", publisher: "MoneyHelper (UK)", url: "https://www.moneyhelper.org.uk/en/everyday-money/budgeting/budget-planner" },
       { label: "Making a Budget", publisher: "Consumer.gov", url: "https://consumer.gov/your-money/making-budget" }
+      { label: "Analyzing budgets: the 50/30/20 rule", publisher: "Consumer Financial Protection Bureau", url: "https://www.consumerfinance.gov/consumer-tools/educator-tools/youth-financial-education/teach/activities/analyzing-budgets/" },
     ],
     tool: { label: "Try the 50/30/20 budget calculator", url: "/50-30-20-budget-calculator", description: "Compare the guideline with your own take-home income." }
   },
@@ -122,11 +124,11 @@ export const blogPosts: BlogPost[] = [
     secondaryKeywords: ["emergency fund calculator", "emergency savings", "how to build an emergency fund", "emergency fund goal"],
     blocks: [
       { type: "p", text: "A car repair, a broken boiler, an urgent trip or a gap between jobs can put pressure on a household budget very quickly. The bill itself is only part of the problem. You may also have to pay it before your next payday, while rent and other regular costs keep arriving." },
-      { type: "p", text: "An emergency fund is money set aside for unplanned costs or a sudden loss of income. It gives you another option besides putting the expense on a credit card, borrowing or pulling money away from a goal that matters. The right target depends on your household and the risks you are trying to cover." },
+      { type: "p", text: "An emergency fund is money set aside for unplanned costs or a sudden loss of income. It gives you another option besides putting the expense on a credit card, borrowing or pulling money away from a goal that matters. The right target depends on your household and the risks you are trying to cover.", citations: ["https://www.consumerfinance.gov/an-essential-guide-to-building-an-emergency-fund/"] },
       { type: "h2", text: "Start with essential monthly expenses" },
       { type: "p", text: "Add the costs you would need to keep paying during a difficult month: housing, basic utilities, groceries, essential transport, insurance, medical needs, childcare and minimum debt payments. Leave out optional shopping and entertainment. If an expense is essential for your household to function, include it even if it does not fit neatly into a standard category." },
       { type: "h2", text: "Choose a first milestone, then a longer target" },
-      { type: "p", text: "A large target can feel impossible when you are starting from zero. Pick a first milestone that would cover a likely smaller shock, such as an urgent repair or an insurance excess. Once you reach it, build toward a larger reserve based on several months of essential costs if that is appropriate for your circumstances. The familiar three-to-six-month range is a planning reference, not a rule that fits every person." },
+      { type: "p", text: "A large target can feel impossible when you are starting from zero. Pick a first milestone that would cover a likely smaller shock, such as an urgent repair or an insurance excess. Once you reach it, build toward a larger reserve based on several months of essential costs if that is appropriate for your circumstances. The familiar three-to-six-month range is a planning reference, not a rule that fits every person.", citations: ["https://www.consumerfinance.gov/an-essential-guide-to-building-an-emergency-fund/"] },
       { type: "callout", title: "Example: turning monthly costs into a target", text: "If essential expenses are $2,200 a month, a one-month reserve is $2,200. A three-month target is $6,600 and a six-month target is $13,200. If you already have $1,000 set aside, subtract it from the target to see what remains. These are arithmetic examples, not a personal recommendation." },
       { type: "h2", text: "What changes the amount you may need?" },
       { type: "ul", items: ["Income stability: variable, seasonal or commission-based income can make a larger cash buffer useful.", "Dependants: more people relying on your income can increase the cost of a disruption.", "Insurance and deductibles: check what you would have to pay yourself after a covered event.", "Job flexibility: consider how long it could take to find replacement work in your field.", "Other support: reliable household income or family support may affect the size of the gap you need to cover."] },
@@ -165,10 +167,10 @@ export const blogPosts: BlogPost[] = [
       { type: "p", text: "When you have several debts, the hard part is deciding where the next extra dollar should go. One balance is small enough to clear soon. Another has a much higher interest rate. A third may have a promotional rate that expires in a few months. Without a plan, extra payments can end up scattered across accounts without making much visible progress." },
       { type: "p", text: "Two common repayment strategies are the debt snowball and the debt avalanche. Both begin with the same foundation: make at least the required payment on every debt and direct any extra amount toward one chosen balance. They differ in how that target is selected." },
       { type: "h2", text: "How the debt snowball works" },
-      { type: "p", text: "List debts from the smallest balance to the largest, ignoring interest rates for the order. Keep making required payments on all accounts, then send extra money to the smallest balance. When it is cleared, roll the amount you were paying into the next-smallest debt. The payment grows as each balance disappears, which is why the method is called a snowball." },
+      { type: "p", text: "List debts from the smallest balance to the largest, ignoring interest rates for the order. Keep making required payments on all accounts, then send extra money to the smallest balance. When it is cleared, roll the amount you were paying into the next-smallest debt. The payment grows as each balance disappears, which is why the method is called a snowball.", citations: ["https://www.consumerfinance.gov/archive/blog/how-reduce-your-debt/"] },
       { type: "p", text: "The main advantage is momentum. Clearing an account can make the plan feel real, especially when you have several balances and have struggled to see progress. The trade-off is that a higher-interest debt may keep accruing more interest while you focus on a smaller balance." },
       { type: "h2", text: "How the debt avalanche works" },
-      { type: "p", text: "List debts from the highest interest rate to the lowest. Keep required payments current on every account, then put extra money toward the highest-rate balance. Once it is cleared, move that extra payment to the next-highest rate. When rates and fees are stable and all other terms are equal, this approach generally reduces interest costs compared with paying lower-rate balances first." },
+      { type: "p", text: "List debts from the highest interest rate to the lowest. Keep required payments current on every account, then put extra money toward the highest-rate balance. Once it is cleared, move that extra payment to the next-highest rate. When rates and fees are stable and all other terms are equal, this approach generally reduces interest costs compared with paying lower-rate balances first.", citations: ["https://www.consumerfinance.gov/archive/blog/how-reduce-your-debt/"] },
       { type: "p", text: "The avalanche can be mathematically efficient, but the first balance may take a long time to clear. If the highest-rate debt is also the largest, you may not get an early payoff milestone. That matters if visible progress is what helps you stay consistent." },
       { type: "h2", text: "A small example" },
       { type: "p", text: "Imagine three balances: $450 at 18% APR, $1,200 at 9% APR and $3,000 at 24% APR. The snowball targets the $450 balance first. The avalanche targets the $3,000 balance at 24% first. Both strategies still require minimum payments on all three accounts. The example ignores fees, promotional terms and changes in rates, so it is for explaining the order rather than predicting an exact payoff date." },
@@ -187,6 +189,7 @@ export const blogPosts: BlogPost[] = [
     sources: [
       { label: "Your Money, Your Goals toolkit", publisher: "Consumer Financial Protection Bureau", url: "https://www.consumerfinance.gov/consumer-tools/educator-tools/your-money-your-goals/toolkit/" },
       { label: "Debt and borrowing guidance", publisher: "MoneyHelper (UK)", url: "https://www.moneyhelper.org.uk/en/money-troubles/dealing-with-debt" }
+      { label: "How to reduce your debt", publisher: "Consumer Financial Protection Bureau", url: "https://www.consumerfinance.gov/archive/blog/how-reduce-your-debt/" },
     ],
     tool: { label: "Estimate your debt payoff timeline", url: "/debt-payoff-calculator", description: "Enter a balance, APR and planned payment to estimate a repayment timeline." }
   },
@@ -203,13 +206,13 @@ export const blogPosts: BlogPost[] = [
     secondaryKeywords: ["expense tracker", "track monthly spending", "daily expense tracker", "spending tracker"],
     blocks: [
       { type: "p", text: "You know the rent amount. You probably know the car payment, too. Yet the balance in your account can still look lower than expected halfway through the month. Often the missing explanation is spread across smaller purchases, delivery fees, convenience spending, subscriptions and one-off costs that never made it into the original budget." },
-      { type: "p", text: "Expense tracking gives those transactions a place. The aim is to understand patterns well enough to make a decision, not to turn every coffee into a moral debate. Start with a short period, use categories that make sense to you and review the totals before changing the budget." },
+      { type: "p", text: "Expense tracking gives those transactions a place. The aim is to understand patterns well enough to make a decision, not to turn every coffee into a moral debate. Start with a short period, use categories that make sense to you and review the totals before changing the budget.", citations: ["https://www.consumerfinance.gov/archive/blog/track-your-spending-with-this-easy-tool/"] },
       { type: "h2", text: "Choose a tracking method you will actually use" },
       { type: "p", text: "A notebook, spreadsheet, bank export or manual expense tracker can all work. Pick the method with the least friction. If you use cash, keep receipts or record the purchase at the end of the day. If you use cards, review statements and transaction history so you do not miss automatic payments or small recurring charges." },
       { type: "h2", text: "Use a small set of useful categories" },
       { type: "p", text: "Start with housing, utilities, groceries, transport, health, debt payments, subscriptions, eating out, shopping and other. Add a category only when it helps you answer a real question. Too many labels create admin work. Too few make the totals hard to interpret." },
       { type: "h2", text: "Track for two weeks, then review a full month" },
-      { type: "p", text: "Two weeks can reveal early patterns, while a full month gives a more complete view of bills and pay cycles. Record the date, amount, category and a short note when the purchase needs context. Include cash purchases and automatic renewals. If you miss a day, continue from the next transaction rather than abandoning the exercise." },
+      { type: "p", text: "Two weeks can reveal early patterns, while a full month gives a more complete view of bills and pay cycles. Record the date, amount, category and a short note when the purchase needs context. Include cash purchases and automatic renewals. If you miss a day, continue from the next transaction rather than abandoning the exercise.", citations: ["https://www.consumerfinance.gov/archive/blog/track-your-spending-with-this-easy-tool/","https://www.consumerfinance.gov/owning-a-home/prepare/assess-your-spending/"] },
       { type: "h2", text: "Look for patterns, not one-off guilt" },
       { type: "ul", items: ["Repeated small purchases that add up across the month.", "Subscriptions you no longer use or that renewed at a higher price.", "Spending that rises on particular days or after payday.", "Irregular expenses that should be planned for monthly.", "Categories where the original budget estimate was consistently too low."] },
       { type: "h2", text: "Turn what you learn into a budget change" },
