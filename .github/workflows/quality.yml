@@ -48,7 +48,7 @@ jobs:
           if [ "$ready" -ne 1 ]; then cat /tmp/my-money-flow-next.log; echo "Production server did not become ready."; exit 1; fi
           curl --silent --show-error --dump-header /tmp/my-money-flow-headers.txt --output /dev/null http://127.0.0.1:3000/
           for header in content-security-policy strict-transport-security x-content-type-options x-frame-options referrer-policy permissions-policy; do
-            if ! grep -qi "^\${header}:" /tmp/my-money-flow-headers.txt; then echo "Missing required security header: \${header}"; exit 1; fi
+            if ! grep -qi "^$header:" /tmp/my-money-flow-headers.txt; then echo "Missing required security header: $header"; exit 1; fi
           done
           for directive in "default-src 'self'" "base-uri 'self'" "object-src 'none'" "frame-src 'none'" "frame-ancestors 'none'" "form-action 'self'"; do
             if ! grep -Fqi "$directive" /tmp/my-money-flow-headers.txt; then echo "Missing required CSP directive: $directive"; exit 1; fi
