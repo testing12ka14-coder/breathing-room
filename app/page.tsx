@@ -71,6 +71,15 @@ export default function Home() {
         <h2>Practical Money Guides</h2>
         <p className="sub">Read clear, practical guides to monthly budgeting, the 50/30/20 rule, emergency savings, debt payoff methods and everyday spending. Each guide explains the trade-offs and links to a free tool you can use with your own figures.</p>
         <a className="btn" href="/blog">Explore the MY MONEY FLOW Money Guides</a>
+        <nav aria-label="Popular money guides">
+          <ul>
+            <li><a href="/blog/how-to-make-a-monthly-budget">How to make a monthly budget</a></li>
+            <li><a href="/blog/50-30-20-budget-rule-explained">The 50/30/20 budget rule explained</a></li>
+            <li><a href="/blog/how-much-emergency-fund-do-you-need">How much emergency fund do you need?</a></li>
+            <li><a href="/blog/debt-snowball-vs-debt-avalanche">Debt snowball vs. debt avalanche</a></li>
+            <li><a href="/blog/how-to-track-expenses-and-stop-overspending">How to track expenses and stop overspending</a></li>
+          </ul>
+        </nav>
       </section>
 
       <section className="shell panel">
