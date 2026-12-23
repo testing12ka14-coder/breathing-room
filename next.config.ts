@@ -19,6 +19,7 @@ const securityHeaders = [
       "frame-src 'none'",
       "frame-ancestors 'none'",
       "form-action 'self'",
+      // Analytics loads only after explicit opt-in. Ad-serving origins are intentionally not allowlisted while ads are off.
       // Next.js requires inline bootstrap/style output; unsafe-eval is intentionally absent.
       "script-src 'self' 'unsafe-inline' https://www.googletagmanager.com",
       // The stylesheet imports DM Sans and Manrope from Google Fonts.
