@@ -46,3 +46,13 @@ Before publishing, check:
 ## Publishing standard
 
 Prefer a small library of genuinely useful, maintained guides over large batches of thin pages. Update articles when sources, product behaviour or relevant rules change. Keep published and modified dates truthful. A draft is not ready merely because it contains the target keyword.
+
+
+## Source and citation policy
+
+1. Every published article must include a visible **Sources & Further Reading** section with direct links. Add inline links or citations close to important factual claims, statistics, definitions and research findings; the end list is supplementary, not a substitute.
+2. For money, consumer rights, debt, savings, tax or regulatory facts, prioritize original government/regulator guidance, official datasets, peer-reviewed research and reputable nonprofit financial-education organizations. Record the publisher and publication/update date when available. For undated or frequently changing pages, include an access date.
+3. Reddit may be researched to understand recurring questions, lived experiences and language readers use. Treat posts and comments as anecdotal, self-selected and unverified—not as proof, representative statistics or financial advice. If a specific discussion materially informs an article, cite the exact public thread, subreddit and date, describe it as an individual/community perspective, and never expose private or identifying details. Do not quote users at length.
+4. Wikipedia may be used to orient research and discover its footnotes. Do not use it as the sole authority for financial claims, statistics or recommendations. Follow its citations to the original report, study, law or reputable publication and cite that source instead. If Wikipedia itself is relevant to the subject, label it as a general reference rather than evidence.
+5. Never add decorative, irrelevant or fabricated references. Open every source and confirm it directly supports the sentence it is attached to. Distinguish fact, interpretation, anecdote and illustrative example.
+6. For contested or country-specific claims, cite more than one suitable authoritative source where useful and state the jurisdiction and date. If reliable support cannot be found, remove or qualify the claim.
