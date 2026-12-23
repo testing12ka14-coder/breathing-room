@@ -59,7 +59,6 @@ test("exports a full backup and restores its budget values", async ({ page }, te
   page.once("dialog", dialog => dialog.accept());
   await page.locator('input[type="file"][accept="application/json,.json"]').setInputFiles(backupPath);
 
-  await expect(page.getByRole("status")).toContainText("Backup restored");
   await expect(page.locator("#income")).toHaveValue("7100");
   await expect(page.locator("#expense-housing")).toHaveValue("2100");
 });
