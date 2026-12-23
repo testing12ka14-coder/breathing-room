@@ -1,44 +1,10 @@
-"use client";
-
-import { useEffect } from "react";
-
-declare global {
-  interface Window {
-    adsbygoogle?: unknown[];
-  }
-}
-
+/**
+ * Advertising is intentionally disabled.
+ * Do not add an ad request until publisher approval, a suitable certified
+ * CMP/TCF setup, privacy disclosures, consent withdrawal and CSP review are
+ * complete and the owner explicitly authorizes enabling ads.
+ * This no-op prevents stale environment variables activating ad requests.
+ */
 export default function AdSlot() {
-  const client = process.env.NEXT_PUBLIC_ADSENSE_CLIENT || "";
-  const slot = process.env.NEXT_PUBLIC_ADSENSE_SLOT || "";
-  const enabled =
-    process.env.NEXT_PUBLIC_ADSENSE_ENABLED === "true" &&
-    /^ca-pub-\d{16}$/.test(client) &&
-    /^\d+$/.test(slot);
-
-  useEffect(() => {
-    if (!enabled) return;
-
-    try {
-      (window.adsbygoogle = window.adsbygoogle || []).push({});
-    } catch {
-      // Ad blockers and unavailable inventory must not affect the planner.
-    }
-  }, [enabled]);
-
-  // Keep the layout clean until the site is approved and real ad IDs exist.
-  if (!enabled) return null;
-
-  return (
-    <div className="ad-slot" aria-label="Advertisement">
-      <ins
-        className="adsbygoogle"
-        style={{ display: "block", minHeight: 90 }}
-        data-ad-client={client}
-        data-ad-slot={slot}
-        data-ad-format="auto"
-        data-full-width-responsive="true"
-      />
-    </div>
-  );
+  return null;
 }
