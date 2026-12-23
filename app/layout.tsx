@@ -11,7 +11,7 @@ const siteUrl = (
   process.env.NEXT_PUBLIC_SITE_URL || "https://m-money-flow.vercel.app"
 ).replace(/\/$/, "");
 
-const adsenseClient = process.env.NEXT_PUBLIC_ADSENSE_CLIENT || "";
+const adsenseClient = process.env.NEXT_PUBLIC_ADSENSE_CLIENT || "ca-pub-4666653216469778";
 const adsenseEnabled =
   process.env.NEXT_PUBLIC_ADSENSE_ENABLED === "true" &&
   /^ca-pub-\d{16}$/.test(adsenseClient);
@@ -98,15 +98,13 @@ export default function RootLayout({
   return (
     <html lang="en">
       <body>
-        {adsenseEnabled && (
-          <Script
-            id="google-adsense"
-            async
-            strategy="beforeInteractive"
-            crossOrigin="anonymous"
-            src={`https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=${adsenseClient}`}
-          />
-        )}
+        <Script
+          id="google-adsense-verification"
+          async
+          strategy="beforeInteractive"
+          crossOrigin="anonymous"
+          src={`https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=${adsenseClient}`}
+        />
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{
