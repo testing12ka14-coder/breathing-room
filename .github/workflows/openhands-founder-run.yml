@@ -1,0 +1,142 @@
+name: MY MONEY FLOW Founder Agent — RUN
+
+on:
+  workflow_dispatch:
+    inputs:
+      task:
+        description: "Founder Agent task (leave RUN to let the agent choose the highest-impact safe task)"
+        required: true
+        default: "RUN"
+        type: string
+
+permissions:
+  contents: read
+
+concurrency:
+  group: founder-agent-run
+  cancel-in-progress: false
+
+jobs:
+  run-agent:
+    name: Dispatch OpenHands Cloud Founder Agent
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - name: Start and monitor OpenHands Cloud conversation
+        env:
+          OPENHANDS_API_KEY: ${{ secrets.OPENHANDS_API_KEY }}
+          REQUESTED_TASK: ${{ inputs.task }}
+        run: |
+          python3 - <<'PY'
+          import json
+          import os
+          import sys
+          import time
+          import urllib.error
+          import urllib.parse
+          import urllib.request
+
+          BASE = "https://app.all-hands.dev"
+          API_KEY = os.environ.get("OPENHANDS_API_KEY", "").strip()
+          if not API_KEY:
+              print("Missing repository Actions secret: OPENHANDS_API_KEY")
+              sys.exit(1)
+
+          requested = os.environ.get("REQUESTED_TASK", "RUN").strip()
+          if not requested:
+              requested = "RUN"
+
+          instructions = """You are the MY MONEY FLOW Founder Agent working in testing12ka14-coder/breathing-room on main.
+          Start by reading AGENTS.md, .agents/skills/saas-founder-os/SKILL.md, the relevant specialist skills, current code, open PRs, CI, and the operating documents.
+          Follow the mandatory execution loop and route work through the 17 specialist role contracts. Do not pretend specialists ran independently unless they actually did.
+          If the task is RUN, identify the single highest-impact, evidence-backed, safe bottleneck and execute one bounded improvement. If a specific task follows, execute that task.
+          Work in a dedicated branch, preserve the approved dashboard and existing user data, run relevant tests/typecheck/security checks/build, and open a detailed PR. Do not merge or deploy from this automation.
+          Never spend money, use paid APIs, expose secrets, weaken security/RLS/consent, delete production data, publish misleading content, or enable live ads. Ads must remain OFF.
+          If blocked by a required owner action, stop safely and explain the exact blocker. Record evidence, tests, risks, rollback, and next action in the PR/report. Be candid; never claim a test or deployment succeeded unless verified.
+          
+          Owner task: """ + requested
+
+          def request(method, path, payload=None):
+              data = None if payload is None else json.dumps(payload).encode("utf-8")
+              req = urllib.request.Request(
+                  BASE + path,
+                  data=data,
+                  method=method,
+                  headers={
+                      "Authorization": "Bearer " + API_KEY,
+                      "Content-Type": "application/json",
+                      "Accept": "application/json",
+                  },
+              )
+              try:
+                  with urllib.request.urlopen(req, timeout=45) as response:
+                      raw = response.read()
+                      return json.loads(raw.decode("utf-8")) if raw else {}
+              except urllib.error.HTTPError as exc:
+                  detail = exc.read().decode("utf-8", "replace")[:1200]
+                  raise RuntimeError(f"OpenHands API returned HTTP {exc.code}: {detail}") from exc
+
+          start = request("POST", "/api/v1/app-conversations", {
+              "initial_message": {"content": [{"type": "text", "text": instructions}]},
+              "selected_repository": "testing12ka14-coder/breathing-room",
+          })
+          task_id = start.get("id")
+          if not task_id:
+              raise RuntimeError("OpenHands did not return a start-task ID: " + json.dumps(start)[:1000])
+          print("OpenHands start task:", task_id)
+
+          conversation_id = start.get("app_conversation_id")
+          for attempt in range(60):
+              if conversation_id:
+                  break
+              tasks = request("GET", "/api/v1/app-conversations/start-tasks?ids=" + urllib.parse.quote(task_id))
+              item = tasks[0] if isinstance(tasks, list) and tasks else tasks
+              status = item.get("status") if isinstance(item, dict) else "UNKNOWN"
+              print(f"Startup status ({attempt + 1}/60): {status}")
+              if status == "READY":
+                  conversation_id = item.get("app_conversation_id")
+                  break
+              if status == "ERROR":
+                  raise RuntimeError("OpenHands failed to start: " + json.dumps(item)[:1000])
+              time.sleep(5)
+
+          if not conversation_id:
+              raise RuntimeError("Timed out waiting for OpenHands conversation to become READY.")
+
+          link = BASE + "/conversations/" + conversation_id
+          print("OpenHands conversation:", link)
+          print("::notice title=OpenHands conversation::" + link)
+
+          for attempt in range(120):
+              conversations = request("GET", "/api/v1/app-conversations?ids=" + urllib.parse.quote(conversation_id))
+              conv = conversations[0] if isinstance(conversations, list) and conversations else None
+              if not conv:
+                  print("Conversation status not yet available; retrying.")
+                  time.sleep(30)
+                  continue
+
+              sandbox = conv.get("sandbox_status")
+              execution = conv.get("execution_status")
+              print(f"Agent status ({attempt + 1}/120): sandbox={sandbox}, execution={execution}")
+
+              if sandbox in ("ERROR", "MISSING"):
+                  raise RuntimeError("OpenHands sandbox ended with status " + str(sandbox) + ". See " + link)
+              if execution == "finished":
+                  with open(os.environ["GITHUB_STEP_SUMMARY"], "a", encoding="utf-8") as summary:
+                      summary.write("## Founder Agent run completed\n\n")
+                      summary.write(f"OpenHands conversation: {link}\n\n")
+                      summary.write("Review the conversation and resulting pull request before merge/deploy.\n")
+                  print("Founder Agent completed.")
+                  sys.exit(0)
+              if execution in ("error", "stuck"):
+                  raise RuntimeError("OpenHands agent ended with status " + str(execution) + ". See " + link)
+              if execution == "waiting_for_confirmation":
+                  with open(os.environ["GITHUB_STEP_SUMMARY"], "a", encoding="utf-8") as summary:
+                      summary.write("## Owner action required\n\n")
+                      summary.write(f"OpenHands is waiting for confirmation: {link}\n")
+                  print("Agent needs owner confirmation in OpenHands UI:", link)
+                  sys.exit(2)
+              time.sleep(30)
+
+          raise RuntimeError("Timed out monitoring OpenHands. Check conversation: " + link)
+          PY
