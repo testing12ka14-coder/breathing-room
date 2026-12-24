@@ -5,7 +5,7 @@ test.beforeEach(async ({ page }) => {
   await page.goto("/");
   await page.evaluate(() => localStorage.clear());
   await page.reload();
-  await expect(page.getByRole("heading", { name: "Free Monthly Budget Planner" })).toBeVisible();
+  await expect(page.getByRole("heading", { name: "Free Monthly Budget Planner", exact: true })).toBeVisible();
 });
 
 test("calculates remaining cash flow from income, expenses and savings", async ({ page }) => {
