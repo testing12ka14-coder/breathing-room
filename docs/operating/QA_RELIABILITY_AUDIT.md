@@ -7,7 +7,7 @@
 
 ## Executive result
 
-The release pipeline now has a reproducible install and a useful security smoke test, but product-level regression coverage is still thin. Treat the app as **build-verified, not end-to-end QA-verified** until the core money-planning journeys are exercised in a browser and against isolated test data.
+The release pipeline now has a reproducible install, a useful security smoke test, and (since the 2026-12-26 follow-up) browser regression coverage for the guest planner. Treat the app as **build-verified and guest-planner-verified, but not fully end-to-end QA-verified**: authenticated sync/RLS, analytics consent network behaviour and the full toolkit still need browser tests against isolated test data.
 
 ## Verified controls
 
@@ -21,17 +21,21 @@ The release pipeline now has a reproducible install and a useful security smoke 
 
 ### P1 — Core financial journeys lack automated browser regression tests
 
-The CI workflow tests the homepage response and security headers, but does not currently prove that a visitor can:
+The CI workflow tests the homepage response and security headers. Guest browser coverage was added on 2026-12-26 in `tests/e2e/guest-planner.spec.ts`, run by the `browser` job in `.github/workflows/quality.yml`. Covered now:
 1. enter income and expenses and get correct totals/remaining balance;
 2. reload and retain guest budget data;
 3. change currency without changing underlying numeric values;
-4. export and restore a backup without losing valid records;
+4. export and restore a backup without losing valid records, plus rejection of a malformed backup without changing current values.
+
+Still not covered:
 5. sign in/out and see only the correct account's synced budget/toolkit;
 6. use the toolkit's goals, bills, debts, spending log and subscriptions on mobile.
 
 **Risk:** a successful TypeScript/build check can coexist with broken user journeys or persistence regressions.
 
-**Recommended next slice:** add Playwright browser tests using isolated guest browser contexts and a dedicated non-production Supabase test project. Do not run destructive tests against production user data. Cover the first four guest flows before authenticated sync.
+**Recommended next slice:** add a dedicated non-production Supabase test project with two disposable users to prove select/insert/update isolation, then extend Playwright to authenticated sync and the toolkit. Do not run destructive tests against production user data.
+
+**Implementation note:** the earlier attempt (PR #47) failed all four tests because it filled inputs before React hydrated, so controlled inputs reverted to their default state. The suite now waits for the client-only analytics banner/privacy button as a hydration signal before interacting.
 
 ### P1 — Supabase ownership/RLS is not proven by current CI
 
@@ -70,8 +74,8 @@ The repository CI build passed, but this audit did not have a confirmed producti
 - [ ] CodeQL on the current main commit completes successfully.
 - [ ] Production deployment is Ready and tied to the current main commit.
 - [ ] Homepage and every sitemap URL return the expected status and canonical/robots metadata.
-- [ ] Browser test: guest budget calculation, reload persistence, currency display-only behaviour.
-- [ ] Browser test: toolkit backup export/import and malformed backup rejection.
+- [x] Browser test: guest budget calculation, reload persistence, currency display-only behaviour (`tests/e2e/guest-planner.spec.ts`).
+- [x] Browser test: full budget backup export/import and malformed backup rejection (`tests/e2e/guest-planner.spec.ts`); toolkit-specific backup still pending.
 - [ ] Browser test: auth sign-in/out and account-scoped sync against isolated test users.
 - [ ] Browser test: analytics consent accept/reject/withdraw network behaviour.
 - [ ] Mobile viewport and keyboard-accessibility smoke tests for core planner and toolkit.
@@ -79,4 +83,4 @@ The repository CI build passed, but this audit did not have a confirmed producti
 
 ## Next recommended engineering task
 
-Build a small Playwright E2E suite for the guest planner and toolkit backup/restore first. Keep it isolated from Supabase production, keep ads disabled, and do not change the approved dashboard design.
+Extend the Playwright suite to authenticated sync using a dedicated non-production Supabase project with two disposable users, and add analytics-consent network-behaviour checks (no request before acceptance, rejection and withdrawal block further collection). Keep tests isolated from production user data, keep ads disabled, and do not change the approved dashboard design.

@@ -56,3 +56,34 @@ jobs:
           if grep -qi "unsafe-eval" /tmp/my-money-flow-headers.txt; then echo "CSP must not enable unsafe-eval."; exit 1; fi
           if grep -qi "pagead2.googlesyndication.com\|googlesyndication.com\|doubleclick.net" /tmp/my-money-flow-headers.txt; then echo "Ad network hosts must remain absent from CSP while ads are disabled."; exit 1; fi
           if grep -qi "^x-powered-by:" /tmp/my-money-flow-headers.txt; then echo "The framework-identifying X-Powered-By header must be absent."; exit 1; fi
+
+  browser:
+    name: Guest planner browser regression tests
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - name: Install dependencies
+        run: npm ci --no-audit --no-fund
+      - name: Install Chromium for Playwright
+        run: npx playwright install --with-deps chromium
+      - name: Run guest planner browser tests
+        run: npm run test:e2e
+        env:
+          CI: true
+          NEXT_PUBLIC_SITE_URL: http://127.0.0.1:3100
+          NEXT_PUBLIC_SUPABASE_URL: https://example.supabase.co
+          NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY: ci-placeholder-key
+      - name: Upload Playwright artifacts on failure
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: playwright-artifacts
+          path: |
+            playwright-report/
+            test-results/
+          retention-days: 7
