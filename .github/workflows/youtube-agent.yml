@@ -12,7 +12,7 @@ on:
         type: boolean
         default: true
   schedule:
-    - cron: "0 14 * * 2,5"
+    - cron: "0 17 * * 2,5"
 
 permissions:
   contents: read
@@ -36,6 +36,9 @@ jobs:
       - name: Install dependencies
         working-directory: youtube-agent
         run: npm install
+      - name: Audit agent dependencies
+        working-directory: youtube-agent
+        run: npm audit --audit-level=moderate
       - name: Build and test
         working-directory: youtube-agent
         run: npm run build && npm test
