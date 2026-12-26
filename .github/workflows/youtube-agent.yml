@@ -1,0 +1,102 @@
+name: Muse YouTube Agent
+
+on:
+  pull_request:
+    paths:
+      - "youtube-agent/**"
+      - ".github/workflows/youtube-agent.yml"
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: Research only; no paid render or upload
+        type: boolean
+        default: true
+  schedule:
+    - cron: "0 17 * * 2,5"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: muse-youtube-publisher-${{ github.event_name == 'pull_request' && github.head_ref || github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 360
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Install FFmpeg
+        if: github.event_name != 'pull_request'
+        run: sudo apt-get update && sudo apt-get install -y ffmpeg
+      - name: Install dependencies
+        working-directory: youtube-agent
+        run: npm install
+      - name: Audit agent dependencies
+        working-directory: youtube-agent
+        run: npm audit --audit-level=moderate
+      - name: Build and test
+        working-directory: youtube-agent
+        run: npm run build && npm test
+      - name: Check publishing credentials and budget configuration
+        id: readiness
+        if: github.event_name != 'pull_request'
+        env:
+          MODEL_API_KEY: ${{ secrets.MODEL_API_KEY }}
+          YOUTUBE_CLIENT_ID: ${{ secrets.YOUTUBE_CLIENT_ID }}
+          YOUTUBE_CLIENT_SECRET: ${{ secrets.YOUTUBE_CLIENT_SECRET }}
+          YOUTUBE_REFRESH_TOKEN: ${{ secrets.YOUTUBE_REFRESH_TOKEN }}
+          YOUTUBE_CHANNEL_ID: ${{ vars.YOUTUBE_CHANNEL_ID }}
+          MAX_VIDEO_BUDGET_USD: ${{ vars.MAX_VIDEO_BUDGET_USD }}
+          MAX_VIDEO_SECONDS_PER_RUN: ${{ vars.MAX_VIDEO_SECONDS_PER_RUN }}
+          MAX_IMAGE_BUDGET_USD: ${{ vars.MAX_IMAGE_BUDGET_USD }}
+        run: |
+          if [ "${{ github.event_name }}" = "workflow_dispatch" ] && [ "${{ inputs.dry_run }}" = "true" ]; then
+            required="MODEL_API_KEY"
+          else
+            required="MODEL_API_KEY YOUTUBE_CLIENT_ID YOUTUBE_CLIENT_SECRET YOUTUBE_REFRESH_TOKEN YOUTUBE_CHANNEL_ID MAX_VIDEO_BUDGET_USD MAX_VIDEO_SECONDS_PER_RUN MAX_IMAGE_BUDGET_USD"
+          fi
+          for name in $required; do
+            value="$(printenv "$name" || true)"
+            if [ -z "$value" ]; then
+              echo "ready=false" >> "$GITHUB_OUTPUT"
+              echo "Required setup is incomplete; safely skipping this run. No generation or upload started."
+              exit 0
+            fi
+          done
+          echo "ready=true" >> "$GITHUB_OUTPUT"
+      - name: Run agent
+        if: github.event_name != 'pull_request' && steps.readiness.outputs.ready == 'true'
+        working-directory: youtube-agent
+        env:
+          MODEL_API_KEY: ${{ secrets.MODEL_API_KEY }}
+          YOUTUBE_CLIENT_ID: ${{ secrets.YOUTUBE_CLIENT_ID }}
+          YOUTUBE_CLIENT_SECRET: ${{ secrets.YOUTUBE_CLIENT_SECRET }}
+          YOUTUBE_REFRESH_TOKEN: ${{ secrets.YOUTUBE_REFRESH_TOKEN }}
+          YOUTUBE_CHANNEL_ID: ${{ vars.YOUTUBE_CHANNEL_ID }}
+          YOUTUBE_REDIRECT_URI: http://localhost
+          CHANNEL_NAME: The Real Cost of Living
+          AUTO_PUBLISH: ${{ vars.AUTO_PUBLISH || 'true' }}
+          PUBLISH_PRIVACY: ${{ vars.PUBLISH_PRIVACY || 'public' }}
+          MAX_VIDEO_BUDGET_USD: ${{ vars.MAX_VIDEO_BUDGET_USD || '0' }}
+          MAX_VIDEO_SECONDS_PER_RUN: ${{ vars.MAX_VIDEO_SECONDS_PER_RUN || '0' }}
+          MAX_IMAGE_BUDGET_USD: ${{ vars.MAX_IMAGE_BUDGET_USD || '0' }}
+          YOUTUBE_CATEGORY_ID: "27"
+        run: |
+          if [ "${{ github.event_name }}" = "workflow_dispatch" ] && [ "${{ inputs.dry_run }}" = "true" ]; then
+            npm run agent:dry
+          else
+            npm run agent:run
+          fi
+      - name: Upload run artifacts
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: youtube-agent-run-${{ github.run_id }}
+          path: youtube-agent/artifacts/
+          if-no-files-found: ignore
+          retention-days: 14

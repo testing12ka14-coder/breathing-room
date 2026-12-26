@@ -1,0 +1,13 @@
+.env
+.env.*
+!.env.example
+.secrets/
+*.mp4
+*.mov
+*.webm
+*.png
+*.jpg
+*.log
+dist/
+node_modules/
+artifacts/

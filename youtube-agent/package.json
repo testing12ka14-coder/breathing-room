@@ -1,0 +1,22 @@
+{
+  "name": "real-cost-of-living-youtube-agent",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "test": "node --test dist/tests/*.test.js",
+    "youtube:auth": "npm run build && node --env-file-if-exists=.env dist/src/auth.js",
+    "agent:dry": "node --env-file-if-exists=.env dist/src/cli.js --dry-run",
+    "agent:run": "node --env-file-if-exists=.env dist/src/cli.js"
+  },
+  "dependencies": {
+    "googleapis": "^191.0.0",
+    "openai": "^7.82.1",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@types/node": "^22.13.10",
+    "typescript": "^5.8.2"
+  }
+}
