@@ -22,6 +22,8 @@ jobs:
         run: npm ci --no-audit --no-fund
       - name: Run advertising and consent safety checks
         run: npm run test:ads-safety
+      - name: Run site metadata and sitemap integrity checks
+        run: npm run test:site-metadata
       - name: Audit dependencies for moderate, high, and critical vulnerabilities
         run: npm audit --audit-level=moderate
       - name: Check TypeScript
