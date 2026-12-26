@@ -24,7 +24,7 @@ function validate(pkg: EditorialPackage) {
 async function makeThumbnail(prompt: string) {
   const env = config();
   if (env.MAX_IMAGE_BUDGET_USD < 0.01) throw new Error("Thumbnail generation disabled: set MAX_IMAGE_BUDGET_USD to at least 0.01.");
-  const result = await museClient().images.generate({ model: env.MUSE_IMAGE_MODEL, prompt: prompt + ". YouTube documentary thumbnail, 16:9 landscape, clear focal point, high contrast, no brand logos, no misleading text.", size: "1280x720", output_format: "png" });
+  const result = await museClient().images.generate({ model: env.MUSE_IMAGE_MODEL, prompt: prompt + ". YouTube documentary thumbnail, 16:9 landscape, clear focal point, high contrast, no brand logos, no misleading text.", size: "1280x720" as never, output_format: "png" });
   const image = result.data?.[0]?.b64_json;
   if (!image) throw new Error("Muse Image returned no thumbnail.");
   const file = "artifacts/thumbnail.png";
@@ -49,7 +49,7 @@ export async function runAgent(dryRun: boolean) {
   const thumbnail = await makeThumbnail(pkg.thumbnailPrompt);
   const long = await renderScenes(pkg.scenes, "16:9", "artifacts/long", env.MAX_VIDEO_BUDGET_USD, env.MAX_VIDEO_SECONDS_PER_RUN);
   const short = await renderScenes([shortScene], "9:16", "artifacts/short", env.MAX_VIDEO_BUDGET_USD, env.MAX_VIDEO_SECONDS_PER_RUN);
-  const description = pkg.description + "\n\nSources:\n" + pkg.sources.map((s) => "- " + s.publisher + ": " + s.url).join("\n") + (pkg.syntheticDisclosure ? "\n\nThis video contains AI-generated or altered content." : "");
+  const description = pkg.description + "\n\nSources:\n" + pkg.sources.map((s) => "- " + s.publisher + ": " + s.url).join("\n") + "\n\nThis video uses AI-generated visuals and audio. Factual claims are supported by the sources listed above.";
   const longId = await uploadVideo(long.master, { title: pkg.title, description, tags: pkg.tags }, "public", thumbnail);
   const shortId = await uploadVideo(short.master, { title: pkg.short.title, description, tags: pkg.tags }, "public", thumbnail);
   await writeFile("artifacts/upload-receipt.json", JSON.stringify({ longId, shortId, totalVideoSeconds: totalSeconds, estimatedVideoCostUsd: totalVideoCost, estimatedImageCostUsd: 0.01, publishedAt: new Date().toISOString() }, null, 2));
