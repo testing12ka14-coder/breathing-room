@@ -46,16 +46,16 @@ jobs:
         id: readiness
         if: github.event_name != 'pull_request'
         env:
-          MODEL_API_KEY: \${{ secrets.MODEL_API_KEY }}
-          YOUTUBE_CLIENT_ID: \${{ secrets.YOUTUBE_CLIENT_ID }}
-          YOUTUBE_CLIENT_SECRET: \${{ secrets.YOUTUBE_CLIENT_SECRET }}
-          YOUTUBE_REFRESH_TOKEN: \${{ secrets.YOUTUBE_REFRESH_TOKEN }}
-          YOUTUBE_CHANNEL_ID: \${{ vars.YOUTUBE_CHANNEL_ID }}
-          MAX_VIDEO_BUDGET_USD: \${{ vars.MAX_VIDEO_BUDGET_USD }}
-          MAX_VIDEO_SECONDS_PER_RUN: \${{ vars.MAX_VIDEO_SECONDS_PER_RUN }}
-          MAX_IMAGE_BUDGET_USD: \${{ vars.MAX_IMAGE_BUDGET_USD }}
+          MODEL_API_KEY: ${{ secrets.MODEL_API_KEY }}
+          YOUTUBE_CLIENT_ID: ${{ secrets.YOUTUBE_CLIENT_ID }}
+          YOUTUBE_CLIENT_SECRET: ${{ secrets.YOUTUBE_CLIENT_SECRET }}
+          YOUTUBE_REFRESH_TOKEN: ${{ secrets.YOUTUBE_REFRESH_TOKEN }}
+          YOUTUBE_CHANNEL_ID: ${{ vars.YOUTUBE_CHANNEL_ID }}
+          MAX_VIDEO_BUDGET_USD: ${{ vars.MAX_VIDEO_BUDGET_USD }}
+          MAX_VIDEO_SECONDS_PER_RUN: ${{ vars.MAX_VIDEO_SECONDS_PER_RUN }}
+          MAX_IMAGE_BUDGET_USD: ${{ vars.MAX_IMAGE_BUDGET_USD }}
         run: |
-          if [ "\${{ github.event_name }}" = "workflow_dispatch" ] && [ "\${{ inputs.dry_run }}" = "true" ]; then
+          if [ "${{ github.event_name }}" = "workflow_dispatch" ] && [ "${{ inputs.dry_run }}" = "true" ]; then
             required="MODEL_API_KEY"
           else
             required="MODEL_API_KEY YOUTUBE_CLIENT_ID YOUTUBE_CLIENT_SECRET YOUTUBE_REFRESH_TOKEN YOUTUBE_CHANNEL_ID MAX_VIDEO_BUDGET_USD MAX_VIDEO_SECONDS_PER_RUN MAX_IMAGE_BUDGET_USD"
