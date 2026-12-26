@@ -26,8 +26,6 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 22
-          cache: npm
-          cache-dependency-path: youtube-agent/package-lock.json
       - name: Install FFmpeg
         run: sudo apt-get update && sudo apt-get install -y ffmpeg
       - name: Install dependencies
@@ -49,6 +47,7 @@ jobs:
           PUBLISH_PRIVACY: ${{ vars.PUBLISH_PRIVACY || 'private' }}
           MAX_VIDEO_BUDGET_USD: ${{ vars.MAX_VIDEO_BUDGET_USD || '0' }}
           MAX_VIDEO_SECONDS_PER_RUN: ${{ vars.MAX_VIDEO_SECONDS_PER_RUN || '0' }}
+          MAX_IMAGE_BUDGET_USD: ${{ vars.MAX_IMAGE_BUDGET_USD || '0' }}
           YOUTUBE_CATEGORY_ID: "27"
         run: |
           if [ "${{ github.event_name }}" = "workflow_dispatch" ] && [ "${{ inputs.dry_run }}" = "true" ]; then
