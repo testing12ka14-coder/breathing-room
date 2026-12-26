@@ -5,6 +5,30 @@ import { blogPosts, getBlogPost } from "@/lib/blog";
 
 const siteUrl = "https://m-money-flow.vercel.app";
 
+const relatedToolsBySlug: Record<string, { label: string; href: string }[]> = {
+  "how-to-make-a-monthly-budget": [
+    { label: "Savings goal calculator", href: "/savings-goal-calculator" },
+    { label: "Expense tracker", href: "/expense-tracker" },
+    { label: "50/30/20 budget calculator", href: "/50-30-20-budget-calculator" },
+  ],
+  "50-30-20-budget-rule-explained": [
+    { label: "Monthly budget planner", href: "/budget-planner" },
+    { label: "Savings goal calculator", href: "/savings-goal-calculator" },
+  ],
+  "how-much-emergency-fund-do-you-need": [
+    { label: "Savings goal calculator", href: "/savings-goal-calculator" },
+    { label: "Monthly budget planner", href: "/budget-planner" },
+  ],
+  "debt-snowball-vs-debt-avalanche": [
+    { label: "Monthly budget planner", href: "/budget-planner" },
+    { label: "Expense tracker", href: "/expense-tracker" },
+  ],
+  "how-to-track-expenses-and-stop-overspending": [
+    { label: "Monthly budget planner", href: "/budget-planner" },
+    { label: "Savings goal calculator", href: "/savings-goal-calculator" },
+  ],
+};
+
 export function generateStaticParams() {
   return blogPosts.map((post) => ({ slug: post.slug }));
 }
@@ -103,6 +127,15 @@ export default async function BlogArticlePage({ params }: { params: Promise<{ sl
             <p>{post.tool.description}</p>
             <Link className="blog-cta" href={post.tool.url}>Open free tool</Link>
           </div>
+          <section className="blog-related-tools" aria-labelledby="related-tools-heading">
+            <h2 id="related-tools-heading">Related free budgeting tools</h2>
+            <p>Continue with a practical tool that matches this guide:</p>
+            <ul>
+              {(relatedToolsBySlug[post.slug] ?? []).map((tool) => (
+                <li key={tool.href}><Link href={tool.href}>{tool.label}</Link></li>
+              ))}
+            </ul>
+          </section>
           <p style={{ marginTop: 24, fontSize: 12, color: "#718287" }}>This article is general educational information. It is not individualized financial, investment, tax or legal advice. Calculator outputs are estimates and may differ from lender, bank or provider calculations.</p>
         </article>
         <aside className="blog-aside" aria-label="Related resources">
