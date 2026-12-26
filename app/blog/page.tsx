@@ -5,8 +5,8 @@ import { blogPosts } from "@/lib/blog";
 const siteUrl = "https://m-money-flow.vercel.app";
 
 export const metadata: Metadata = {
-  title: "Money Guides: Budgeting, Saving, Debt & Spending | MY MONEY FLOW",
-  description: "Practical, plain-English guides to monthly budgeting, saving, emergency funds, debt repayment and expense tracking. Learn the method, then use free MY MONEY FLOW tools.",
+  title: "Budgeting, Saving & Debt Guides | MY MONEY FLOW",
+  description: "Practical money guides for budgeting, saving, debt repayment and everyday spending. Clear explanations and free MY MONEY FLOW tools.",
   alternates: { canonical: `${siteUrl}/blog` },
   openGraph: {
     title: "Money Guides | MY MONEY FLOW",
