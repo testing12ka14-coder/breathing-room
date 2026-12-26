@@ -77,6 +77,18 @@ export default function BlogIndexPage() {
           ))}
         </div>
       </section>
+      <section className="blog-related-tools" aria-labelledby="free-tools-heading">
+        <h2 id="free-tools-heading">Free budgeting tools to put these guides into practice</h2>
+        <p>Use your own figures to make a plan. These tools work with manual entries and do not connect to bank accounts.</p>
+        <ul>
+          <li><Link href="/budget-planner">Free monthly budget planner</Link></li>
+          <li><Link href="/50-30-20-budget-calculator">50/30/20 budget calculator</Link></li>
+          <li><Link href="/expense-tracker">Free expense tracker</Link></li>
+          <li><Link href="/savings-goal-calculator">Savings goal calculator</Link></li>
+          <li><Link href="/emergency-fund-calculator">Emergency fund calculator</Link></li>
+          <li><Link href="/debt-payoff-calculator">Debt payoff calculator</Link></li>
+        </ul>
+      </section>
       <footer className="blog-footer">
         <strong>MY MONEY FLOW</strong> publishes educational money-management content and free planning tools. Calculator results are estimates based on the information entered. Content is general education, not individualized financial, tax, legal or investment advice. <Link href="/privacy">Privacy</Link> · <Link href="/terms">Terms</Link>
       </footer>
