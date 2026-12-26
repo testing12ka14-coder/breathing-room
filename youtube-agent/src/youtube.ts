@@ -18,7 +18,7 @@ export async function youtubeClient() {
   return google.youtube({ version: "v3", auth });
 }
 
-export async function uploadVideo(file: string, meta: { title: string; description: string; tags: string[] }, privacyStatus: "private" | "unlisted" | "public") {
+export async function uploadVideo(file: string, meta: { title: string; description: string; tags: string[] }, privacyStatus: "private" | "unlisted" | "public", thumbnail?: string) {
   const youtube = await youtubeClient();
   const result = await youtube.videos.insert({
     part: ["snippet", "status"], notifySubscribers: true,
@@ -29,6 +29,9 @@ export async function uploadVideo(file: string, meta: { title: string; descripti
     media: { body: createReadStream(file) }
   });
   if (!result.data.id) throw new Error("YouTube upload returned no video ID.");
+  if (thumbnail) {
+    await youtube.thumbnails.set({ videoId: result.data.id, media: { body: createReadStream(thumbnail) } });
+  }
   return result.data.id;
 }
 
