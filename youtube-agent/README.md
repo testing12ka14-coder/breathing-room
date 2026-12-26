@@ -23,7 +23,7 @@ Self-contained TypeScript agent for an original US consumer-economics channel: h
 1. Node.js 22+ and FFmpeg.
 2. In this folder run npm install.
 3. Copy .env.example to .env and fill credentials locally only.
-4. Create the new channel in YouTube Studio using the Google account you intend to authorize. Set channel country to United States in YouTube Studio; location alone does not make a channel US-based or guarantee US viewers.
+4. Create the channel in YouTube Studio using the Google account you intend to authorize. Keep the channel country accurate to the creator's actual residence or business location; reach US viewers through English-language topics, research, titles, upload timing and audience analytics rather than misrepresenting location.
 5. In Google Cloud create a project, enable YouTube Data API v3, configure OAuth consent and create an OAuth Desktop app client.
 6. Set YOUTUBE_CLIENT_ID and YOUTUBE_CLIENT_SECRET locally. Run npm run youtube:auth, open the URL, authorize the intended channel, then paste the returned code. The refresh token is saved under .secrets and gitignored.
 7. Add GitHub Actions secrets MODEL_API_KEY, YOUTUBE_CLIENT_ID, YOUTUBE_CLIENT_SECRET and YOUTUBE_REFRESH_TOKEN. Never paste credentials into chat or commit them.
