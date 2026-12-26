@@ -15,7 +15,12 @@ export async function youtubeClient() {
   const auth = oauthClient();
   auth.setCredentials({ refresh_token: env.YOUTUBE_REFRESH_TOKEN });
   await auth.getAccessToken();
-  return google.youtube({ version: "v3", auth });
+  const youtube = google.youtube({ version: "v3", auth });
+  const channel = await youtube.channels.list({ part: ["id", "snippet"], mine: true });
+  const actualId = channel.data.items?.[0]?.id;
+  if (!actualId) throw new Error("OAuth account has no accessible YouTube channel.");
+  if (process.env.YOUTUBE_CHANNEL_ID && process.env.YOUTUBE_CHANNEL_ID !== actualId) throw new Error("OAuth token belongs to a different YouTube channel than YOUTUBE_CHANNEL_ID.");
+  return youtube;
 }
 
 export async function uploadVideo(file: string, meta: { title: string; description: string; tags: string[] }, privacyStatus: "private" | "unlisted" | "public", thumbnail?: string) {
@@ -29,14 +34,12 @@ export async function uploadVideo(file: string, meta: { title: string; descripti
     media: { body: createReadStream(file) }
   });
   if (!result.data.id) throw new Error("YouTube upload returned no video ID.");
-  if (thumbnail) {
-    await youtube.thumbnails.set({ videoId: result.data.id, media: { body: createReadStream(thumbnail) } });
-  }
+  if (thumbnail) await youtube.thumbnails.set({ videoId: result.data.id, media: { body: createReadStream(thumbnail) } });
   return result.data.id;
 }
 
 export function authorizationUrl() {
-  return oauthClient().generateAuthUrl({ access_type: "offline", prompt: "consent", scope: ["https://www.googleapis.com/auth/youtube.upload"] });
+  return oauthClient().generateAuthUrl({ access_type: "offline", prompt: "consent", scope: ["https://www.googleapis.com/auth/youtube.upload", "https://www.googleapis.com/auth/youtube.readonly"] });
 }
 
 export async function exchangeCode(code: string) {
