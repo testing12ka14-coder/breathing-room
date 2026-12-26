@@ -1,6 +1,6 @@
 import { mkdir, writeFile } from "node:fs/promises";
 import { config } from "./config.js";
-import { groundedJson } from "./muse.js";
+import { groundedJson, museClient } from "./muse.js";
 import { renderScenes, makeShort } from "./video.js";
 import { uploadVideo } from "./youtube.js";
 import type { EditorialPackage } from "./types.js";
@@ -15,12 +15,20 @@ Each scene narration must be a verbatim contiguous part of the script. Visual pr
 
 function validate(pkg: EditorialPackage) {
   if (!pkg.title || pkg.title.length > 100 || !pkg.script || pkg.sources.length < 3 || pkg.factCheck.length < 5) throw new Error("Editorial validation failed.");
-  for (const source of pkg.sources) {
-    const url = new URL(source.url);
-    if (url.protocol !== "https:") throw new Error("Only HTTPS sources are accepted.");
-  }
+  for (const source of pkg.sources) if (new URL(source.url).protocol !== "https:") throw new Error("Only HTTPS sources are accepted.");
   if (pkg.scenes.length < 8 || pkg.scenes.some((s) => s.durationSeconds < 4 || s.durationSeconds > 30 || !s.narration || !s.visualPrompt)) throw new Error("Scene plan validation failed.");
   if (pkg.scenes.some((s) => !pkg.script.includes(s.narration))) throw new Error("Scene narration is not verbatim from the script.");
+}
+
+async function makeThumbnail(prompt: string) {
+  const env = config();
+  if (env.MAX_IMAGE_BUDGET_USD < 0.01) throw new Error("Thumbnail generation disabled: set MAX_IMAGE_BUDGET_USD to at least 0.01.");
+  const result = await museClient().images.generate({ model: env.MUSE_IMAGE_MODEL, prompt: prompt + ". YouTube documentary thumbnail, 16:9 landscape, clear focal point, high contrast, no brand logos, no misleading text.", size: "1280x720", output_format: "png" });
+  const image = result.data?.[0]?.b64_json;
+  if (!image) throw new Error("Muse Image returned no thumbnail.");
+  const file = "artifacts/thumbnail.png";
+  await writeFile(file, Buffer.from(image, "base64"));
+  return file;
 }
 
 export async function runAgent(dryRun: boolean) {
@@ -29,14 +37,15 @@ export async function runAgent(dryRun: boolean) {
   validate(pkg);
   await mkdir("artifacts", { recursive: true });
   await writeFile("artifacts/editorial-package.json", JSON.stringify(pkg, null, 2));
-  if (dryRun) { console.log("Dry run complete. No video generation or YouTube upload performed."); return; }
+  if (dryRun) { console.log("Dry run complete. No image/video generation or YouTube upload performed."); return; }
   if (env.AUTO_PUBLISH !== "true" || env.PUBLISH_PRIVACY !== "public") throw new Error("Public auto-publishing is disabled by configuration.");
+  const thumbnail = await makeThumbnail(pkg.thumbnailPrompt);
   const rendered = await renderScenes(pkg.scenes, "16:9", "artifacts/long", env.MAX_VIDEO_BUDGET_USD, env.MAX_VIDEO_SECONDS_PER_RUN);
   const shortFile = "artifacts/short.mp4";
   await makeShort(rendered.master, shortFile);
   const description = pkg.description + "\n\nSources:\n" + pkg.sources.map((s) => "- " + s.publisher + ": " + s.url).join("\n") + (pkg.syntheticDisclosure ? "\n\nThis video contains AI-generated or altered content." : "");
-  const longId = await uploadVideo(rendered.master, { title: pkg.title, description, tags: pkg.tags }, "public");
-  const shortId = await uploadVideo(shortFile, { title: pkg.short.title, description, tags: pkg.tags }, "public");
-  await writeFile("artifacts/upload-receipt.json", JSON.stringify({ longId, shortId, estimatedVideoCostUsd: rendered.estimatedCost, publishedAt: new Date().toISOString() }, null, 2));
+  const longId = await uploadVideo(rendered.master, { title: pkg.title, description, tags: pkg.tags }, "public", thumbnail);
+  const shortId = await uploadVideo(shortFile, { title: pkg.short.title, description, tags: pkg.tags }, "public", thumbnail);
+  await writeFile("artifacts/upload-receipt.json", JSON.stringify({ longId, shortId, estimatedVideoCostUsd: rendered.estimatedCost, estimatedImageCostUsd: 0.01, publishedAt: new Date().toISOString() }, null, 2));
   console.log("Published long video " + longId + " and Short " + shortId);
 }
