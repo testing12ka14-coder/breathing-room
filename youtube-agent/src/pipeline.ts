@@ -17,6 +17,8 @@ function validate(pkg: EditorialPackage) {
   if (!pkg.title || pkg.title.length > 100 || !pkg.script || pkg.sources.length < 3 || pkg.factCheck.length < 5) throw new Error("Editorial validation failed.");
   for (const source of pkg.sources) if (new URL(source.url).protocol !== "https:") throw new Error("Only HTTPS sources are accepted.");
   if (pkg.scenes.length < 8 || pkg.scenes.some((s) => s.durationSeconds < 4 || s.durationSeconds > 30 || !s.narration || !s.visualPrompt)) throw new Error("Scene plan validation failed.");
+  const longSeconds = pkg.scenes.reduce((sum, scene) => sum + scene.durationSeconds, 0);
+  if (longSeconds < 360 || longSeconds > 480) throw new Error("Long-form video must be 6–8 minutes.");
   if (pkg.scenes.some((s) => !pkg.script.includes(s.narration))) throw new Error("Scene narration is not verbatim from the script.");
   if (!pkg.short?.title || !pkg.short?.narration || !pkg.short?.visualPrompt) throw new Error("Short-form script is missing.");
 }
