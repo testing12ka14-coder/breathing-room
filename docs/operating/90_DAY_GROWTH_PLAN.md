@@ -104,7 +104,8 @@ Do not equate impressions with users, clicks with sessions, or sessions with act
 
 ## Daily operating cadence (Asia/Karachi)
 
-- **08:00 — Daily health and email report:** production routes, CI/PR state, Search Console deltas, GA4 measurement/consent status, indexation and the single next action.
+- **08:00 — Daily growth email report:** production availability, CI/PR state, Search Console deltas, GA4 measurement/consent status, indexation and the single next action.
+- **08:15 — GitHub production health check:** smoke-test every public page, discovery file and local brand asset for HTTP 200.
 - **09:00 — Founder work session:** read the operating docs and latest evidence; choose one bounded, high-impact task; complete research or draft, tests and a PR where appropriate; record the outcome.
 - Every day is not a publishing day. Editorial quality and review gates take priority over volume.
 
