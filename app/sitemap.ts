@@ -1,4 +1,5 @@
 import type { MetadataRoute } from "next";
+import { blogPosts } from "@/lib/blog";
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const configured =
@@ -6,18 +7,16 @@ export default function sitemap(): MetadataRoute.Sitemap {
 
   const base = configured.replace(/\/$/, "");
 
+  // Keep article discovery tied to the same source of truth as the blog index.
   // Do not publish a synthetic lastModified date for every URL.
-  // Add lastModified only when a page's real content-change date is known.
   return [
     { url: base, changeFrequency: "weekly", priority: 1 },
     { url: `${base}/blog`, changeFrequency: "weekly", priority: 0.85 },
-    ...[
-      "how-to-make-a-monthly-budget",
-      "50-30-20-budget-rule-explained",
-      "how-much-emergency-fund-do-you-need",
-      "debt-snowball-vs-debt-avalanche",
-      "how-to-track-expenses-and-stop-overspending",
-    ].map((slug) => ({ url: `${base}/blog/${slug}`, changeFrequency: "monthly" as const, priority: 0.75 })),
+    ...blogPosts.map((post) => ({
+      url: `${base}/blog/${post.slug}`,
+      changeFrequency: "monthly" as const,
+      priority: 0.75,
+    })),
     {
       url: `${base}/budget-planner`,
       changeFrequency: "monthly",
