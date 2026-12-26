@@ -15,12 +15,12 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   if (!post) return { title: "Guide not found | MY MONEY FLOW" };
   const url = `${siteUrl}/blog/${post.slug}`;
   return {
-    title: `${post.title} | MY MONEY FLOW`,
+    title: post.seoTitle,
     description: post.description,
     alternates: { canonical: url },
     keywords: [post.primaryKeyword, ...post.secondaryKeywords],
     openGraph: {
-      title: post.title,
+      title: post.seoTitle,
       description: post.description,
       url,
       siteName: "MY MONEY FLOW",
@@ -28,7 +28,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
       publishedTime: `${post.publishedAt}T00:00:00.000Z`,
       modifiedTime: `${post.updatedAt}T00:00:00.000Z`,
     },
-    twitter: { card: "summary", title: post.title, description: post.description },
+    twitter: { card: "summary", title: post.seoTitle, description: post.description },
   };
 }
 
