@@ -5,6 +5,7 @@ const schema = z.object({
   YOUTUBE_CLIENT_ID: z.string().optional(),
   YOUTUBE_CLIENT_SECRET: z.string().optional(),
   YOUTUBE_REFRESH_TOKEN: z.string().optional(),
+  YOUTUBE_CHANNEL_ID: z.string().optional(),
   YOUTUBE_REDIRECT_URI: z.string().default("http://localhost"),
   YOUTUBE_CATEGORY_ID: z.string().default("27"),
   CHANNEL_NAME: z.string().default("The Real Cost of Living"),
