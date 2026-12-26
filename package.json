@@ -7,7 +7,8 @@
     "build": "next build",
     "start": "next start",
     "typecheck": "tsc --noEmit",
-    "test:ads-safety": "node --test tests/ads-consent-security.test.mjs"
+    "test:ads-safety": "node --test tests/ads-consent-security.test.mjs",
+    "test:e2e": "playwright test"
   },
   "dependencies": {
     "@supabase/supabase-js": "^2.49.1",
@@ -22,7 +23,8 @@
     "@types/node": "^22.13.10",
     "@types/react": "^19.0.10",
     "typescript": "^5.8.2",
-    "@types/three": "^0.174.0"
+    "@types/three": "^0.174.0",
+    "@playwright/test": "^1.66.1"
   },
   "overrides": { "next": { "postcss": "^8.5.23" } }
 }
