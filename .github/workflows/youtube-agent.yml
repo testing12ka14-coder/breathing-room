@@ -1,0 +1,66 @@
+name: Muse YouTube Agent
+
+on:
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: Research only; no paid render or upload
+        type: boolean
+        default: true
+  schedule:
+    - cron: "0 14 * * 2,5"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: muse-youtube-publisher
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 360
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: youtube-agent/package-lock.json
+      - name: Install FFmpeg
+        run: sudo apt-get update && sudo apt-get install -y ffmpeg
+      - name: Install dependencies
+        working-directory: youtube-agent
+        run: npm install
+      - name: Build and test
+        working-directory: youtube-agent
+        run: npm run build && npm test
+      - name: Run agent
+        working-directory: youtube-agent
+        env:
+          MODEL_API_KEY: ${{ secrets.MODEL_API_KEY }}
+          YOUTUBE_CLIENT_ID: ${{ secrets.YOUTUBE_CLIENT_ID }}
+          YOUTUBE_CLIENT_SECRET: ${{ secrets.YOUTUBE_CLIENT_SECRET }}
+          YOUTUBE_REFRESH_TOKEN: ${{ secrets.YOUTUBE_REFRESH_TOKEN }}
+          YOUTUBE_REDIRECT_URI: http://localhost
+          CHANNEL_NAME: The Real Cost of Living
+          AUTO_PUBLISH: ${{ vars.AUTO_PUBLISH || 'false' }}
+          PUBLISH_PRIVACY: ${{ vars.PUBLISH_PRIVACY || 'private' }}
+          MAX_VIDEO_BUDGET_USD: ${{ vars.MAX_VIDEO_BUDGET_USD || '0' }}
+          MAX_VIDEO_SECONDS_PER_RUN: ${{ vars.MAX_VIDEO_SECONDS_PER_RUN || '0' }}
+          YOUTUBE_CATEGORY_ID: "27"
+        run: |
+          if [ "${{ github.event_name }}" = "workflow_dispatch" ] && [ "${{ inputs.dry_run }}" = "true" ]; then
+            npm run agent:dry
+          else
+            npm run agent:run
+          fi
+      - name: Upload run artifacts
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: youtube-agent-run-${{ github.run_id }}
+          path: youtube-agent/artifacts/
+          if-no-files-found: ignore
+          retention-days: 14
