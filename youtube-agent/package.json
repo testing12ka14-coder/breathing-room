@@ -6,7 +6,7 @@
   "scripts": {
     "build": "tsc -p tsconfig.json",
     "test": "node --test dist/tests/*.test.js",
-    "youtube:auth": "node --env-file-if-exists=.env dist/src/auth.js",
+    "youtube:auth": "npm run build && node --env-file-if-exists=.env dist/src/auth.js",
     "agent:dry": "node --env-file-if-exists=.env dist/src/cli.js --dry-run",
     "agent:run": "node --env-file-if-exists=.env dist/src/cli.js"
   },
