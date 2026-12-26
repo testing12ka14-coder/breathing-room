@@ -31,11 +31,21 @@ jobs:
             "/blog/how-much-emergency-fund-do-you-need"
             "/blog/debt-snowball-vs-debt-avalanche"
             "/blog/how-to-track-expenses-and-stop-overspending"
-            "/expense-tracker"
             "/budget-planner"
+            "/50-30-20-budget-calculator"
+            "/debt-payoff-calculator"
+            "/emergency-fund-calculator"
+            "/expense-tracker"
+            "/savings-goal-calculator"
+            "/about"
+            "/privacy"
+            "/terms"
             "/sitemap.xml"
             "/robots.txt"
             "/ads.txt"
+            "/icon.svg"
+            "/apple-icon"
+            "/opengraph-image"
           )
           failed=0
           for path in "${urls[@]}"; do
@@ -53,6 +63,6 @@ jobs:
           {
             echo "### MY MONEY FLOW daily site health"
             echo "- Target: https://m-money-flow.vercel.app/"
-            echo "- Checks: homepage, blog hub, five articles, key tools, sitemap, robots and ads.txt"
-            echo "- This is an HTTP availability check, not a Google indexing or AdSense approval check."
+            echo "- Checks: homepage, blog hub and five articles, all six tool/guide pages, About, Privacy, Terms, sitemap, robots, ads.txt and local brand assets."
+            echo "- This is an HTTP availability check, not a Google indexing, consent, mobile UX or AdSense approval check."
           } >> "$GITHUB_STEP_SUMMARY"
