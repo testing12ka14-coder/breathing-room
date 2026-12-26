@@ -35,7 +35,7 @@ Self-contained TypeScript agent for an original US consumer-economics channel: h
 - npm run agent:dry — research and validate, no render or upload.
 - npm run agent:run — full paid render and public upload, requiring all explicit controls.
 
-## OAuth caveat
+## Production note\nMuse Video generates audio with each clip; narrator voice consistency can vary between clips. The workflow does not clone a real person’s voice. Review early outputs and, if a stable narrator is required, add a licensed reference voice track before scaling.\n\n## OAuth caveat
 Google documents that refresh tokens for an OAuth app left in Testing may expire after 7 days. Move the consent app to the appropriate production state and complete verification if Google requires it. YouTube upload requires OAuth 2.0, not an API key alone.
 
 ## Boundary
