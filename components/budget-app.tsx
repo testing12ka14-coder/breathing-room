@@ -9,6 +9,7 @@ import AllToolsPanel from "./all-tools-panel";
 import DailyBoost from "./daily-boost";
 import MoneyFaq from "./money-faq";
 import AdSlot from "./ad-slot";
+import { trackFirstUseEvent } from "@/lib/analytics-events.mjs";
 import {
   LOCALES,
   currencyForLocale,
@@ -385,6 +386,7 @@ export default function BudgetApp() {
       );
 
       localSaved = true;
+      trackFirstUseEvent("budget_saved");
       setHistory(nextHistory);
     } catch {
       setToast(
