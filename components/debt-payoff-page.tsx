@@ -171,6 +171,18 @@ export default function DebtPayoffPage() {
         </p>
       </section>
 
+      <section className="panel" aria-labelledby="debt-methods-guide">
+        <h2 id="debt-methods-guide">Compare Debt Snowball and Debt Avalanche</h2>
+        <p>
+          Choosing a repayment method involves more than comparing balances.
+          Read the guide to understand the trade-offs between paying the
+          smallest balance first and prioritizing the highest interest rate.
+        </p>
+        <a href="/blog/debt-snowball-vs-debt-avalanche">
+          Debt snowball vs. debt avalanche: compare the methods
+        </a>
+      </section>
+
       <section className="panel">
         <h2>Frequently Asked Questions</h2>
 
