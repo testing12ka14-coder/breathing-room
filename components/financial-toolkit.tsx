@@ -5,6 +5,7 @@ import { useEffect, useMemo, useState } from "react";
 import { formatCurrency } from "@/lib/currency";
 import { useAuth } from "./auth-provider";
 import { supabase } from "./supabase";
+import { trackFirstUseEvent } from "@/lib/analytics-events.mjs";
 
 type Goal = { id: string; name: string; target: number; saved: number; monthly: number; deadline: string };
 type Bill = { id: string; name: string; amount: number; due: string; paid: boolean };
@@ -391,6 +392,7 @@ export default function FinancialToolkit({
       goals: [{ id: id(), name: goal.name.trim(), target, saved, monthly: num(goal.monthly), deadline: goal.deadline }, ...d.goals]
     }));
 
+    trackFirstUseEvent("goal_added");
     setGoal({ name: "", target: "", saved: "", monthly: "", deadline: "" });
     setNotice("Savings goal added.");
   };
@@ -407,6 +409,7 @@ export default function FinancialToolkit({
         .sort((a, b) => a.due.localeCompare(b.due))
     }));
 
+    trackFirstUseEvent("bill_added");
     setBill({ name: "", amount: "", due: today() });
     setNotice("Bill added.");
   };
@@ -422,6 +425,7 @@ export default function FinancialToolkit({
       debts: [...d.debts, { id: id(), name: debt.name.trim(), balance: num(debt.balance), apr: num(debt.apr), payment: num(debt.payment) }]
     }));
 
+    trackFirstUseEvent("debt_added");
     setDebt({ name: "", balance: "", apr: "", payment: "" });
     setNotice("Debt added.");
   };
@@ -437,6 +441,7 @@ export default function FinancialToolkit({
       transactions: [{ id: id(), name: tx.name.trim(), category: tx.category, amount: num(tx.amount), date: tx.date }, ...d.transactions].slice(0, 1000)
     }));
 
+    trackFirstUseEvent("expense_recorded");
     setTx({ name: "", category: "Groceries", amount: "", date: today() });
     setNotice("Expense recorded.");
   };
@@ -452,6 +457,7 @@ export default function FinancialToolkit({
       subscriptions: [{ id: id(), name: sub.name.trim(), amount: num(sub.amount), frequency: sub.frequency, nextDate: sub.nextDate, active: true }, ...d.subscriptions]
     }));
 
+    trackFirstUseEvent("subscription_added");
     setSub({ name: "", amount: "", frequency: "monthly", nextDate: today() });
     setNotice("Subscription added.");
   };
