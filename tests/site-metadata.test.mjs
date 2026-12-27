@@ -23,3 +23,23 @@ test("the sitemap derives article URLs from the published blog data", async () =
   assert.match(sitemap, /blogPosts\.map\(\(post\)/);
   assert.doesNotMatch(sitemap, /"how-to-make-a-monthly-budget"/);
 });
+
+
+test("core planning tools link back to their matching money guides", async () => {
+  const [budget, rule, debt, emergency, expenses, savings] = await Promise.all([
+    read("../components/budget-planner-guide.tsx"),
+    read("../app/50-30-20-budget-calculator/page.tsx"),
+    read("../components/debt-payoff-page.tsx"),
+    read("../app/emergency-fund-calculator/page.tsx"),
+    read("../components/expense-tracker-page.tsx"),
+    read("../components/savings-goal-page.tsx"),
+  ]);
+
+  assert.match(budget, /href="\/blog\/how-to-make-a-monthly-budget"/);
+  assert.match(rule, /href="\/blog\/50-30-20-budget-rule-explained"/);
+  assert.match(debt, /href="\/blog\/debt-snowball-vs-debt-avalanche"/);
+  assert.match(emergency, /href="\/blog\/how-much-emergency-fund-do-you-need"/);
+  assert.match(expenses, /href="\/blog\/how-to-track-expenses-and-stop-overspending"/);
+  assert.match(savings, /href="\/blog\/how-to-make-a-monthly-budget"/);
+  assert.match(savings, /href="\/blog\/how-much-emergency-fund-do-you-need"/);
+});
