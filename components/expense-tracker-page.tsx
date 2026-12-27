@@ -159,6 +159,18 @@ export default function ExpenseTrackerPage() {
         </p>
       </section>
 
+      <section className="panel" aria-labelledby="expense-tracking-guide">
+        <h2 id="expense-tracking-guide">Read the Expense Tracking Guide</h2>
+        <p>
+          A simple routine can make spending records more useful. Read how to
+          choose categories, review purchases and spot patterns without
+          tracking every penny forever.
+        </p>
+        <a href="/blog/how-to-track-expenses-and-stop-overspending">
+          How to track expenses and find where your money goes
+        </a>
+      </section>
+
       <section className="panel">
         <h2>Frequently asked questions</h2>
 
