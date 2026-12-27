@@ -30,7 +30,7 @@
 - `docs/operating/METRICS.md` (updated)
 - `docs/operating/log/2026-12-27-first-use-measurement.md` (new)
 - Branch: `analytics/first-use-measurement-spec`
-- PR: to be opened after documentation checks; no existing open PR specifically owns the measurement specification.
+- PR #55: https://github.com/testing12ka14-coder/breathing-room/pull/55 (open; owner review required).
 
 ## Tests / release status
 - Documentation-only change; no application tests were run locally.
