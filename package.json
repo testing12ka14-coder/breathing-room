@@ -7,7 +7,8 @@
     "build": "next build",
     "start": "next start",
     "typecheck": "tsc --noEmit",
-    "test:ads-safety": "node --test tests/ads-consent-security.test.mjs"
+    "test:ads-safety": "node --test tests/ads-consent-security.test.mjs",
+    "test:analytics": "node --test tests/analytics-events.test.mjs"
   },
   "dependencies": {
     "@supabase/supabase-js": "^2.49.1",
@@ -24,5 +25,9 @@
     "typescript": "^5.8.2",
     "@types/three": "^0.174.0"
   },
-  "overrides": { "next": { "postcss": "^8.5.23" } }
+  "overrides": {
+    "next": {
+      "postcss": "^8.5.23"
+    }
+  }
 }
