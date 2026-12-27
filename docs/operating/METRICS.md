@@ -7,8 +7,8 @@
 | Indexed priority pages | Priority canonical URLs with indexed verdict | URL Inspection | Record inspection date and URL |
 | Landing sessions | Sessions by landing page/channel | GA4 | Consent-gated; verify collection |
 | Consent acceptance rate | Accepted analytics choices / all recorded choices | Consent events or privacy-safe aggregate | Do not infer from missing GA4 data |
-| First-value activation | Visitor completes a defined core planner/tool action | Product event instrumentation | Define event and test it end-to-end first |
-| Return usage | Returning users completing another meaningful action | Analytics/product events | State identity and consent limitations |
+| First-value activation | Consented visitor completes a defined core planner/tool action; v1 primary event is `budget_saved` | GA4 product events, only after explicit analytics consent | Consent-limited; never infer unmeasured visitors. See `FIRST_USE_MEASUREMENT_SPEC.md`. |
+| Return usage | Returning consented users completing another meaningful action | GA4 product events, only after explicit analytics consent | Consent-limited; do not add User-ID or financial payloads in v1. |
 | Ad revenue | Actual recorded AdSense earnings | AdSense | Never estimate as earned revenue |
 | Revenue per 1,000 pageviews | Actual revenue / eligible pageviews × 1,000 | AdSense + analytics | Only when data definitions align |
 | Contribution margin | Revenue less attributable variable costs | Verified finance data | Include API, hosting, payment and acquisition costs |
