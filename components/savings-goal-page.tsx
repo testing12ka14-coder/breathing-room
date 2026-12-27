@@ -294,6 +294,24 @@ export default function SavingsGoalPage() {
           </li>
         </ul>
       </section>
+
+      <section className="panel" aria-labelledby="savings-planning-guide">
+        <h2 id="savings-planning-guide">Plan Savings Alongside Your Monthly Budget</h2>
+        <p>
+          A savings target is easier to review when it fits your income,
+          essential costs and other priorities. Read the monthly budgeting
+          guide for a practical example and a simple review routine.
+        </p>
+        <a href="/blog/how-to-make-a-monthly-budget">
+          How to make a monthly budget you can actually stick to
+        </a>
+        <p>
+          If your goal is a cash buffer for unexpected costs, read
+          <a href="/blog/how-much-emergency-fund-do-you-need">
+            {" "}the emergency fund planning guide
+          </a>.
+        </p>
+      </section>
     </main>
   );
 }

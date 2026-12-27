@@ -174,6 +174,17 @@ export default function EmergencyFundCalculatorPage() {
         </p>
       </section>
 
+      <section className="panel" aria-labelledby="emergency-fund-guide">
+        <h2 id="emergency-fund-guide">Read the Emergency Fund Planning Guide</h2>
+        <p>
+          Learn how to choose a starting target, estimate essential expenses,
+          and adjust a cash buffer as your income and responsibilities change.
+        </p>
+        <a href="/blog/how-much-emergency-fund-do-you-need">
+          How much emergency fund do you need?
+        </a>
+      </section>
+
       <section className="panel">
         <h2>Frequently asked questions</h2>
         <h3>How much should an emergency fund cover?</h3>

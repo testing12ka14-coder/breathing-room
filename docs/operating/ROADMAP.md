@@ -3,19 +3,18 @@
 ## Current stage
 Live product; organic acquisition and activation validation. The approved dashboard is final. The immediate bottleneck is non-brand discovery and measurable first use, not redesign or more features.
 
-## Verified baseline (2026-12-26)
+## Verified baseline (2026-12-27)
 
 - Production URL: https://m-money-flow.vercel.app/
-- Search Console complete 28-day window (2026-11-26 to 2026-12-23, Pacific Time): query rows were branded only — `my money flow` 3 clicks / 8 impressions / average position 5.3; `mymoneyflow` 0 / 4 / 7.8. No non-brand query rows returned.
-- Page report: homepage 5 clicks / 16 impressions / position 5; `/expense-tracker` 1 click / 5 impressions / position 10.
-- Country report: Pakistan 6 clicks / 11 impressions; USA 0 clicks / 1 impression; UK did not appear in returned rows. These very small counts are directional, not stable market estimates.
-- Google URL inspection: homepage, blog hub, all five blog posts, expense tracker, emergency-fund calculator and About are indexed. Budget planner, debt payoff calculator and savings-goal calculator are discovered-not-indexed. 50/30/20 calculator, Privacy and Terms are currently unknown to Google. Indexed pages inspected have matching declared and Google-selected canonicals.
-- GA4 page performance and event/conversion reports for the same 28-day period returned zero rows. The GA4 property/stream is connected and Admin reports no setup issues; analytics loads only after explicit visitor consent. Three configured key events (`close_convert_lead`, `qualify_lead`, `purchase`) do not represent MY MONEY FLOW first-value actions. This is not proof of zero visitors.
-- Existing technical crawl recorded 16/16 pages HTTP 200 and zero page-level SEO issues. Lighthouse/Core Web Vitals and full mobile UX testing were not completed.
-- Five source-backed articles are published under the Next.js `/blog` hub; the blog hub and all five articles are now indexed. The WordPress.com blog is suspended and is not an active distribution channel.
-- Ads remain disabled. AdSense review, if still pending, is not approval; the analytics prompt is not an advertising CMP.
-- PR #52 guest planner/analytics browser tests have passing Quality, CodeQL, weekly quality, browser and Vercel Preview checks, but remain open/unmerged.
-- OpenHands scheduled workflow PR #53 remains draft and cost-gated. Owner budget is $0; do not enable paid runs.
+- Search Console complete 28-day window (2026-11-27 to 2026-12-24, Pacific Time): query/page report returned four rows, all branded. `my money flow` on the homepage: 3 clicks / 8 impressions / position 5.3. `mymoneyflow`: homepage 0 / 3 / 8.0, About 0 / 3 / 7.0, Expense Tracker 0 / 4 / 7.8. No non-brand query rows returned.
+- Page report for the same window: homepage 5 clicks / 16 impressions / position 5.0; `/expense-tracker` 1 / 8 / 9.3; `/about` 0 / 3 / 7.0. Counts are small and directional.
+- Google URL inspection: homepage, blog hub, all five blog articles, About, emergency-fund calculator and expense tracker are indexed. Budget planner, 50/30/20 calculator, debt payoff calculator, savings-goal calculator, Privacy and Terms are discovered but not indexed. Indexed pages inspected have matching Google-selected and declared canonicals. Google decides whether discovered pages are indexed.
+- Latest site crawl: 16 pages returned HTTP 200, each with one H1, and zero reported page-level SEO issues. Word counts ranged from 382 on the blog hub to 2,318 on the homepage. A clean crawl does not establish rankings or Core Web Vitals.
+- Mobile QA: PR #59 added automated checks for 11 public routes at a 390px viewport, horizontal overflow, visible form-control labels and keyboard focus. It merged to main as `a06e0db7` and its production CI checks passed. This is automated regression coverage, not a manual visual review or Lighthouse report.
+- GA4 is connected and analytics remains consent-gated. PR #57's fixed-name, no-parameter product events are deployed, but a real consented production session has not yet verified event delivery. Empty GA4 reports are not proof of zero visitors.
+- Saved US keyword research from 2026-12-21 contains 11 terms. Highest relevant saved estimates include budget planner 18,100/month (KD 27), debt payoff calculator 18,100 (KD 27), emergency fund calculator 5,400 (KD 14), savings goal calculator 4,400 (KD 44), expense tracker 6,600 (KD 33), and 50/30/20 rule 1,000 (KD 21). These are cached estimates, not current first-party demand. OpenSEO has 3 credits remaining, so no new paid keyword research was run.
+- PRs #54, #55, #57 and #59 are merged. Main production revision is `a06e0db7a6072b45152a0693dd437a8263f5703f`. PR #60 adds reciprocal links between the six core tool pages and their matching existing guides, with regression tests. It is open and must pass CI before merge.
+- Ads remain disabled. Custom-domain purchase, paid promotion, paid research and paid automation remain out of scope. Owner budget is $0.
 
 ## Priority order
 
