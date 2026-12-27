@@ -314,7 +314,3 @@ export default function SavingsGoalPage() {
       </section>
     </main>
   );
-}      </section>
-    </main>
-  );
-}
