@@ -182,6 +182,18 @@ export default function BudgetRuleCalculatorPage() {
           </ul>
         </section>
 
+        <section className="panel" aria-labelledby="budget-rule-guide">
+          <h2 id="budget-rule-guide">Read the 50/30/20 Budget Rule Guide</h2>
+          <p>
+            The percentage split is a starting point, not a rule every household
+            can follow. Read when to adjust the method and how to apply it to
+            take-home income.
+          </p>
+          <a href="/blog/50-30-20-budget-rule-explained">
+            How the 50/30/20 budget rule works and when to adjust it
+          </a>
+        </section>
+
         <section className="panel">
           <h2>Frequently asked questions</h2>
           <h3>What is the 50/30/20 budget rule?</h3>
