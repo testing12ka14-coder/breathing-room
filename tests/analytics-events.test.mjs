@@ -74,3 +74,18 @@ test("server-side execution is a safe no-op", () => {
     else globalThis.window = previous;
   }
 });
+
+test("withdrawing consent stops subsequent first-use events immediately", () => {
+  let consent = "granted";
+  const calls = [];
+  globalThis.window = {
+    localStorage: { getItem: () => consent },
+    gtag: (...args) => calls.push(args),
+  };
+
+  trackFirstUseEvent("budget_saved");
+  consent = "denied";
+  trackFirstUseEvent("goal_added");
+
+  assert.deepEqual(calls, [["budget_saved"]]);
+});
