@@ -227,6 +227,17 @@ export default function BudgetPlannerGuide() {
         </p>
       </section>
 
+      <section className="panel" aria-labelledby="monthly-budget-guide-reading">
+        <h2 id="monthly-budget-guide-reading">Read the Monthly Budgeting Guide</h2>
+        <p>
+          Want a step-by-step walkthrough with an example budget and a review
+          routine? Read our guide to making a monthly budget you can maintain.
+        </p>
+        <a href="/blog/how-to-make-a-monthly-budget">
+          How to make a monthly budget you can actually stick to
+        </a>
+      </section>
+
       <section className="panel">
         <h2>Start Planning Your Money</h2>
         <p className="sub">
