@@ -7,7 +7,8 @@
     "build": "next build",
     "start": "next start",
     "typecheck": "tsc --noEmit",
-    "test:ads-safety": "node --test tests/ads-consent-security.test.mjs"
+    "test:ads-safety": "node --test tests/ads-consent-security.test.mjs",
+    "test:site-metadata": "node --test tests/site-metadata.test.mjs"
   },
   "dependencies": {
     "@supabase/supabase-js": "^2.49.1",

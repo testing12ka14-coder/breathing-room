@@ -22,6 +22,8 @@ jobs:
         run: npm ci --no-audit --no-fund
       - name: Run advertising and consent safety checks
         run: npm run test:ads-safety
+      - name: Run site metadata and sitemap integrity checks
+        run: npm run test:site-metadata
       - name: Audit dependencies for moderate, high, and critical vulnerabilities
         run: npm audit --audit-level=moderate
       - name: Check TypeScript
@@ -35,7 +37,7 @@ jobs:
           NEXT_PUBLIC_SITE_URL: https://m-money-flow.vercel.app
           NEXT_PUBLIC_SUPABASE_URL: https://example.supabase.co
           NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY: ci-placeholder-key
-      - name: Smoke-test production response and security headers
+      - name: Smoke-test production routes and security headers
         run: |
           npm run start > /tmp/my-money-flow-next.log 2>&1 &
           server_pid=$!
@@ -46,6 +48,18 @@ jobs:
             sleep 1
           done
           if [ "$ready" -ne 1 ]; then cat /tmp/my-money-flow-next.log; echo "Production server did not become ready."; exit 1; fi
+          for path in             /             /blog             /blog/how-to-make-a-monthly-budget             /blog/50-30-20-budget-rule-explained             /blog/how-much-emergency-fund-do-you-need             /blog/debt-snowball-vs-debt-avalanche             /blog/how-to-track-expenses-and-stop-overspending             /budget-planner             /50-30-20-budget-calculator             /debt-payoff-calculator             /emergency-fund-calculator             /expense-tracker             /savings-goal-calculator             /about             /privacy             /terms             /sitemap.xml             /robots.txt             /ads.txt             /icon.svg             /apple-icon             /opengraph-image; do
+            code="$(curl --silent --show-error --location --max-time 20 --output /dev/null --write-out '%{http_code}' "http://127.0.0.1:3000$path" || true)"
+            printf '%-58s %s\n' "$path" "${code:-000}"
+            if [[ "$code" != "200" ]]; then echo "Route failed: $path"; cat /tmp/my-money-flow-next.log; exit 1; fi
+          done
+          sitemap="$(curl --fail --silent http://127.0.0.1:3000/sitemap.xml)"
+          for slug in             how-to-make-a-monthly-budget             50-30-20-budget-rule-explained             how-much-emergency-fund-do-you-need             debt-snowball-vs-debt-avalanche             how-to-track-expenses-and-stop-overspending; do
+            if ! grep -Fq "https://m-money-flow.vercel.app/blog/$slug" <<< "$sitemap"; then
+              echo "Sitemap is missing blog post: $slug"
+              exit 1
+            fi
+          done
           curl --silent --show-error --dump-header /tmp/my-money-flow-headers.txt --output /dev/null http://127.0.0.1:3000/
           for header in content-security-policy strict-transport-security x-content-type-options x-frame-options referrer-policy permissions-policy; do
             if ! grep -qi "^$header:" /tmp/my-money-flow-headers.txt; then echo "Missing required security header: $header"; exit 1; fi
