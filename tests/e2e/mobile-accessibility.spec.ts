@@ -73,7 +73,7 @@ test.describe("mobile layout and accessible controls", () => {
 
       expect(unnamedControls, `Accessible names on ${route}`).toEqual([]);
     }
-  }
+  });
 });
 
 test("keyboard navigation exposes a visible focus indicator", async ({ page }) => {
