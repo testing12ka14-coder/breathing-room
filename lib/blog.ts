@@ -163,7 +163,7 @@ export const blogPosts: BlogPost[] = [
     description: "Compare the debt snowball and debt avalanche methods, see how interest and motivation affect repayment, and build a clear payoff plan.",
     excerpt: "The snowball method gives you quicker visible wins. The avalanche method usually directs extra money toward the highest interest rate first. The best plan is the one you can keep following while staying current on every required payment.",
     category: "Debt",
-    readTime: "3 min read",
+    readTime: "4 min read",
     publishedAt: "2026-12-24",
     updatedAt: "2026-12-28",
     primaryKeyword: "debt snowball vs debt avalanche",
@@ -181,6 +181,10 @@ export const blogPosts: BlogPost[] = [
       { type: "p", text: "Imagine three balances: $450 at 18% APR, $1,200 at 9% APR and $3,000 at 24% APR. The snowball targets the $450 balance first. The avalanche targets the $3,000 balance at 24% first. Both strategies still require minimum payments on all three accounts. The example ignores fees, promotional terms and changes in rates, so it is for explaining the order rather than predicting an exact payoff date." },
       { type: "h2", text: "Which method is better?" },
       { type: "p", text: "If reducing interest is your strongest priority and you can stick with a slower first milestone, the avalanche is a sensible starting point. If clearing a small account would help you stay engaged, the snowball may be easier to maintain. A plan that looks optimal on paper but gets abandoned can cost more than a slightly less efficient plan that you actually follow." },
+      { type: "callout", title: "Snowball vs. avalanche at a glance", text: "Snowball: smallest balance first, fastest first payoff, possibly more interest overall. Avalanche: highest interest rate first, usually less interest overall, possibly a slower first payoff. Both methods keep required payments current on every account and roll each cleared payment into the next target debt." },
+      { type: "h2", text: "Can you combine the two methods?" },
+      { type: "p", text: "Yes, and many people do. One common hybrid is to clear one or two very small balances first for momentum, then switch to highest-rate order for the remaining debts. Another is to follow the avalanche but pause to deal with a balance whose promotional rate is about to expire, because the rate after the promotion may matter more than the rate today. If you use a hybrid, write down the order you chose and the reason, so the plan stays deliberate rather than changing with every statement." },
+      { type: "p", text: "Whichever order you pick, recheck it when something material changes: a rate rises, a promotional period ends, a new essential expense appears or your income drops. Reordering the target list is not failure. Missing required payments because the extra payment was set too high is the outcome to avoid, since late fees and penalty terms can undo the benefit of either method." },
       { type: "h2", text: "Check the details before sending extra payments" },
       { type: "ul", items: ["Bring any overdue or priority household obligations into view first. Housing, utilities, taxes and court-ordered payments can have consequences that differ from ordinary unsecured debt.", "Check interest rates, promotional end dates, fees and minimum-payment rules in the original account terms.", "Confirm whether extra payments reduce principal immediately and whether any early-repayment fee applies.", "Avoid taking on new high-cost borrowing to make the plan appear faster.", "If you cannot afford minimum payments, contact the lender early and seek reputable nonprofit or government-backed debt guidance in your country."] },
       { type: "h2", text: "Build a plan you can track" },
@@ -189,7 +193,8 @@ export const blogPosts: BlogPost[] = [
     faqs: [
       { question: "Does the debt avalanche save more money?", answer: "When rates and fees remain stable and other terms are equal, paying extra toward the highest-rate balance first generally reduces total interest compared with targeting lower-rate balances first." },
       { question: "Is the debt snowball a bad idea?", answer: "No. It can create early progress by clearing smaller balances first. That motivation may help some people follow the plan consistently, even if the interest cost can be higher." },
-      { question: "Should I stop paying minimums on other debts?", answer: "No. Keep required payments current on every account while directing extra money toward the selected target debt." }
+      { question: "Should I stop paying minimums on other debts?", answer: "No. Keep required payments current on every account while directing extra money toward the selected target debt." },
+      { question: "Can I switch between the snowball and avalanche methods?", answer: "Yes. Some people clear a small balance or two first for momentum, then switch to paying the highest interest rate first. What matters is keeping required payments current and having a written order you can follow." }
     ],
     sources: [
       { label: "Your Money, Your Goals toolkit", publisher: "Consumer Financial Protection Bureau", url: "https://www.consumerfinance.gov/consumer-tools/educator-tools/your-money-your-goals/toolkit/" },
@@ -205,7 +210,7 @@ export const blogPosts: BlogPost[] = [
     description: "Learn a simple expense-tracking routine, useful spending categories and a weekly review that can reveal patterns without tracking every penny forever.",
     excerpt: "Most people can remember the big bills. It is the smaller, repeated purchases and irregular costs that make a monthly total hard to explain. A short tracking exercise can show where the money is actually going.",
     category: "Spending",
-    readTime: "3 min read",
+    readTime: "4 min read",
     publishedAt: "2026-12-24",
     updatedAt: "2026-12-28",
     primaryKeyword: "how to track expenses",
@@ -225,13 +230,19 @@ export const blogPosts: BlogPost[] = [
       { type: "p", text: "Suppose the records show that takeaway meals cost more than expected. You could set a weekly limit, plan a few easier meals or keep the amount and reduce a different flexible category. There is no need to cut everything at once. Choose one change, test it for a month and see whether it is realistic." },
       { type: "h2", text: "Make the weekly review short" },
       { type: "p", text: "Once a week, check that transactions are recorded, compare category totals with the plan and look ahead to bills due before the next payday. At month-end, update the budget using the actual numbers. The routine should take less time as the categories and habits become familiar." },
+      { type: "callout", title: "A two-week example", text: "Suppose two weeks of tracking show $96 of takeaway meals, $54 of convenience-store top-ups and three subscriptions totalling $41 a month that nobody in the household still uses. None of those figures is automatically a problem. Together they explain $150 of spending in half a month that the original budget never mentioned, which is exactly the kind of gap tracking is meant to surface. These are illustrative figures, not typical or recommended amounts." },
+      { type: "h2", text: "Audit subscriptions and automatic renewals" },
+      { type: "p", text: "Recurring charges are easy to miss because they do not require a decision each month. Once during your tracking period, list every subscription, membership and automatic renewal with its price and renewal date, including annual plans that will not appear in a single month of statements. For each one, ask whether anyone still uses it and whether a cheaper tier would do. Cancel through the provider rather than simply blocking the payment, and keep the cancellation confirmation." },
+      { type: "h2", text: "Tracking shared or household spending" },
+      { type: "p", text: "If more than one person spends from the same budget, agree on the categories and who records what before you start. A simple rule works well: whoever pays records it the same day, and shared costs go in shared categories while personal spending stays separate. Review the totals together without turning the exercise into a scorecard. The goal is a shared picture of where money goes, not a verdict on individual purchases." },
       { type: "h2", text: "Protect your financial information" },
       { type: "p", text: "A manual tracker should only need the details required to understand spending. Avoid entering full card numbers, bank passwords, account credentials or other sensitive identifiers into notes or spreadsheets. If you use a digital tool, read its privacy information and understand where your entries are stored. MY MONEY FLOW uses manual entries and does not connect to bank accounts or initiate payments." }
     ],
     faqs: [
       { question: "How long should I track my expenses?", answer: "Try two weeks to spot early patterns, then continue for a full month to include bills, pay cycles and recurring charges. Repeat the exercise when your circumstances change." },
       { question: "What is the easiest way to track daily expenses?", answer: "Use a notebook, spreadsheet or manual tracker that you can update quickly. Record the date, amount and a consistent category, then review totals once a week." },
-      { question: "Do I need to track every small purchase?", answer: "For a useful picture, include purchases that affect your spending totals. You can keep the notes simple; the purpose is to see patterns rather than create extra work." }
+      { question: "Do I need to track every small purchase?", answer: "For a useful picture, include purchases that affect your spending totals. You can keep the notes simple; the purpose is to see patterns rather than create extra work." },
+      { question: "What should I do with subscriptions I find while tracking?", answer: "List each recurring charge with its price and renewal date, check whether it is still used, and cancel unwanted ones through the provider. Keep the cancellation confirmation in case a charge appears again." }
     ],
     sources: [
       { label: "Track your spending with this easy tool", publisher: "Consumer Financial Protection Bureau", url: "https://www.consumerfinance.gov/archive/blog/track-your-spending-with-this-easy-tool/" },
