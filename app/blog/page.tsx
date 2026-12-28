@@ -46,6 +46,7 @@ export default function BlogIndexPage() {
           <Link href="/">Budget planner</Link>
           <Link href="/expense-tracker">Expense tracker</Link>
           <Link href="/about">About</Link>
+          <Link href="/contact">Contact</Link>
         </nav>
       </header>
       <section className="blog-hero">
@@ -90,7 +91,7 @@ export default function BlogIndexPage() {
         </ul>
       </section>
       <footer className="blog-footer">
-        <strong>MY MONEY FLOW</strong> publishes educational money-management content and free planning tools. Calculator results are estimates based on the information entered. Content is general education, not individualized financial, tax, legal or investment advice. <Link href="/privacy">Privacy</Link> · <Link href="/terms">Terms</Link>
+        <strong>MY MONEY FLOW</strong> publishes educational money-management content and free planning tools. Calculator results are estimates based on the information entered. Content is general education, not individualized financial, tax, legal or investment advice. <Link href="/about">About</Link> · <Link href="/contact">Contact</Link> · <Link href="/privacy">Privacy</Link> · <Link href="/terms">Terms</Link>
       </footer>
     </main>
   );

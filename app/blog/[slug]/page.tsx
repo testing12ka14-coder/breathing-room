@@ -102,7 +102,7 @@ export default async function BlogArticlePage({ params }: { params: Promise<{ sl
         <div className="blog-card-meta"><span>{post.category}</span><span>{post.readTime}</span></div>
         <h1>{post.title}</h1>
         <p className="blog-article-deck">{post.excerpt}</p>
-        <div className="blog-byline"><span>Written by MY MONEY FLOW</span><span>Published {post.publishedAt}</span><span>Updated {post.updatedAt}</span></div>
+        <div className="blog-byline"><span>By the MY MONEY FLOW editorial team</span><span><Link href="/about">Editorial policy</Link></span><span><Link href="/contact">Corrections</Link></span><span>Published {post.publishedAt}</span><span>Updated {post.updatedAt}</span></div>
       </header>
       <div className="blog-article-layout">
         <article className="blog-article-body">
@@ -154,7 +154,7 @@ export default async function BlogArticlePage({ params }: { params: Promise<{ sl
           </div>
         </aside>
       </div>
-      <footer className="blog-footer"><Link href="/blog">Back to all money guides</Link> · <Link href="/privacy">Privacy</Link> · <Link href="/terms">Terms</Link></footer>
+      <footer className="blog-footer"><Link href="/blog">Back to all money guides</Link> · <Link href="/about">About</Link> · <Link href="/contact">Contact</Link> · <Link href="/privacy">Privacy</Link> · <Link href="/terms">Terms</Link></footer>
     </main>
   );
 }

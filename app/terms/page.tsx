@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { CONTACT_EMAIL } from "@/lib/contact";
 
 const siteUrl = (process.env.NEXT_PUBLIC_SITE_URL || "https://m-money-flow.vercel.app").replace(/\/$/, "");
 
@@ -10,7 +11,7 @@ export const metadata: Metadata = {
 };
 
 
-const contact = process.env.NEXT_PUBLIC_CONTACT_EMAIL;
+const contact = CONTACT_EMAIL;
 
 export default function Terms() {
   return (
@@ -135,11 +136,9 @@ export default function Terms() {
 
       <h2>10. Contact</h2>
       <p>
-        {contact ? (
-          <a href={`mailto:${contact}`}>{contact}</a>
-        ) : (
-          "A support contact email will be added when available."
-        )}
+        For questions about these terms or the service, email{" "}
+        <a href={`mailto:${contact}`}>{contact}</a> or use the{" "}
+        <a href="/contact">contact page</a>.
       </p>
 
       <h2>11. Updates to these terms</h2>
@@ -150,7 +149,7 @@ export default function Terms() {
         the revised terms, to the extent permitted by law.
       </p>
 
-      <p>Last updated: December 16, 2026</p>
+      <p>Last updated: December 27, 2026</p>
     </main>
   );
 }

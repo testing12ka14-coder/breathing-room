@@ -54,3 +54,26 @@ test("core planning tools link back to their matching money guides", async () =>
     assert.match(blog, new RegExp(`slug: "${slug}"`));
   }
 });
+
+test("contact page, trust links, and editorial policy are published", async () => {
+  const [contact, footer, layout, sitemap, privacy, terms, about] = await Promise.all([
+    read("../app/contact/page.tsx"),
+    read("../components/site-footer.tsx"),
+    read("../app/layout.tsx"),
+    read("../app/sitemap.ts"),
+    read("../app/privacy/page.tsx"),
+    read("../app/terms/page.tsx"),
+    read("../app/about/page.tsx"),
+  ]);
+
+  assert.match(contact, /CONTACT_EMAIL/);
+  assert.match(layout, /<SiteFooter \/>/);
+  for (const href of ["/blog", "/about", "/contact", "/privacy", "/terms"]) {
+    assert.match(footer, new RegExp(`href="${href}"`));
+  }
+  assert.match(sitemap, /\/contact/);
+  assert.doesNotMatch(privacy, /will be added when available/);
+  assert.doesNotMatch(terms, /will be added when available/);
+  assert.match(about, /Editorial policy/);
+  assert.match(about, /Who runs MY MONEY FLOW/);
+});

@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { CONTACT_EMAIL } from "@/lib/contact";
 
 const siteUrl = (process.env.NEXT_PUBLIC_SITE_URL || "https://m-money-flow.vercel.app").replace(/\/$/, "");
 
@@ -10,7 +11,7 @@ export const metadata: Metadata = {
 };
 
 
-const contact = process.env.NEXT_PUBLIC_CONTACT_EMAIL;
+const contact = CONTACT_EMAIL;
 
 export default function Privacy() {
   return (
@@ -155,11 +156,11 @@ export default function Privacy() {
 
       <h2>10. Contact</h2>
       <p>
-        {contact ? (
-          <a href={`mailto:${contact}`}>{contact}</a>
-        ) : (
-          "A privacy contact email will be added when available."
-        )}
+        For privacy questions or requests, email{" "}
+        <a href={`mailto:${contact}`}>{contact}</a> or use the{" "}
+        <a href="/contact">contact page</a>. If your request relates to an
+        account, please write from the email address associated with that
+        account.
       </p>
 
       <h2>11. Policy updates</h2>
@@ -168,7 +169,7 @@ export default function Privacy() {
         services, or applicable requirements change.
       </p>
 
-      <p>Last updated: December 21, 2026</p>
+      <p>Last updated: December 27, 2026</p>
     </main>
   );
 }
