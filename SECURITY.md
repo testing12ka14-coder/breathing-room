@@ -32,9 +32,13 @@ session tokens, API keys, or other secrets.
 
 Before enabling account sync on a production deployment:
 
-1. Confirm Row Level Security is enabled on both `public.budgets` and
-   `public.financial_toolkits`, and verify that SELECT, INSERT, and UPDATE
-   policies restrict rows to `auth.uid() = user_id`.
+1. Run the current `supabase/schema.sql` in the Supabase SQL editor (it
+   does not apply itself), then confirm Row Level Security is enabled on
+   both `public.budgets` and `public.financial_toolkits`, and verify that
+   SELECT, INSERT, UPDATE, and DELETE policies restrict rows to
+   `auth.uid() = user_id`. Also confirm the `delete_own_account()`
+   function exists; without it, in-app account deletion can only erase
+   cloud rows and the sign-in must be removed manually.
 2. Use only the publishable/anon key in Vercel environment variables. If a
    service-role key or database password was ever exposed publicly, rotate it.
 3. Keep email confirmation enabled and configure the production site URL plus
