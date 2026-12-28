@@ -162,6 +162,19 @@ export default function Privacy() {
         and backup files secure. Do not enter bank passwords, full
         card numbers, or other highly sensitive information into the planner.
       </p>
+      <p>
+        If you have an account, you can delete your account and cloud
+        data from the account window after signing in: open your
+        account, choose &ldquo;Delete account and data&rdquo;, and type
+        DELETE to confirm. This deletes your cloud budget and toolkit
+        data and removes this account&apos;s data from the device you
+        are using. If automatic removal of the sign-in itself cannot
+        be completed, the site will tell you on screen; email{" "}
+        <a href={`mailto:${contact}`}>{contact}</a> from your account
+        address and the remaining login will be deleted for you. Data
+        stored only in another browser or device, and backup files you
+        exported, remain under your control until you clear them.
+      </p>
 
       <h2>9. Financial disclaimer</h2>
       <p>
@@ -185,7 +198,7 @@ export default function Privacy() {
         services, or applicable requirements change.
       </p>
 
-      <p>Last updated: December 27, 2026</p>
+      <p>Last updated: December 28, 2026</p>
     </main>
   );
 }

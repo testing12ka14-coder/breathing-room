@@ -10,6 +10,8 @@ import DailyBoost from "./daily-boost";
 import MoneyFaq from "./money-faq";
 import AdSlot from "./ad-slot";
 import { trackFirstUseEvent } from "@/lib/analytics-events.mjs";
+import { calculateMoneyFlowScore } from "@/lib/money-flow-score.mjs";
+import { CONTACT_EMAIL } from "@/lib/contact";
 import {
   LOCALES,
   currencyForLocale,
@@ -110,6 +112,8 @@ export default function BudgetApp() {
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [authBusy, setAuthBusy] = useState(false);
+  const [deleteConfirm, setDeleteConfirm] = useState("");
+  const [deleteBusy, setDeleteBusy] = useState(false);
   const [saveBusy, setSaveBusy] = useState(false);
   const [cloudLoading, setCloudLoading] = useState(false);
   const [currency, setCurrency] = useState("USD");
@@ -249,32 +253,27 @@ export default function BudgetApp() {
   const monthlyCushion =
     essentials > 0 ? nums.emergencyFund / essentials : 0;
 
-  const cashFlowPoints =
-    nums.income > 0
-      ? Math.max(
-          0,
-          Math.min(40, (left / nums.income) * 100)
-        )
-      : 0;
-
-  const savingsPoints = Math.max(
-    0,
-    Math.min(30, (savingsRate / 0.2) * 30)
-  );
-
-  const cushionPoints = Math.max(
-    0,
-    Math.min(30, (monthlyCushion / 3) * 30)
-  );
+  // Overspending caps the score below 40 (see lib/money-flow-score.mjs):
+  // a plan that spends more than the income must not read as stable
+  // just because the savings rate and cushion look good on paper.
+  const {
+    cashFlowPoints,
+    savingsPoints,
+    cushionPoints,
+    overspending,
+    score: moneyFlowScore,
+  } = calculateMoneyFlowScore({
+    income: nums.income,
+    left,
+    savingsRate,
+    monthlyCushion,
+  });
 
   const scoreReady = nums.income > 0 && essentials > 0;
 
-  const moneyFlowScore = Math.round(
-    cashFlowPoints + savingsPoints + cushionPoints
-  );
-
-  const scoreLabel =
-    moneyFlowScore >= 80
+  const scoreLabel = overspending
+    ? "Spending above income"
+    : moneyFlowScore >= 80
       ? "Strong foundation"
       : moneyFlowScore >= 60
         ? "Building stability"
@@ -959,6 +958,82 @@ export default function BudgetApp() {
     }
   };
 
+  const clearAccountDeviceData = (userId: string) => {
+    try {
+      localStorage.removeItem(`br-budget:${userId}`);
+      localStorage.removeItem(`br-history:${userId}`);
+      localStorage.removeItem(`br-toolkit-v1:${userId}`);
+    } catch {
+      // Browser storage may be unavailable; cloud deletion still counts.
+    }
+    setV(initial);
+    setHistory([]);
+    setDeleteConfirm("");
+  };
+
+  const deleteAccount = async () => {
+    if (!supabase || !session || deleteBusy) return;
+    if (deleteConfirm.trim() !== "DELETE") return;
+
+    const userId = session.user.id;
+    setDeleteBusy(true);
+
+    try {
+      // Preferred path: the delete_own_account() database function
+      // (supabase/schema.sql) removes the sign-in itself; budget and
+      // toolkit rows follow via ON DELETE CASCADE. No service-role
+      // key is ever exposed to the browser.
+      const { error: rpcError } = await supabase.rpc(
+        "delete_own_account"
+      );
+
+      if (!rpcError) {
+        clearAccountDeviceData(userId);
+        await supabase.auth
+          .signOut({ scope: "local" })
+          .catch(() => undefined);
+        setAuthOpen(false);
+        setToast(
+          "Your account and cloud data have been deleted."
+        );
+        return;
+      }
+
+      // Fallback (database function not installed yet): erase the
+      // cloud rows this account owns, clear this device, and sign
+      // out. The sign-in itself then still needs a manual removal,
+      // so say that plainly instead of claiming full deletion.
+      const budgetDelete = await supabase
+        .from("budgets")
+        .delete()
+        .eq("user_id", userId);
+      const toolkitDelete = await supabase
+        .from("financial_toolkits")
+        .delete()
+        .eq("user_id", userId);
+
+      if (!budgetDelete.error && !toolkitDelete.error) {
+        clearAccountDeviceData(userId);
+        await supabase.auth.signOut().catch(() => undefined);
+        setAuthOpen(false);
+        setToast(
+          `Your cloud budget and toolkit data have been deleted and you are signed out. Automatic removal of the sign-in itself is not available yet; email ${CONTACT_EMAIL} from your account address to finish deleting the login.`
+        );
+        return;
+      }
+
+      setToast(
+        `We couldn't delete your account data automatically. Nothing was signed out. Please email ${CONTACT_EMAIL} from your account address and we will delete it for you.`
+      );
+    } catch {
+      setToast(
+        `We couldn't delete your account data automatically. Please email ${CONTACT_EMAIL} from your account address and we will delete it for you.`
+      );
+    } finally {
+      setDeleteBusy(false);
+    }
+  };
+
   return (
     <div className="workspace-layout">
       <aside className="app-sidebar" aria-label="Workspace navigation">
@@ -1588,7 +1663,10 @@ export default function BudgetApp() {
                     savings rate up to 20%, and 30 for up to three
                     months of essential expenses held in emergency
                     savings. A missing balance counts as zero
-                    until entered.
+                    until entered. If your planned spending is
+                    above your income, the score is capped below
+                    40 and falls further the bigger the gap, even
+                    if savings and cushion points look strong.
                   </p>
                 </>
               ) : (
@@ -1863,10 +1941,65 @@ export default function BudgetApp() {
                       className="btn ghost"
                       style={{ marginTop: 18 }}
                       onClick={signOut}
-                      disabled={authBusy}
+                      disabled={authBusy || deleteBusy}
                     >
                       Sign out
                     </button>
+
+                    <div
+                      style={{
+                        marginTop: 24,
+                        paddingTop: 18,
+                        borderTop: "1px solid #e5e7eb",
+                      }}
+                    >
+                      <h3 style={{ margin: "0 0 8px", color: "#b42318" }}>
+                        Delete account and data
+                      </h3>
+                      <p className="notice" style={{ margin: 0 }}>
+                        This permanently deletes your cloud budget
+                        and toolkit data, removes this account&apos;s
+                        data from this device, and deletes your
+                        sign-in where automatic removal is available.
+                        It cannot be undone. Export a backup first if
+                        you want to keep a copy.
+                      </p>
+                      <div className="field" style={{ marginTop: 12 }}>
+                        <label htmlFor="delete-account-confirm">
+                          Type DELETE to confirm
+                        </label>
+                        <input
+                          id="delete-account-confirm"
+                          type="text"
+                          autoComplete="off"
+                          value={deleteConfirm}
+                          onChange={(e) =>
+                            setDeleteConfirm(e.target.value)
+                          }
+                          placeholder="DELETE"
+                          disabled={deleteBusy}
+                        />
+                      </div>
+                      <button
+                        type="button"
+                        className="btn"
+                        style={{
+                          marginTop: 12,
+                          background: "#b42318",
+                          borderColor: "#b42318",
+                          color: "#fff",
+                        }}
+                        onClick={() => void deleteAccount()}
+                        disabled={
+                          deleteBusy ||
+                          deleteConfirm.trim() !== "DELETE"
+                        }
+                      >
+                        {deleteBusy
+                          ? "Deleting…"
+                          : "Permanently delete my account"}
+                      </button>
+                    </div>
                   </div>
                 ) : (
                   <>
