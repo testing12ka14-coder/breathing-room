@@ -2086,18 +2086,13 @@ export default function BudgetApp() {
               Terms
             </a>{" "}
             ·{" "}
-            {process.env.NEXT_PUBLIC_CONTACT_EMAIL ? (
-              <a
-                href={`mailto:${process.env.NEXT_PUBLIC_CONTACT_EMAIL}`}
-                style={{ color: "inherit" }}
-              >
-                Contact
-              </a>
-            ) : (
-              <span>
-                Contact details coming before launch
-              </span>
-            )}
+            <a href="/blog" style={{ color: "inherit" }}>
+              Money Guides
+            </a>{" "}
+            ·{" "}
+            <a href="/contact" style={{ color: "inherit" }}>
+              Contact
+            </a>
 
             <p>
               © {new Date().getFullYear()} MY MONEY FLOW. All

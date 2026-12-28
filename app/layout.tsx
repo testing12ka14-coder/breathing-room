@@ -5,6 +5,8 @@ import "./fintech-workspace.css";
 import "./tools-panel.css";
 import { AuthProvider } from "@/components/auth-provider";
 import { AnalyticsConsent } from "@/components/analytics-consent";
+import SiteFooter from "@/components/site-footer";
+import { CONTACT_EMAIL } from "@/lib/contact";
 
 const siteUrl = (process.env.NEXT_PUBLIC_SITE_URL || "https://m-money-flow.vercel.app").replace(/\/$/, "");
 const socialImage = "/opengraph-image";
@@ -18,6 +20,8 @@ const siteStructuredData = {
       name: "MY MONEY FLOW",
       url: siteUrl,
       description: "Free online tools for monthly budgeting, expense tracking, savings goals, and debt planning.",
+      email: CONTACT_EMAIL,
+      contactPoint: { "@type": "ContactPoint", email: CONTACT_EMAIL, contactType: "customer support", url: `${siteUrl}/contact` },
     },
     {
       "@type": "WebSite",
@@ -79,6 +83,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
           }}
         />
         <AuthProvider>{children}</AuthProvider>
+        <SiteFooter />
         <AnalyticsConsent />
       </body>
     </html>
