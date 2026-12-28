@@ -99,7 +99,7 @@ function normalizeValues(input: unknown): Values {
 
 const safeNumber = (value: string) => {
   const parsed = Number(value);
-  return Number.isFinite(parsed) ? Math.max(0, parsed) : 0;
+  return Number.isFinite(parsed) ? Math.min(999_999_999, Math.max(0, parsed)) : 0;
 };
 
 export default function BudgetApp() {
@@ -356,7 +356,7 @@ export default function BudgetApp() {
     return () => {
       active = false;
     };
-  }, [ready, session]);
+  }, [ready, session?.user.id]);
 
   const save = useCallback(async () => {
     if (saveBusy) return;
@@ -569,7 +569,7 @@ export default function BudgetApp() {
           item.date.length <= 40 &&
           typeof item.left === "number" &&
           Number.isFinite(item.left) &&
-          item.left >= 0 &&
+          item.left >= -999999999 &&
           item.left <= 999999999
         )
         .slice(0, 8);
@@ -780,7 +780,7 @@ export default function BudgetApp() {
     }).resolvedOptions().maximumFractionDigits;
 
     const csvNumber = (n: number) =>
-      n.toFixed(fractionDigits);
+      (Number.isFinite(n) ? n : 0).toFixed(fractionDigits);
 
     const rows = [
       ["MY MONEY FLOW — Monthly Budget"],
@@ -808,7 +808,8 @@ export default function BudgetApp() {
       .map((row) =>
         row
           .map((cell) => {
-            const value = String(cell ?? "");
+            const raw = String(cell ?? "");
+            const value = /^[=+\-@\t\r]/.test(raw) ? `'${raw}` : raw;
             return `"${value.replace(/"/g, '""')}"`;
           })
           .join(",")
@@ -871,7 +872,7 @@ export default function BudgetApp() {
             });
 
       if (result.error) {
-        setToast(result.error.message);
+        setToast(mode === "in" ? "Sign-in failed. Check your email and password, or use Forgot password." : "We couldn't create the account. The email may already be registered — try signing in or Forgot password.");
       } else {
         setToast(
           mode === "up"
@@ -886,6 +887,32 @@ export default function BudgetApp() {
       setToast(
         "We couldn't complete sign-in. Check your connection and try again."
       );
+    } finally {
+      setAuthBusy(false);
+    }
+  };
+
+  const resetPassword = async () => {
+    if (!supabase) {
+      setToast("Account features aren't configured yet.");
+      return;
+    }
+    if (!email.trim() || !/^\S+@\S+\.\S+$/.test(email)) {
+      setToast("Enter your account email above, then choose Forgot password.");
+      return;
+    }
+    setAuthBusy(true);
+    try {
+      const { error } = await supabase.auth.resetPasswordForEmail(email.trim(), {
+        redirectTo: window.location.origin,
+      });
+      setToast(
+        error
+          ? "We couldn't send a reset email. Check the address and try again."
+          : "If an account exists for that email, a password reset link is on its way."
+      );
+    } catch {
+      setToast("We couldn't send a reset email. Please try again.");
     } finally {
       setAuthBusy(false);
     }
@@ -909,7 +936,7 @@ export default function BudgetApp() {
         },
       });
 
-      if (error) setToast(error.message);
+      if (error) setToast("Google sign-in couldn't start. Please try again.");
     } catch {
       setToast(
         "Google sign-in couldn't start. Please try again."
@@ -1041,7 +1068,7 @@ export default function BudgetApp() {
             <div className="dashboard-kpi-top"><span>PLANNED EXPENSES</span><span className="dashboard-kpi-icon expense-icon">↗</span></div>
             <strong>{money(total)}</strong>
             <p>Across your expense categories</p>
-            <div className="dashboard-kpi-foot"><span>Share of income</span><b>{expenseWidth.toFixed(1)}%</b></div>
+            <div className="dashboard-kpi-foot"><span>Share of income</span><b>{(nums.income > 0 ? (total / nums.income) * 100 : 0).toFixed(1)}%</b></div>
           </article>
           <article className="dashboard-kpi">
             <div className="dashboard-kpi-top"><span>MONTHLY SAVINGS</span><span className="dashboard-kpi-icon savings-icon">✦</span></div>
@@ -1067,7 +1094,7 @@ export default function BudgetApp() {
               <span className="allocation-available" style={{width:`${remainingWidth}%`}} />
             </div>
             <div className="dashboard-allocation-legend">
-              <div><i className="allocation-expenses" /><span>Expenses</span><strong>{money(total)}</strong><small>{expenseWidth.toFixed(1)}%</small></div>
+              <div><i className="allocation-expenses" /><span>Expenses</span><strong>{money(total)}</strong><small>{(nums.income > 0 ? (total / nums.income) * 100 : 0).toFixed(1)}%</small></div>
               <div><i className="allocation-savings" /><span>Savings</span><strong>{money(nums.savings)}</strong><small>{(savingsRate * 100).toFixed(1)}%</small></div>
               <div><i className="allocation-available" /><span>Available</span><strong>{money(left)}</strong><small>{remainingWidth.toFixed(1)}%</small></div>
             </div>
@@ -1589,7 +1616,7 @@ export default function BudgetApp() {
                   paddingLeft: 19,
                   lineHeight: 2.1,
                   fontSize: 13,
-                  color: "#a8c7bb",
+                  color: "#40536c",
                 }}
               >
                 <li>
@@ -1816,7 +1843,7 @@ export default function BudgetApp() {
                     <h3
                       style={{
                         margin: "10px 0",
-                        color: "#aaffdf",
+                        color: "#087a55",
                       }}
                     >
                       ● Account online
@@ -1907,6 +1934,14 @@ export default function BudgetApp() {
                         onClick={() => void signInWithGoogle()}
                       >
                         Continue with Google
+                      </button>
+
+                      <button
+                        className="btn ghost"
+                        disabled={authBusy}
+                        onClick={() => void resetPassword()}
+                      >
+                        Forgot password
                       </button>
                     </div>
 

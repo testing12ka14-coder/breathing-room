@@ -43,15 +43,15 @@ test("rejected consent sends no analytics events", () => {
 test("granted consent sends only the six allowlisted names without parameters", () => {
   const calls = installBrowser({ consent: "granted" });
   for (const event of EVENTS) trackFirstUseEvent(event);
-  assert.deepEqual(calls, EVENTS.map((event) => [event]));
-  assert.ok(calls.every((args) => args.length === 1));
+  assert.deepEqual(calls, EVENTS.map((event) => ["event", event]));
+  assert.ok(calls.every((args) => args.length === 2));
 });
 
 test("event helper rejects unknown names and cannot accept extra payload data", () => {
   const calls = installBrowser({ consent: "granted" });
   trackFirstUseEvent("purchase");
   trackFirstUseEvent("budget_saved", { income: 987654, email: "sentinel@example.test" });
-  assert.deepEqual(calls, [["budget_saved"]]);
+  assert.deepEqual(calls, [["event", "budget_saved"]]);
 });
 
 test("storage failures and a missing gtag runtime fail closed", () => {
@@ -87,5 +87,5 @@ test("withdrawing consent stops subsequent first-use events immediately", () => 
   consent = "denied";
   trackFirstUseEvent("goal_added");
 
-  assert.deepEqual(calls, [["budget_saved"]]);
+  assert.deepEqual(calls, [["event", "budget_saved"]]);
 });

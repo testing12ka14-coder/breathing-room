@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { blogPosts } from "@/lib/blog";
 
-const siteUrl = "https://m-money-flow.vercel.app";
+const siteUrl = (process.env.NEXT_PUBLIC_SITE_URL || "https://m-money-flow.vercel.app").replace(/\/$/, "");
 
 export const metadata: Metadata = {
   title: "Budgeting, Saving & Debt Guides | MY MONEY FLOW",

@@ -67,8 +67,19 @@ export default function Privacy() {
         toolkit information may be processed through Supabase for
         authentication and cloud storage. This can include toolkit
         records such as savings goals, bills, debts, spending entries,
-        and subscriptions that you choose to save or sync. Access is
+        and subscriptions. When you sign in, toolkit changes sync
+        automatically; your budget syncs when you save it. Access is
         intended to be restricted to the account that owns the data.
+        If you sign in with Google, Google provides your email address
+        and basic profile information to complete sign-in. Your session
+        is stored in this browser so you stay signed in.
+      </p>
+      <p>
+        Service providers that process technical data to run this site:
+        Vercel (hosting, which keeps standard server logs such as IP
+        address and browser type), Supabase (optional accounts and cloud
+        storage), and Google (optional sign-in, fonts, and — only if you
+        accept — analytics). We do not sell personal information.
       </p>
 
       <h2>4. Currency and financial information</h2>
@@ -107,7 +118,12 @@ export default function Privacy() {
         may involve collecting or receiving information such as your browser
         or device information, IP address, and interactions with ads. Third
         parties may place and read cookies in your browser or use web beacons
-        and similar identifiers as part of ad serving.
+        and similar identifiers as part of ad serving. Third-party vendors,
+        including Google, may use cookies to serve ads based on your prior
+        visits to this or other websites. Google&apos;s advertising cookies
+        enable Google and its partners to serve personalized ads based on
+        those visits. You may opt out of personalized advertising through
+        Google&apos;s Ads Settings or at aboutads.info.
       </p>
       <p>
         Where Google advertising is used, Google may use information under its

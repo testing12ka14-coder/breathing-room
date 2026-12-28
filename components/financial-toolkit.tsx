@@ -140,7 +140,7 @@ function payoffMonths(balance: number, apr: number, payment: number): number | n
   if (payment <= 0 || apr < 0 || apr > 100) return null;
 
   const monthlyRate = apr / 1200;
-  if (monthlyRate === 0) return Math.ceil(balance / payment);
+  if (monthlyRate === 0) { const m = Math.ceil(balance / payment); return m <= 1200 ? m : null; }
 
   const interest = balance * monthlyRate;
   if (payment <= interest) return null;
@@ -507,7 +507,13 @@ export default function FinancialToolkit({
       const lists = [parsed.goals, parsed.bills, parsed.debts, parsed.transactions, parsed.subscriptions || []];
       if (lists.some(list => list.length > 1000)) throw new Error("Backup too large");
 
-      setData(sanitizeStore(parsed));
+      const incoming = sanitizeStore(parsed);
+      const count = (st: Store) => st.goals.length + st.bills.length + st.debts.length + st.transactions.length + st.subscriptions.length;
+      if (!window.confirm(`Replace your current toolkit data (${count(data)} records) with this backup (${count(incoming)} records)? This cannot be undone.`)) {
+        setNotice("Restore cancelled. Your current data was not changed.");
+        return;
+      }
+      setData(incoming);
       setNotice(
         parsed.currency && parsed.currency !== currency
           ? `Backup amounts were restored. Note: this backup was labeled ${parsed.currency}; your current display is ${currency}. No currency conversion was performed.`
@@ -568,7 +574,7 @@ export default function FinancialToolkit({
           <h3>Turn a goal into a monthly plan</h3>
           <p className="notice">Examples: emergency fund, a trip, education, a car repair fund, or a large purchase.</p>
           <div className="tool-form">
-            <label>Goal name<input value={goal.name} onChange={e => setGoal({ ...goal, name: e.target.value })} placeholder="e.g. Emergency fund" /></label>
+            <label>Goal name<input value={goal.name} onChange={e => setGoal({ ...goal, name: e.target.value })} placeholder="e.g. Emergency fund" maxLength={120} /></label>
             <label>Target amount ({currency})<input type="number" min="0.01" max="999999999" value={goal.target} onChange={e => setGoal({ ...goal, target: e.target.value })} /></label>
             <label>Already saved ({currency})<input type="number" min="0" value={goal.saved} onChange={e => setGoal({ ...goal, saved: e.target.value })} /></label>
             <label>Monthly contribution ({currency})<input type="number" min="0" value={goal.monthly} onChange={e => setGoal({ ...goal, monthly: e.target.value })} /></label>
@@ -606,7 +612,7 @@ export default function FinancialToolkit({
         <div className="tool-content">
           <h3>Keep upcoming bills visible</h3>
           <div className="tool-form">
-            <label>Bill name<input value={bill.name} onChange={e => setBill({ ...bill, name: e.target.value })} placeholder="e.g. Electricity" /></label>
+            <label>Bill name<input value={bill.name} onChange={e => setBill({ ...bill, name: e.target.value })} placeholder="e.g. Electricity" maxLength={120} /></label>
             <label>Amount ({currency})<input type="number" min="0.01" value={bill.amount} onChange={e => setBill({ ...bill, amount: e.target.value })} /></label>
             <label>Due date<input type="date" value={bill.due} onChange={e => setBill({ ...bill, due: e.target.value })} /></label>
             <button className="btn" type="button" onClick={addBill}>Add bill</button>
@@ -633,7 +639,7 @@ export default function FinancialToolkit({
           <h3>See what it takes to pay down debt</h3>
           <p className="notice">Estimates assume a fixed monthly payment and monthly interest. Actual lender calculations, fees and payment timing may differ.</p>
           <div className="tool-form">
-            <label>Debt name<input value={debt.name} onChange={e => setDebt({ ...debt, name: e.target.value })} placeholder="e.g. Credit card" /></label>
+            <label>Debt name<input value={debt.name} onChange={e => setDebt({ ...debt, name: e.target.value })} placeholder="e.g. Credit card" maxLength={120} /></label>
             <label>Current balance ({currency})<input type="number" min="0.01" value={debt.balance} onChange={e => setDebt({ ...debt, balance: e.target.value })} /></label>
             <label>APR (%)<input type="number" min="0" max="100" step="0.01" value={debt.apr} onChange={e => setDebt({ ...debt, apr: e.target.value })} /></label>
             <label>Monthly payment ({currency})<input type="number" min="0.01" value={debt.payment} onChange={e => setDebt({ ...debt, payment: e.target.value })} /></label>
@@ -666,7 +672,7 @@ export default function FinancialToolkit({
         <div className="tool-content">
           <h3>Record day-to-day spending</h3>
           <div className="tool-form">
-            <label>Description<input value={tx.name} onChange={e => setTx({ ...tx, name: e.target.value })} placeholder="e.g. Weekly groceries" /></label>
+            <label>Description<input value={tx.name} onChange={e => setTx({ ...tx, name: e.target.value })} placeholder="e.g. Weekly groceries" maxLength={120} /></label>
             <label>Category<select value={tx.category} onChange={e => setTx({ ...tx, category: e.target.value })}>{["Housing", "Utilities", "Groceries", "Transport", "Health", "Debt", "Shopping", "Dining", "Entertainment", "Other"].map(c => <option key={c}>{c}</option>)}</select></label>
             <label>Amount ({currency})<input type="number" min="0.01" value={tx.amount} onChange={e => setTx({ ...tx, amount: e.target.value })} /></label>
             <label>Date<input type="date" value={tx.date} onChange={e => setTx({ ...tx, date: e.target.value })} /></label>
@@ -701,7 +707,7 @@ export default function FinancialToolkit({
           <h3>Know what renews automatically</h3>
           <p className="notice">Track streaming, software, memberships and other recurring charges. This is a reminder list; it does not cancel subscriptions.</p>
           <div className="tool-form">
-            <label>Service<input value={sub.name} onChange={e => setSub({ ...sub, name: e.target.value })} placeholder="e.g. Music subscription" /></label>
+            <label>Service<input value={sub.name} onChange={e => setSub({ ...sub, name: e.target.value })} placeholder="e.g. Music subscription" maxLength={120} /></label>
             <label>Charge ({currency})<input type="number" min="0.01" value={sub.amount} onChange={e => setSub({ ...sub, amount: e.target.value })} /></label>
             <label>Frequency<select value={sub.frequency} onChange={e => setSub({ ...sub, frequency: e.target.value as "monthly" | "yearly" })}><option value="monthly">Monthly</option><option value="yearly">Yearly</option></select></label>
             <label>Next billing date<input type="date" value={sub.nextDate} onChange={e => setSub({ ...sub, nextDate: e.target.value })} /></label>
