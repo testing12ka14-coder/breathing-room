@@ -6,8 +6,12 @@ const key =
   process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY ||
   process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY;
 
+const looksLikeSecretKey =
+  !!key && (key.startsWith("sb_secret_") || key.includes("service_role"));
+const validUrl = !!url && /^https:\/\/[a-z0-9-]+\.supabase\.co\/?$/i.test(url.trim());
+
 export const supabase =
-  url && key
+  validUrl && key && !looksLikeSecretKey
     ? createClient(url, key, {
         auth: {
           // PKCE avoids exposing access tokens in redirect fragments.

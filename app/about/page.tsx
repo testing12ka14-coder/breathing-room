@@ -8,7 +8,7 @@ export const metadata: Metadata = {
   robots: { index: true, follow: true },
 };
 
-const siteUrl = "https://m-money-flow.vercel.app";
+const siteUrl = (process.env.NEXT_PUBLIC_SITE_URL || "https://m-money-flow.vercel.app").replace(/\/$/, "");
 const structuredData = {
   "@context": "https://schema.org",
   "@type": "AboutPage",

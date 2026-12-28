@@ -61,3 +61,18 @@
 #financial-toolkit {
   scroll-margin-top: 108px;
 }
+
+
+/* Accessibility pass (2026-12-28): visible keyboard focus + contrast. */
+:where(input, select, textarea, button, a, summary):focus-visible {
+  outline: 3px solid #087a70 !important;
+  outline-offset: 2px;
+}
+.file-label:focus-within,
+.all-tools-search:focus-within {
+  outline: 3px solid #087a70;
+  outline-offset: 3px;
+}
+@media (max-width: 760px) {
+  input, select, textarea { font-size: 16px; }
+}

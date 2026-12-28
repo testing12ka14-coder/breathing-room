@@ -15,6 +15,19 @@ export default function SiteFooter() {
         lineHeight: 1.9,
       }}
     >
+      <nav aria-label="Free money tools">
+        <a href="/budget-planner">Budget Planner</a>
+        {" · "}
+        <a href="/expense-tracker">Expense Tracker</a>
+        {" · "}
+        <a href="/50-30-20-budget-calculator">50/30/20 Calculator</a>
+        {" · "}
+        <a href="/debt-payoff-calculator">Debt Payoff Calculator</a>
+        {" · "}
+        <a href="/emergency-fund-calculator">Emergency Fund Calculator</a>
+        {" · "}
+        <a href="/savings-goal-calculator">Savings Goal Calculator</a>
+      </nav>
       <nav aria-label="Guides and trust pages">
         <a href="/blog">Money Guides</a>
         {" · "}

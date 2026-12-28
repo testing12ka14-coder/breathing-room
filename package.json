@@ -10,23 +10,24 @@
     "test:ads-safety": "node --test tests/ads-consent-security.test.mjs",
     "test:site-metadata": "node --test tests/site-metadata.test.mjs",
     "test:analytics": "node --test tests/analytics-events.test.mjs",
-    "test:e2e": "playwright test"
+    "test:e2e": "playwright test",
+    "test": "node --test tests/*.test.mjs"
   },
   "dependencies": {
-    "@supabase/supabase-js": "^2.49.1",
-    "next": "^15.2.4",
+    "@react-three/drei": "^10.0.7",
+    "@react-three/fiber": "^9.1.2",
+    "@supabase/supabase-js": "^2.121.0",
+    "next": "^15.5.31",
     "react": "^19.0.0",
     "react-dom": "^19.0.0",
-    "@react-three/fiber": "^9.1.2",
-    "@react-three/drei": "^10.0.7",
     "three": "^0.174.0"
   },
   "devDependencies": {
+    "@playwright/test": "^1.66.1",
     "@types/node": "^22.13.10",
     "@types/react": "^19.0.10",
-    "typescript": "^5.8.2",
     "@types/three": "^0.174.0",
-    "@playwright/test": "^1.66.1"
+    "typescript": "^5.8.2"
   },
   "overrides": {
     "next": {

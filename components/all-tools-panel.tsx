@@ -40,7 +40,7 @@ export default function AllToolsPanel({ currency, locale }: { currency: string; 
     .sort((a, b) => Number(Boolean(b.kind)) - Number(Boolean(a.kind))),
   [category, query]);
 
-  const number = (key: string) => Math.max(0, Number(values[key]) || 0);
+  const number = (key: string) => { const n = Number(values[key]); return Number.isFinite(n) ? Math.min(999_999_999, Math.max(0, n)) : 0; };
   const money = (amount: number) => new Intl.NumberFormat(locale, {
     style: "currency", currency, maximumFractionDigits: 0,
   }).format(Number.isFinite(amount) ? amount : 0);
@@ -108,7 +108,7 @@ export default function AllToolsPanel({ currency, locale }: { currency: string; 
       return [
         ["Amount remaining", money(gap)],
         ["Monthly contribution", money(number("contribution"))],
-        ["Estimated time", months === null ? "Add a monthly contribution" : gap === 0 ? "Target reached" : months + (months === 1 ? " month" : " months")],
+        ["Estimated time", number("target") > 0 && gap === 0 ? "Target reached" : months === null ? "Add a monthly contribution" : months + (months === 1 ? " month" : " months")],
       ];
     }
     return null;

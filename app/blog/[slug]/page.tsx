@@ -3,17 +3,21 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { blogPosts, getBlogPost } from "@/lib/blog";
 
-const siteUrl = "https://m-money-flow.vercel.app";
+const siteUrl = (process.env.NEXT_PUBLIC_SITE_URL || "https://m-money-flow.vercel.app").replace(/\/$/, "");
 
 const relatedToolsBySlug: Record<string, { label: string; href: string }[]> = {
   "how-to-make-a-monthly-budget": [
     { label: "Savings goal calculator", href: "/savings-goal-calculator" },
     { label: "Expense tracker", href: "/expense-tracker" },
     { label: "50/30/20 budget calculator", href: "/50-30-20-budget-calculator" },
+    { label: "Emergency fund calculator", href: "/emergency-fund-calculator" },
+    { label: "Debt payoff calculator", href: "/debt-payoff-calculator" },
   ],
   "50-30-20-budget-rule-explained": [
     { label: "Monthly budget planner", href: "/budget-planner" },
     { label: "Savings goal calculator", href: "/savings-goal-calculator" },
+    { label: "Debt payoff calculator", href: "/debt-payoff-calculator" },
+    { label: "Emergency fund calculator", href: "/emergency-fund-calculator" },
   ],
   "how-much-emergency-fund-do-you-need": [
     { label: "Savings goal calculator", href: "/savings-goal-calculator" },
@@ -22,10 +26,12 @@ const relatedToolsBySlug: Record<string, { label: string; href: string }[]> = {
   "debt-snowball-vs-debt-avalanche": [
     { label: "Monthly budget planner", href: "/budget-planner" },
     { label: "Expense tracker", href: "/expense-tracker" },
+    { label: "50/30/20 budget calculator", href: "/50-30-20-budget-calculator" },
   ],
   "how-to-track-expenses-and-stop-overspending": [
     { label: "Monthly budget planner", href: "/budget-planner" },
     { label: "Savings goal calculator", href: "/savings-goal-calculator" },
+    { label: "Debt payoff calculator", href: "/debt-payoff-calculator" },
   ],
 };
 
@@ -118,14 +124,14 @@ export default async function BlogArticlePage({ params }: { params: Promise<{ sl
             {post.faqs.map((faq) => <div key={faq.question}><h3>{faq.question}</h3><p>{faq.answer}</p></div>)}
           </section>
           <section className="blog-sources" aria-labelledby="article-sources">
-            <h2 id="article-sources">Further reading and sources</h2>
+            <h2 id="article-sources">Sources &amp; Further Reading</h2>
             <p>These independent resources provide additional guidance. Rules and protections can vary by country, so check the source relevant to where you live.</p>
             <ul>{post.sources.map((source) => <li key={source.url}><a href={source.url} target="_blank" rel="noopener noreferrer">{source.label}</a> — {source.publisher}</li>)}</ul>
           </section>
           <div className="blog-article-bottom">
             <h2>{post.tool.label}</h2>
             <p>{post.tool.description}</p>
-            <Link className="blog-cta" href={post.tool.url}>Open free tool</Link>
+            <Link className="blog-cta" href={post.tool.url}>{post.tool.label}</Link>
           </div>
           <section className="blog-related-tools" aria-labelledby="related-tools-heading">
             <h2 id="related-tools-heading">Related free budgeting tools</h2>
@@ -150,6 +156,11 @@ export default async function BlogArticlePage({ params }: { params: Promise<{ sl
           </div>
           <div className="blog-aside-card">
             <h2>More money guides</h2>
+            <ul className="blog-aside-list">
+              {blogPosts.filter((other) => other.slug !== post.slug).slice(0, 3).map((other) => (
+                <li key={other.slug}><Link href={`/blog/${other.slug}`}>{other.title}</Link></li>
+              ))}
+            </ul>
             <Link href="/blog">Browse all articles →</Link>
           </div>
         </aside>
