@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import BreadcrumbSchema from "@/components/breadcrumb-schema";
 import BudgetPlannerGuide from "@/components/budget-planner-guide";
 
 const siteUrl = (
@@ -96,6 +97,7 @@ const faqSchema = {
 export default function BudgetPlannerRoute() {
   return (
     <>
+      <BreadcrumbSchema name="Monthly Budget Planner" path="/budget-planner" />
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{

@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import BreadcrumbSchema from "@/components/breadcrumb-schema";
 import { CONTACT_EMAIL } from "@/lib/contact";
 
 export const metadata: Metadata = {
@@ -26,6 +27,7 @@ const structuredData = {
 export default function ContactPage() {
   return (
     <main className="shell" style={{ paddingTop: 40, paddingBottom: 64, maxWidth: 920 }}>
+      <BreadcrumbSchema name="Contact" path="/contact" />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData).replace(/</g, "\\u003c") }} />
       <p className="eyebrow">CONTACT</p>
       <h1>Contact MY MONEY FLOW</h1>

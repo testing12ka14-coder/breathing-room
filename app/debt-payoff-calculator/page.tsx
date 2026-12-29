@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import BreadcrumbSchema from "@/components/breadcrumb-schema";
 import DebtPayoffPage from "@/components/debt-payoff-page";
 
 const siteUrl = (
@@ -96,6 +97,7 @@ const faqSchema = {
 export default function DebtPayoffCalculatorRoute() {
   return (
     <>
+      <BreadcrumbSchema name="Debt Payoff Calculator" path="/debt-payoff-calculator" />
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{

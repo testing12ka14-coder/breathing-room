@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import BreadcrumbSchema from "@/components/breadcrumb-schema";
 import CalculatorTool from "@/components/calculator-tool";
 
 const siteUrl = (
@@ -46,6 +47,7 @@ const faqSchema = {
 export default function CreditCardPayoffCalculatorRoute() {
   return (
     <main className="shell">
+      <BreadcrumbSchema name="Credit Card Payoff Calculator" path="/credit-card-payoff-calculator" />
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{
