@@ -35,6 +35,16 @@ const relatedToolsBySlug: Record<string, { label: string; href: string }[]> = {
   ],
 };
 
+// Contextually related guides per article, instead of showing the same
+// first three posts on every page.
+const relatedGuidesBySlug: Record<string, string[]> = {
+  "how-to-make-a-monthly-budget": ["how-to-track-expenses-and-stop-overspending", "50-30-20-budget-rule-explained", "how-much-emergency-fund-do-you-need"],
+  "50-30-20-budget-rule-explained": ["how-to-make-a-monthly-budget", "how-to-track-expenses-and-stop-overspending", "debt-snowball-vs-debt-avalanche"],
+  "how-much-emergency-fund-do-you-need": ["how-to-make-a-monthly-budget", "debt-snowball-vs-debt-avalanche", "how-to-track-expenses-and-stop-overspending"],
+  "debt-snowball-vs-debt-avalanche": ["how-to-make-a-monthly-budget", "how-to-track-expenses-and-stop-overspending", "how-much-emergency-fund-do-you-need"],
+  "how-to-track-expenses-and-stop-overspending": ["how-to-make-a-monthly-budget", "50-30-20-budget-rule-explained", "debt-snowball-vs-debt-avalanche"],
+};
+
 export function generateStaticParams() {
   return blogPosts.map((post) => ({ slug: post.slug }));
 }
@@ -57,8 +67,9 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
       type: "article",
       publishedTime: `${post.publishedAt}T00:00:00.000Z`,
       modifiedTime: `${post.updatedAt}T00:00:00.000Z`,
+      images: [{ url: "/opengraph-image", width: 1200, height: 630, alt: "MY MONEY FLOW free budgeting tools" }],
     },
-    twitter: { card: "summary", title: post.seoTitle, description: post.description },
+    twitter: { card: "summary_large_image", title: post.seoTitle, description: post.description, images: ["/opengraph-image"] },
   };
 }
 
@@ -89,12 +100,25 @@ export default async function BlogArticlePage({ params }: { params: Promise<{ sl
       { "@type": "ListItem", position: 3, name: post.title, item: articleUrl },
     ],
   };
+  // FAQ schema mirrors the questions and answers rendered visibly below.
+  const faqSchema = {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    mainEntity: post.faqs.map((faq) => ({
+      "@type": "Question",
+      name: faq.question,
+      acceptedAnswer: { "@type": "Answer", text: faq.answer },
+    })),
+  };
+  const relatedGuides = (relatedGuidesBySlug[post.slug] ?? [])
+    .map((relatedSlug) => getBlogPost(relatedSlug))
+    .filter((other) => other !== undefined);
   const headings = post.blocks.filter((block) => block.type === "h2");
   let sectionNumber = 0;
 
   return (
     <main className="blog-article-wrap">
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify([articleSchema, breadcrumbSchema]).replace(/</g, "\\u003c") }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify([articleSchema, breadcrumbSchema, faqSchema]).replace(/</g, "\\u003c") }} />
       <header className="blog-topline">
         <Link href="/" className="blog-brand">MY MONEY FLOW</Link>
         <nav aria-label="Article navigation">
@@ -157,7 +181,7 @@ export default async function BlogArticlePage({ params }: { params: Promise<{ sl
           <div className="blog-aside-card">
             <h2>More money guides</h2>
             <ul className="blog-aside-list">
-              {blogPosts.filter((other) => other.slug !== post.slug).slice(0, 3).map((other) => (
+              {relatedGuides.map((other) => (
                 <li key={other.slug}><Link href={`/blog/${other.slug}`}>{other.title}</Link></li>
               ))}
             </ul>
