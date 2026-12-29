@@ -78,8 +78,11 @@ export default function Privacy() {
         Service providers that process technical data to run this site:
         Vercel (hosting, which keeps standard server logs such as IP
         address and browser type), Supabase (optional accounts and cloud
-        storage), and Google (optional sign-in, fonts, and — only if you
-        accept — analytics). We do not sell personal information.
+        storage), Google (optional sign-in, fonts, and — only if you
+        accept — analytics), and Automattic (WordPress.com, which hosts
+        the MY MONEY FLOW logo image shown in the site sidebar; loading
+        that image sends your IP address and browser information to
+        WordPress.com servers). We do not sell personal information.
       </p>
 
       <h2>4. Currency and financial information</h2>
@@ -198,7 +201,7 @@ export default function Privacy() {
         services, or applicable requirements change.
       </p>
 
-      <p>Last updated: December 28, 2026</p>
+      <p>Last updated: December 29, 2026</p>
     </main>
   );
 }
