@@ -49,6 +49,21 @@ export default function sitemap(): MetadataRoute.Sitemap {
       priority: 0.9,
     },
     {
+      url: `${base}/compound-interest-calculator`,
+      changeFrequency: "monthly",
+      priority: 0.9,
+    },
+    {
+      url: `${base}/credit-card-payoff-calculator`,
+      changeFrequency: "monthly",
+      priority: 0.9,
+    },
+    {
+      url: `${base}/loan-payoff-calculator`,
+      changeFrequency: "monthly",
+      priority: 0.9,
+    },
+    {
       url: `${base}/contact`,
       changeFrequency: "yearly",
       priority: 0.5,

@@ -27,6 +27,12 @@ export default function SiteFooter() {
         <a href="/emergency-fund-calculator">Emergency Fund Calculator</a>
         {" · "}
         <a href="/savings-goal-calculator">Savings Goal Calculator</a>
+        {" · "}
+        <a href="/compound-interest-calculator">Compound Interest Calculator</a>
+        {" · "}
+        <a href="/credit-card-payoff-calculator">Credit Card Payoff Calculator</a>
+        {" · "}
+        <a href="/loan-payoff-calculator">Loan Payoff Calculator</a>
       </nav>
       <nav aria-label="Guides and trust pages">
         <a href="/blog">Money Guides</a>
