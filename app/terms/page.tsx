@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import BreadcrumbSchema from "@/components/breadcrumb-schema";
 import { CONTACT_EMAIL } from "@/lib/contact";
 
 const siteUrl = (process.env.NEXT_PUBLIC_SITE_URL || "https://m-money-flow.vercel.app").replace(/\/$/, "");
@@ -23,6 +24,7 @@ export default function Terms() {
         lineHeight: 1.8,
       }}
     >
+      <BreadcrumbSchema name="Terms of Use" path="/terms" />
       <a href="/">← Back to MY MONEY FLOW</a>
 
       <h1>Terms of Use</h1>

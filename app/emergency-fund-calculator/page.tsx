@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import BreadcrumbSchema from "@/components/breadcrumb-schema";
 import EmergencyFundCalculator from "@/components/emergency-fund-calculator";
 
 const siteUrl = (
@@ -86,6 +87,7 @@ const faqSchema = {
 export default function EmergencyFundCalculatorPage() {
   return (
     <main className="shell">
+      <BreadcrumbSchema name="Emergency Fund Calculator" path="/emergency-fund-calculator" />
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{

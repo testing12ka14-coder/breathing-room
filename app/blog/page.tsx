@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import BreadcrumbSchema from "@/components/breadcrumb-schema";
 import Link from "next/link";
 import { blogPosts } from "@/lib/blog";
 
@@ -46,6 +47,7 @@ export default function BlogIndexPage() {
 
   return (
     <main className="blog-wrap">
+      <BreadcrumbSchema name="Money Guides" path="/blog" />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData).replace(/</g, "\\u003c") }} />
       <header className="blog-topline">
         <Link href="/" className="blog-brand">MY MONEY FLOW</Link>

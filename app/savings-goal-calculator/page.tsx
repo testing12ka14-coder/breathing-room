@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import BreadcrumbSchema from "@/components/breadcrumb-schema";
 import SavingsGoalPage from "@/components/savings-goal-page";
 
 const siteUrl =
@@ -88,6 +89,7 @@ const faqSchema = {
 export default function SavingsGoalCalculatorRoute() {
   return (
     <>
+      <BreadcrumbSchema name="Savings Goal Calculator" path="/savings-goal-calculator" />
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{

@@ -77,3 +77,43 @@ test("contact page, trust links, and editorial policy are published", async () =
   assert.match(about, /Editorial policy/);
   assert.match(about, /Who runs MY MONEY FLOW/);
 });
+
+test("every sitemap URL carries a real lastModified date", async () => {
+  const sitemap = await read("../app/sitemap.ts");
+  // Static pages: explicit per-page content dates, not one synthetic date.
+  assert.match(sitemap, /lastModified: home\.lastModified/);
+  assert.match(sitemap, /lastModified: page\.lastModified/);
+  assert.match(sitemap, /lastModified: latestGuideUpdate/);
+  const dates = [...sitemap.matchAll(/lastModified: "(\d{4}-\d{2}-\d{2})"/g)].map(
+    (m) => m[1],
+  );
+  assert.ok(dates.length >= 14, `expected 14 static dates, got ${dates.length}`);
+  assert.ok(new Set(dates).size > 1, "dates must not all be bumped to one day");
+  // Private/utility routes stay out of the sitemap.
+  assert.doesNotMatch(sitemap, /login|dashboard|auth/);
+});
+
+test("public pages carry BreadcrumbList structured data", async () => {
+  const component = await read("../components/breadcrumb-schema.tsx");
+  assert.match(component, /BreadcrumbList/);
+  for (const page of [
+    "../app/blog/page.tsx",
+    "../app/budget-planner/page.tsx",
+    "../app/50-30-20-budget-calculator/page.tsx",
+    "../app/debt-payoff-calculator/page.tsx",
+    "../app/savings-goal-calculator/page.tsx",
+    "../app/emergency-fund-calculator/page.tsx",
+    "../app/compound-interest-calculator/page.tsx",
+    "../app/credit-card-payoff-calculator/page.tsx",
+    "../app/loan-payoff-calculator/page.tsx",
+    "../app/about/page.tsx",
+    "../app/contact/page.tsx",
+    "../app/privacy/page.tsx",
+    "../app/terms/page.tsx",
+  ]) {
+    assert.match(await read(page), /BreadcrumbSchema/, page);
+  }
+  // Article and expense-tracker pages already had their own breadcrumb schema.
+  assert.match(await read("../app/blog/[slug]/page.tsx"), /BreadcrumbList/);
+  assert.match(await read("../app/expense-tracker/page.tsx"), /BreadcrumbList/);
+});
