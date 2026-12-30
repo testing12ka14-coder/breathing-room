@@ -187,6 +187,27 @@ export default function BudgetPlannerGuide() {
           </li>
         </ul>
         <p>
+          If you live in Ireland, the Money Advice and Budgeting Service (MABS)
+          offers free, confidential and independent help with budgeting and
+          problem debt. Irish household budgets may also need to account for
+          costs such as local property tax, energy, childcare, transport, and
+          annual motor expenses where relevant.
+        </p>
+        <ul>
+          <li>
+            <a href="https://www.citizensinformationboard.ie/en/services/mabs/" target="_blank" rel="noopener noreferrer">
+              Money Advice and Budgeting Service (MABS) — Ireland
+            </a>
+            — official information about free budgeting and debt-support services.
+          </li>
+          <li>
+            <a href="https://www.mabs.ie/" target="_blank" rel="noopener noreferrer">
+              MABS website
+            </a>
+            — money-management tools and support.
+          </li>
+        </ul>
+        <p>
           MY MONEY FLOW is an independent manual-entry planning tool, not a
           government service and not a replacement for country-specific tax,
           benefits, debt, or financial advice. Use the currency selector for
