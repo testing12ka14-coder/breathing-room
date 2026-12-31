@@ -55,7 +55,7 @@ export const metadata: Metadata = {
   ],
   robots: { index: true, follow: true },
   openGraph: {
-    title: "Free Monthly Budget Planner | MY MONEY FLOW",
+    title: "Free Budget Planner & Expense Tracker | MY MONEY FLOW",
     description: "Plan monthly income and expenses, track spending, and set savings goals with free MY MONEY FLOW tools.",
     type: "website",
     images: [{ url: socialImage, width: 1200, height: 630, alt: "MY MONEY FLOW free budgeting tools" }],

@@ -44,6 +44,8 @@ export default function SiteFooter() {
         <a href="/privacy">Privacy</a>
         {" · "}
         <a href="/terms">Terms</a>
+        {" · "}
+        <a href="/disclaimer">Disclaimer</a>
       </nav>
       <p style={{ margin: "8px 0 0" }}>
         MY MONEY FLOW publishes free budgeting tools and educational money

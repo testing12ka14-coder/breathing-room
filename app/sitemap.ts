@@ -25,6 +25,7 @@ const staticPages: {
   { path: "/about", lastModified: "2026-12-28", changeFrequency: "yearly", priority: 0.5 },
   { path: "/privacy", lastModified: "2026-12-29", changeFrequency: "yearly", priority: 0.3 },
   { path: "/terms", lastModified: "2026-12-28", changeFrequency: "yearly", priority: 0.3 },
+  { path: "/disclaimer", lastModified: "2026-12-31", changeFrequency: "yearly", priority: 0.3 },
 ];
 
 export default function sitemap(): MetadataRoute.Sitemap {
