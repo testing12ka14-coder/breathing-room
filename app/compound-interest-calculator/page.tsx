@@ -1,5 +1,4 @@
 import type { Metadata } from "next";
-import BreadcrumbSchema from "@/components/breadcrumb-schema";
 import CalculatorTool from "@/components/calculator-tool";
 
 const siteUrl = (
@@ -47,7 +46,6 @@ const faqSchema = {
 export default function CompoundInterestCalculatorRoute() {
   return (
     <main className="shell">
-      <BreadcrumbSchema name="Compound Interest Calculator" path="/compound-interest-calculator" />
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{
@@ -85,11 +83,55 @@ export default function CompoundInterestCalculatorRoute() {
         </p>
       </section>
       <section className="panel">
+        <h2>The Formula, in Plain English</h2>
+        <p>
+          Future value = P(1 + r/n)<sup>nt</sup> + PMT × [((1 + r/n)<sup>nt</sup> − 1) / (r/n)],
+          where P is your starting amount, PMT is your monthly contribution,
+          r is the annual rate as a decimal, n is how many times interest is
+          added per year (12 for monthly), and t is the number of years.
+        </p>
+        <h3>Worked example</h3>
+        <p>
+          Start with $1,000, add $200 a month, and assume a steady 6% annual
+          rate compounded monthly for 10 years. Your own contributions total
+          $25,000 ($1,000 plus 120 × $200). The formula gives an estimated
+          future value of about $34,595, so roughly $9,595 of that estimate
+          is growth from compounding rather than money you put in. Change any
+          one input above — a later start, a smaller contribution, or a lower
+          rate — and the estimate moves with it, which is exactly why this
+          tool shows an estimate, not a promise.
+        </p>
+        <h3>Compounding frequency and APY</h3>
+        <p>
+          Interest added monthly grows slightly faster than the same stated
+          rate added once a year, because each month&apos;s interest starts
+          earning its own interest sooner. The annual percentage yield (APY)
+          captures that effect: a 6% rate compounded monthly has an APY of
+          about 6.17%. When comparing accounts, compare APY to APY rather
+          than headline rates with different compounding schedules.
+        </p>
+        <h3>What this estimate leaves out</h3>
+        <p>
+          The calculator assumes a fixed rate, contributions made every
+          month, and no withdrawals. It does not include account fees, taxes,
+          inflation, or market ups and downs, and savings-account rates can
+          change at any time. Treat the result as a planning illustration and
+          re-check it against your actual statements.
+        </p>
+      </section>
+      <section className="panel">
         <h2>Frequently Asked Questions</h2>
         <h3>What is compound interest?</h3>
         <p>
           Interest earned on both your original amount and interest already
           added, so growth can build on itself over time.
+        </p>
+        <h3>How often is interest added in this calculator?</h3>
+        <p>
+          Monthly. Each month, interest is calculated on your balance
+          including earlier interest and that month&apos;s contribution
+          pattern, which is why the APY is slightly higher than the stated
+          annual rate.
         </p>
         <h3>Is this estimate guaranteed?</h3>
         <p>
